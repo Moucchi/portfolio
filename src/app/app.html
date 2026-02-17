@@ -1,5 +1,31 @@
-<div class="text-3xl text-red-900">
-  Karakory ma
-</div>
+<div class="min-h-dvh grid grid-cols-12 border border-black box-border custom-scrollbar">
+  <div class="col-start-2 col-end-12 min-h-dvh border border-red-500 box-border">
 
-<router-outlet />
+    <header class="grid grid-cols-12 items-center border border-b-blue-500">
+      <div class="border border-b-red-600">Logo</div>
+      <div class="border border-b-red-600 col-start-8 flex col-span-full gap-10 justify-end p-3">
+        <div >Home</div>
+        <div >Works</div>
+        <div >Formations</div>
+        <div >Contact</div>
+        <div class="pr-10">Get my CV</div>
+      </div>
+    </header>
+
+    <main class="border border-gray-600">
+      <section class="min-h-dvh items-stretch grid grid-cols-3 gap-2">
+        <div class="border border-b-blue-900 h-full flex flex-col justify-center text-6xl col-span-2">
+          <p>Hi, I'm <span class="font-semibold">Emmanuel RAFIDINJANAHARY</span></p>
+          <p>I'm a <span aria-live="polite" class="font-semibold">{{ displayedTitle() }}</span><span #cursor aria-hidden="true">|</span></p>
+        </div>
+        <div class="border border-b-blue-900 h-full flex items-center justify-center col-span-1">
+          Photo
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+    </footer>
+  </div>
+</div>
