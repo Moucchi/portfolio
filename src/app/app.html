@@ -1,28 +1,29 @@
 <div class="min-h-dvh grid grid-cols-12 border border-black box-border custom-scrollbar">
   <div class="col-start-2 col-end-12 min-h-dvh border border-red-500 box-border">
 
-    <header class="grid grid-cols-12 items-center border border-b-blue-500">
+    <header class="grid grid-cols-12 items-center border border-b-blue-500 py-4">
       <div class="border border-b-red-600">Logo</div>
-      <div class="border border-b-red-600 col-start-8 flex col-span-full gap-10 justify-end p-3">
-        <div >Home</div>
-        <div >Works</div>
-        <div >Formations</div>
-        <div >Contact</div>
-        <div class="pr-10">Get my CV</div>
+      <div class="border border-b-red-600 col-start-7 flex col-span-full gap-8 items-center justify-end">
+        <div class="border border-black px-2">Home</div>
+        <div class="border border-black px-2">Works</div>
+        <div class="border border-black px-2">Formations</div>
+        <div class="border border-black px-2">Contact</div>
+        <div class="border border-black px-2">Get my CV</div>
       </div>
     </header>
 
-    <main class="border border-gray-600">
-      <section class="min-h-dvh items-stretch grid grid-cols-3 gap-2">
-        <div class="border border-b-blue-900 h-full flex flex-col justify-center text-6xl col-span-2">
-          <p>Hi, I'm <span class="font-semibold">Emmanuel RAFIDINJANAHARY</span></p>
-          <p>I'm a <span aria-live="polite" class="font-semibold">{{ displayedTitle() }}</span><span #cursor aria-hidden="true">|</span></p>
-        </div>
-        <div class="border border-b-blue-900 h-full flex items-center justify-center col-span-1">
-          Photo
-        </div>
-      </section>
+    <aside id="sidebar"
+           class="fixed w-fit right-2 top-1/2 -translate-y-1/2 border border-b-red-600 flex flex-col items-end gap-2"
+           aria-label="Navigation secondaire">
+      <a class="px-2 py-1" href="">Home</a>
+      <a class="px-2 py-1" href="">Works</a>
+      <a class="px-2 py-1" href="">Formations</a>
+      <a class="px-2 py-1" href="">Contact</a>
+      <a class="px-2 py-1" href="">Get my CV</a>
+    </aside>
 
+    <main class="border border-gray-600">
+      <home/>
     </main>
 
     <footer>
