@@ -1,0 +1,120 @@
+:host {
+  display: contents;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: #1a0a2e;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 3rem 2.5rem;
+  overflow: hidden;
+  clip-path: inset(0 0 100% 0);
+}
+
+.close-btn {
+  align-self: flex-end;
+  width: 3rem;
+  height: 3rem;
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.close-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 2rem;
+  height: 2px;
+  background: white;
+}
+
+.close-line:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.close-line:nth-child(2) {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  flex: 1;
+  padding: 1rem 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  text-decoration: none;
+  color: white;
+  line-height: 1;
+  padding: 0.1em 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  transition: color 0.2s ease;
+}
+
+.nav-item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-item:hover .nav-label {
+  -webkit-text-stroke: 1px white;
+  color: transparent;
+}
+
+.nav-index {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(0.6rem, 1vw, 0.75rem);
+  color: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-top: 0.5em;
+}
+
+.nav-label {
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  transition: color 0.2s ease, -webkit-text-stroke 0.2s ease;
+}
+
+.meta {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-end;
+}
+
+.meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.meta-block a {
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.meta-block a:hover {
+  color: white;
+}
+

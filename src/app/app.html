@@ -1,32 +1,35 @@
-<div class="min-h-dvh grid grid-cols-12 border border-black box-border custom-scrollbar">
-  <div class="col-start-2 col-end-12 min-h-dvh border border-red-500 box-border">
+<header class="fixed top-0 left-0 z-1 py-6 px-8 flex items-center justify-between w-full pointer-events-none">
 
-    <header class="grid grid-cols-12 items-center border border-b-blue-500 py-4">
-      <div class="border border-b-red-600">Logo</div>
-      <div class="border border-b-red-600 col-start-7 flex col-span-full gap-8 items-center justify-end">
-        <div class="border border-black px-2">Home</div>
-        <div class="border border-black px-2">Works</div>
-        <div class="border border-black px-2">Formations</div>
-        <div class="border border-black px-2">Contact</div>
-        <div class="border border-black px-2">Get my CV</div>
-      </div>
-    </header>
-
-    <aside id="sidebar"
-           class="fixed w-fit right-2 top-1/2 -translate-y-1/2 border border-b-red-600 flex flex-col items-end gap-2"
-           aria-label="Navigation secondaire">
-      <a class="px-2 py-1" href="">Home</a>
-      <a class="px-2 py-1" href="">Works</a>
-      <a class="px-2 py-1" href="">Formations</a>
-      <a class="px-2 py-1" href="">Contact</a>
-      <a class="px-2 py-1" href="">Get my CV</a>
-    </aside>
-
-    <main class="border border-gray-600">
-      <home/>
-    </main>
-
-    <footer>
-    </footer>
+  <div class="flex border border-white items-center justify-center">
+    <span class="text-white text-3xl">Moucchi</span>
   </div>
-</div>
+
+  <button
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="main-nav"
+    aria-label="Toggle navigation menu"
+    class="flex items-center gap-2 text-white cursor-pointer pointer-events-auto bg-transparent border-none"
+  >
+
+
+
+    <mat-icon class="w-[1em]! h-[1em]! text-4xl!">
+      {{ iconState() }}
+    </mat-icon>
+  </button>
+
+</header>
+
+<nav-overlay
+  [open]="menuOpen()"
+  [links]="links"
+  (closed)="toggleMenu()"
+/>
+
+<main>
+  <home class="text-white"/>
+</main>
+
+<footer>
+</footer>
