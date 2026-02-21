@@ -1,0 +1,9 @@
+<section class="px-20 min-h-dvh items-stretch grid grid-cols-3 bg-linear-to-bl from-teal-950 via-60% via-slate-950 to-black">
+  <div class="h-full flex flex-col text-6xl justify-center col-span-2 gap-5">
+    <p>Hi, I'm <span class="font-semibold underline underline-offset-7">{{ firstName() }}</span> <span class="font-semibold"> {{ lastName() }}</span>. </p>
+    <p>I'm a <span aria-live="polite" class="font-semibold">{{ displayedTitle() }}</span><span #cursor aria-hidden="true">_</span></p>
+  </div>
+  <div class="border h-full flex items-center justify-center col-span-1">
+    Photo
+  </div>
+</section>
