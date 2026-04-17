@@ -2,15 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
+  it('renders the landing page without navigation or links to removed sections', async () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+
+    expect(page.querySelector('main h1')?.textContent).toContain('Rafidinjanahary');
+    expect(page.querySelector('nav, [role="dialog"], a[href^="#"]')).toBeNull();
   });
 });

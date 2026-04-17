@@ -14,14 +14,11 @@ import {gsap} from 'gsap';
   selector: 'home',
   imports: [],
   templateUrl: './home.html',
-  styleUrl: './home.css',
+  host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home implements AfterViewInit {
   protected readonly displayedTitle = signal('');
-  protected readonly firstName = signal('Emmanuel');
-  protected readonly lastName = signal('R');
-
   private readonly titles: readonly string[] = ['Full stack web-developer', 'Data scientist', 'Valorant maniac.'];
   private readonly destroyRef = inject(DestroyRef);
   private readonly cursor = viewChild<ElementRef<HTMLSpanElement>>('cursor');
