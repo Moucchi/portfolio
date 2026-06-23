@@ -1,5 +1,5 @@
 <section aria-labelledby="intro-title"
-  class="grid min-h-svh content-center items-center gap-[clamp(1.5rem,3vw,4rem)] bg-slate-950 px-(--page-gutter) py-8 text-paper">
+  class="grid min-h-svh content-center items-center gap-[clamp(1.5rem,3vw,4rem)] bg-slate-950 px-(--page-gutter) py-8 text-paper min-[52rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
   <div class="min-w-0">
     <h1 id="intro-title" class="text-[clamp(2.15rem,8.4vw,4.75rem)] leading-[.98] font-semibold tracking-[-.07em] wrap-anywhere min-[52rem]:text-[clamp(2.85rem,5.75vw,7rem)]">
       <span class="block">Emmanuel</span> Rafidinjanahary<span class="text-amber-400">.</span>
@@ -9,4 +9,9 @@
       <span aria-hidden="true">{{ displayedTitle() }}<span class="motion-safe:animate-pulse">_</span></span>
     </p>
   </div>
+  <figure #portrait role="img" aria-label="Illustration de Moucchi en caractères ASCII"
+    class="@container relative w-full max-w-112 justify-self-center min-[52rem]:max-w-[min(76svh,45rem)]">
+    <pre class="font-mono text-[1.47cqi] leading-[1.12] tracking-normal whitespace-pre text-amber-400 select-none"
+      aria-hidden="true" [textContent]="asciiPortrait"></pre>
+  </figure>
 </section>

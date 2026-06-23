@@ -3,10 +3,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { gsap } from 'gsap';
+import { asciiPortrait } from './ascii-portrait';
 
 const titles = ['Full stack web-developer', 'Data scientist', 'Valorant maniac.'];
 
@@ -17,7 +20,10 @@ const titles = ['Full stack web-developer', 'Data scientist', 'Valorant maniac.'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
+  protected readonly asciiPortrait = asciiPortrait;
   protected readonly displayedTitle = signal(titles[0]);
+  private readonly portrait = viewChild.required<ElementRef<HTMLElement>>('portrait');
+
   constructor() {
     const destroyRef = inject(DestroyRef);
 
