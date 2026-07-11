@@ -39,6 +39,15 @@ export class Home {
     });
   }
 
+  protected moveHighlight(event: PointerEvent): void {
+    if (event.pointerType === 'touch') return;
+
+    const portrait = this.portrait().nativeElement;
+    const bounds = portrait.getBoundingClientRect();
+    portrait.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
+    portrait.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+  }
+
   private playTypewriter(): void {
     const timeline = gsap.timeline({ repeat: -1, defaults: { ease: 'none' } });
 

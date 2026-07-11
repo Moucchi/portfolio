@@ -20,4 +20,12 @@ describe('Home', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('positions the ASCII highlight under the pointer', () => {
+    const portrait: HTMLElement = fixture.nativeElement.querySelector('figure');
+    portrait.dispatchEvent(new MouseEvent('pointermove', { clientX: 42, clientY: 28 }));
+
+    expect(portrait.style.getPropertyValue('--pointer-x')).toBe('42px');
+    expect(portrait.style.getPropertyValue('--pointer-y')).toBe('28px');
+  });
 });

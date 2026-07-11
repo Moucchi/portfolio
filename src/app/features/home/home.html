@@ -10,8 +10,11 @@
     </p>
   </div>
   <figure #portrait role="img" aria-label="Illustration de Moucchi en caractères ASCII"
-    class="@container relative w-full max-w-112 justify-self-center min-[52rem]:max-w-[min(76svh,45rem)]">
+    class="group @container relative w-full max-w-112 justify-self-center min-[52rem]:max-w-[min(76svh,45rem)]"
+    (pointermove)="moveHighlight($event)">
     <pre class="font-mono text-[1.47cqi] leading-[1.12] tracking-normal whitespace-pre text-amber-400 select-none"
+      aria-hidden="true" [textContent]="asciiPortrait"></pre>
+    <pre class="pointer-events-none absolute inset-0 font-mono text-[1.47cqi] leading-[1.12] tracking-normal whitespace-pre text-white opacity-0 select-none [mask-image:radial-gradient(circle_at_var(--pointer-x,-100%)_var(--pointer-y,-100%),black_0%,black_5%,transparent_17%)] group-hover:opacity-100"
       aria-hidden="true" [textContent]="asciiPortrait"></pre>
   </figure>
 </section>
