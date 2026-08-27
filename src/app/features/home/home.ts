@@ -22,6 +22,9 @@ const titles = ['Full stack web-developer', 'Data scientist', 'Valorant maniac.'
 export class Home {
   protected readonly asciiPortrait = asciiPortrait;
   protected readonly displayedTitle = signal(titles[0]);
+  private readonly loader = viewChild.required<ElementRef<HTMLElement>>('loader');
+  private readonly loaderBar = viewChild.required<ElementRef<HTMLElement>>('loaderBar');
+  private readonly introCopy = viewChild.required<ElementRef<HTMLElement>>('introCopy');
   private readonly portrait = viewChild.required<ElementRef<HTMLElement>>('portrait');
 
   constructor() {
@@ -32,7 +35,7 @@ export class Home {
 
       const media = gsap.matchMedia();
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        this.playTypewriter();
+        this.playTypewriter(this.playIntro());
         return () => this.displayedTitle.set(titles[0]);
       });
       destroyRef.onDestroy(() => media.revert());
@@ -48,8 +51,27 @@ export class Home {
     portrait.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
   }
 
-  private playTypewriter(): void {
-    const timeline = gsap.timeline({ repeat: -1, defaults: { ease: 'none' } });
+  private playIntro(): number {
+    const loader = this.loader().nativeElement;
+    const copy = this.introCopy().nativeElement;
+    const portrait = this.portrait().nativeElement;
+    const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+    timeline
+      .set(loader, { display: 'grid' })
+      .fromTo(this.loaderBar().nativeElement, { scaleX: 0 }, { scaleX: 1, duration: 0.48 })
+      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.43, ease: 'power3.inOut' })
+      .set(loader, { display: 'none' })
+      .from(copy, { y: 22, opacity: 0, duration: 0.5 }, '-=0.25')
+      .fromTo(portrait, { clipPath: 'inset(0 100% 0 0)' }, {
+        clipPath: 'inset(0)', duration: 0.7,
+      }, '<');
+
+    return timeline.duration();
+  }
+
+  private playTypewriter(delay: number): void {
+    const timeline = gsap.timeline({ delay, repeat: -1, defaults: { ease: 'none' } });
 
     for (const title of titles) {
       const state = { length: 0 };

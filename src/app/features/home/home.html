@@ -1,6 +1,16 @@
+<div #loader aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-[110] hidden place-items-center bg-slate-950 text-amber-400">
+  <div class="w-[min(70vw,15rem)]">
+    <p class="mb-3 font-mono text-sm font-bold tracking-[.25em] uppercase">Moucchi<span class="text-paper">.</span></p>
+    <div class="h-px bg-amber-400/20">
+      <div #loaderBar class="h-full origin-left bg-amber-400"></div>
+    </div>
+  </div>
+</div>
+
 <section aria-labelledby="intro-title"
   class="grid min-h-svh content-center items-center gap-[clamp(1.5rem,3vw,4rem)] bg-slate-950 px-(--page-gutter) py-8 text-paper min-[52rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-  <div class="min-w-0">
+  <div #introCopy class="min-w-0">
     <h1 id="intro-title" class="text-[clamp(2.15rem,8.4vw,4.75rem)] leading-[.98] font-semibold tracking-[-.07em] wrap-anywhere min-[52rem]:text-[clamp(2.85rem,5.75vw,7rem)]">
       <span class="block">Emmanuel</span> Rafidinjanahary<span class="text-amber-400">.</span>
     </h1>
