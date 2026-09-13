@@ -12,6 +12,7 @@ import { gsap } from 'gsap';
 import { asciiPortrait } from './ascii-portrait';
 
 const titles = ['Full stack web-developer', 'Data scientist', 'Valorant maniac.'];
+const introKey = 'moucchi-intro-v1';
 
 @Component({
   selector: 'home',
@@ -35,7 +36,8 @@ export class Home {
 
       const media = gsap.matchMedia();
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        this.playTypewriter(this.playIntro());
+        const delay = this.shouldPlayIntro() ? this.playIntro() : 0;
+        this.playTypewriter(delay);
         return () => this.displayedTitle.set(titles[0]);
       });
       destroyRef.onDestroy(() => media.revert());
@@ -49,6 +51,15 @@ export class Home {
     const bounds = portrait.getBoundingClientRect();
     portrait.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
     portrait.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+  }
+
+  private shouldPlayIntro(): boolean {
+    try {
+      if (localStorage.getItem(introKey)) return false;
+      localStorage.setItem(introKey, '1');
+    } catch {
+    }
+    return true;
   }
 
   private playIntro(): number {
