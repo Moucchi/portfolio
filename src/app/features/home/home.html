@@ -1,9 +1,30 @@
-<section class="px-20 min-h-dvh items-stretch grid grid-cols-3 bg-linear-to-bl from-teal-950 via-60% via-slate-950 to-black">
-  <div class="h-full flex flex-col text-6xl justify-center col-span-2 gap-5">
-    <p>Hi, I'm <span class="font-semibold underline underline-offset-7">{{ firstName() }}</span> <span class="font-semibold"> {{ lastName() }}</span>. </p>
-    <p>I'm a <span aria-live="polite" class="font-semibold">{{ displayedTitle() }}</span><span #cursor aria-hidden="true">_</span></p>
+<div #loader aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-[110] hidden place-items-center bg-slate-950 text-amber-400">
+  <div class="w-[min(70vw,15rem)]">
+    <p class="mb-3 font-mono text-sm font-bold tracking-[.25em] uppercase">Moucchi<span class="text-paper">.</span></p>
+    <div class="h-px bg-amber-400/20">
+      <div #loaderBar class="h-full origin-left bg-amber-400"></div>
+    </div>
   </div>
-  <div class="border h-full flex items-center justify-center col-span-1">
-    Photo
+</div>
+
+<section aria-labelledby="intro-title"
+  class="grid min-h-svh content-center items-center gap-[clamp(1.5rem,3vw,4rem)] bg-slate-950 px-(--page-gutter) py-8 text-paper min-[52rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+  <div #introCopy class="min-w-0">
+    <h1 id="intro-title" class="text-[clamp(2.15rem,8.4vw,4.75rem)] leading-[.98] font-semibold tracking-[-.07em] wrap-anywhere min-[52rem]:text-[clamp(2.85rem,5.75vw,7rem)]">
+      <span class="block">Emmanuel</span> Rafidinjanahary<span class="text-amber-400">.</span>
+    </h1>
+    <p class="mt-5 min-h-[2lh] font-mono text-[clamp(.95rem,2.5vw,1.55rem)] text-amber-400" lang="en">
+      <span class="sr-only">Full stack web-developer, Data scientist, Valorant maniac.</span>
+      <span aria-hidden="true">{{ displayedTitle() }}<span class="motion-safe:animate-pulse">_</span></span>
+    </p>
   </div>
+  <figure #portrait role="img" aria-label="Illustration de Moucchi en caractères ASCII"
+    class="group @container relative w-full max-w-112 justify-self-center min-[52rem]:max-w-[min(76svh,45rem)]"
+    (pointermove)="moveHighlight($event)">
+    <pre class="font-mono text-[1.47cqi] leading-[1.12] tracking-normal whitespace-pre text-amber-400 select-none"
+      aria-hidden="true" [textContent]="asciiPortrait"></pre>
+    <pre class="pointer-events-none absolute inset-0 font-mono text-[1.47cqi] leading-[1.12] tracking-normal whitespace-pre text-white opacity-0 select-none [mask-image:radial-gradient(circle_at_var(--pointer-x,-100%)_var(--pointer-y,-100%),black_0%,black_5%,transparent_17%)] group-hover:opacity-100"
+      aria-hidden="true" [textContent]="asciiPortrait"></pre>
+  </figure>
 </section>
