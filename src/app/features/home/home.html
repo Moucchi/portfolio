@@ -9,7 +9,7 @@
                 <span class="letter">{{glyph}}</span>
               }
             </span>
-            @if ($last) { <span class="period">.</span> }
+            @if ($last) { <span class="period">.</span> } @else { &ngsp; }
           </span>
         }
       </h1>
@@ -17,7 +17,7 @@
         <span class="sr-only">{{titles.join(' ')}}</span>
         <span aria-hidden="true"><span class="typed">{{ displayedTitle() }}</span><span class="caret" [class.blinking]="blinking()">_</span></span>
       </div>
-      <p class="prose">{{ en() ? 'I build Angular interfaces and Java APIs for web applications and connected devices.' : 'Je développe des interfaces Angular et des API Java pour le web et les objets connectés.' }}</p>
+      <p class="prose">{{ en() ? 'I’m a full-stack developer building Angular interfaces and Java APIs with Spring Boot for web and IoT projects.' : 'Développeur full-stack, je crée des interfaces Angular et des API Java avec Spring Boot pour le web et les objets connectés.' }}</p>
       <div class="actions">
         <a class="primary" href="{{page()}}#projects">{{ en() ? 'View projects' : 'Voir mes projets' }} <svg class="icon down" aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
         <a class="secondary" href="https://www.moucchi.me/CV-Emmanuel-Rafidinjanahary.pdf" download><svg class="icon " aria-hidden="true"><use href="icons.svg#download"/></svg> {{ en() ? 'CV (French)' : 'Mon CV' }}</a>

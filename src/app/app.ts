@@ -1,3 +1,5 @@
+import { updatePageInfo } from './seo';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
 import { TechStack } from './features/tech-stack';
 import { projects } from './features/projects';
 import { gsap } from 'gsap';
@@ -28,8 +30,10 @@ export class App {
   en = false;
   page = '';
 
+  private readonly doc = inject(DOCUMENT);
+
   constructor() {
-    this.syncLanguage();
+    this.syncLanguage(inject(PlatformLocation).pathname);
     const host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
     const destroy = inject(DestroyRef);
     destroy.onDestroy(() => window.clearTimeout(this.resetMessage));
@@ -88,20 +92,18 @@ export class App {
     }, 3500);
   }
 
-  toggle() {
+  toggle(event: MouseEvent) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
     const url = new URL(location.href);
-    url.searchParams.set('lang', this.en ? 'fr' : 'en');
-    history.replaceState(null, '', url);
+    url.pathname = this.en ? '/' : '/en/';
+    history.replaceState(history.state, '', url);
     this.syncLanguage();
   }
 
-  protected syncLanguage() {
-    this.page = location.pathname + location.search;
-    this.en = new URLSearchParams(location.search).get('lang') === 'en';
-    document.documentElement.lang = this.en ? 'en' : 'fr';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', this.en
-      ? 'Emmanuel Rafidinjanahary, aka Moucchi. Angular, Java, Spring Boot and IoT projects in Madagascar.'
-      : 'Portfolio d’Emmanuel Rafidinjanahary, alias Moucchi. Projets Angular, Java, Spring Boot et IoT à Madagascar.');
-    document.title = 'Emmanuel Rafidinjanahary — ' + (this.en ? 'Full-stack Developer' : 'Développeur full-stack');
+  protected syncLanguage(path = location.pathname) {
+    this.en = path === '/en' || path.startsWith('/en/');
+    this.page = this.en ? '/en/' : '/';
+    updatePageInfo(this.doc, this.en);
   }
 }

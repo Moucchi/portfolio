@@ -21,9 +21,10 @@
             </a>
           }
         </nav>
-        <button class="lang" (click)="toggle()" [attr.aria-label]="en ? 'Switch to French' : 'Passer en anglais'">
+        <a class="lang" [href]="en ? '/' : '/en/'" [attr.hreflang]="en ? 'fr' : 'en'"
+           (click)="toggle($event)" [attr.aria-label]="en ? 'Switch to French' : 'Passer en anglais'">
           <span [class.chosen]="!en">FR</span> <span class="slash">/</span> <span [class.chosen]="en">EN</span>
-        </button>
+        </a>
       </header>
       <home [page]="page" [en]="en" />
     </div>

@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { JSDOM } from 'jsdom';
+
+const dir = process.argv[2] ?? 'dist/portfolio/browser';
+const read = file => readFileSync(join(dir, file), 'utf8');
+const origin = 'https://www.moucchi.me';
+const pages = { fr: '/', en: '/en/' };
+const sitemap = new JSDOM(read('sitemap.xml'), { contentType: 'text/xml' }).window.document;
+assert.deepEqual([...sitemap.querySelectorAll('loc')].map(loc => loc.textContent),
+  Object.values(pages).map(path => origin + path));
+assert.ok(read('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
+assert.match(read('404.html'), /name="robots" content="noindex"/);
+
+for (const [lang, path] of Object.entries(pages)) {
+  const url = origin + path;
+  const doc = new JSDOM(read(path + 'index.html'), { url }).window.document;
+  const one = selector => {
+    const nodes = doc.querySelectorAll(selector);
+    assert.equal(nodes.length, 1, url + ' ' + selector);
+    return nodes[0];
+  };
+  assert.equal(doc.documentElement.lang, lang);
+  assert.equal(one('link[rel="canonical"]').href, url);
+  for (const [locale, href] of Object.entries({ ...pages, 'x-default': '/' })) {
+    assert.equal(one(`link[rel="alternate"][hreflang="${locale}"]`).href, origin + href);
+  }
+  assert.equal(one('meta[property="og:url"]').content, url);
+  assert.equal(one('meta[property="og:title"]').content, doc.title);
+  assert.equal(one('meta[property="og:description"]').content, one('meta[name="description"]').content);
+  assert.match(one('h1').textContent, /Emmanuel\s+Rafidinjanahary/);
+  assert.equal(doc.querySelectorAll('.story').length, 5);
+  assert.equal(one('a.lang').pathname, lang === 'fr' ? '/en/' : '/');
+  for (const link of doc.querySelectorAll('a')) {
+    if (link.origin !== origin || !link.hash) continue;
+    assert.equal(link.pathname, path);
+    assert.ok(doc.getElementById(link.hash.slice(1)), link.href);
+  }
+  const graph = JSON.parse(one('script[type="application/ld+json"]').textContent)['@graph'];
+  const profile = graph.find(entity => entity['@type'] === 'ProfilePage');
+  assert.equal(profile.url, url);
+  assert.equal(profile.inLanguage, lang);
+  assert.deepEqual(profile.hasPart.map(item => item.name),
+    [...doc.querySelectorAll('.story h2')].map(title => title.textContent));
+  console.log('OK', url, doc.title);
+}

@@ -10,19 +10,40 @@ it('renders the bilingual portfolio and resolves internal links', () => {
   const fixture = TestBed.createComponent(App);
   fixture.detectChanges();
   const page: HTMLElement = fixture.nativeElement;
-  expect(page.querySelector('h1')?.textContent).toContain('Rafidinjanahary');
+  expect(page.querySelector('h1')?.textContent).toContain('Emmanuel Rafidinjanahary');
   const anchors = () => Array.from(page.querySelectorAll<HTMLAnchorElement>('a'))
     .filter(a => a.origin === location.origin && a.hash);
   expect(anchors().length).toBeGreaterThan(10);
   for (const a of anchors()) expect(page.querySelector(a.hash)).toBeTruthy();
-  page.querySelector('button')!.click();
+  page.querySelector<HTMLAnchorElement>('a.lang')!.click();
   fixture.detectChanges();
   expect(page.textContent).toContain('Get in touch');
   for (const link of anchors()) {
-    expect(new URL(link.href).searchParams.get('lang')).toBe('en');
+    expect(new URL(link.href).pathname).toBe('/en/');
   }
-  page.querySelector('button')!.click();
+  page.querySelector<HTMLAnchorElement>('a.lang')!.click();
 });
+it('keeps the language link, social tags and structured data in sync', () => {
+  const fixture = TestBed.createComponent(App);
+  const root: HTMLElement = fixture.nativeElement;
+  for (const lang of ['fr', 'en']) {
+    fixture.detectChanges();
+    const en = lang === 'en';
+    const link = root.querySelector<HTMLAnchorElement>('a.lang')!;
+    expect(link.pathname).toBe(en ? '/' : '/en/');
+    expect(document.documentElement.lang).toBe(lang);
+    expect(document.title).toContain(en ? 'Java & Angular' : 'Java et Angular');
+    const url = en ? 'https://www.moucchi.me/en/' : 'https://www.moucchi.me/';
+    expect(document.head.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(url);
+    expect(document.head.querySelectorAll('meta[name="description"]')).toHaveLength(1);
+    const schemas = document.head.querySelectorAll('#portfolio-schema');
+    expect(schemas).toHaveLength(1);
+    const graph = JSON.parse(schemas[0].textContent!)['@graph'];
+    expect(graph).toContainEqual(expect.objectContaining({ '@type': 'ProfilePage', url, inLanguage: lang }));
+    link.click();
+  }
+});
+
 it('keeps the page shortcuts outside projects and links back home in both languages', () => {
   const fixture = TestBed.createComponent(App);
   const root: HTMLElement = fixture.nativeElement;
@@ -42,7 +63,7 @@ it('keeps the page shortcuts outside projects and links back home in both langua
       expect(links.map(a => a.textContent?.trim())).toEqual(labels);
     }
     expect(rail.querySelectorAll('a svg[aria-hidden="true"] use')).toHaveLength(5);
-    root.querySelector<HTMLButtonElement>('button.lang')!.click();
+    root.querySelector<HTMLAnchorElement>('a.lang')!.click();
   }
 });
 
@@ -85,7 +106,7 @@ it('keeps the wordmark and moves directly from projects to the tech stack in bot
   const fixture = TestBed.createComponent(App);
   const root: HTMLElement = fixture.nativeElement;
   for (const en of [false, true]) {
-    if (en) root.querySelector<HTMLButtonElement>('.lang')!.click();
+    if (en) root.querySelector<HTMLAnchorElement>('.lang')!.click();
     fixture.detectChanges();
     expect(root.querySelector('.name-text + .period')?.textContent).toBe('.');
     expect(root.querySelector('.name-line:last-child .name-text')?.textContent).toBe('Rafidinjanahary');
@@ -96,7 +117,7 @@ it('keeps the wordmark and moves directly from projects to the tech stack in bot
     expect(root.querySelector('#profile, ascii-portrait')).toBeNull();
     expect(root.querySelector('#projects + #tech-stack')).toBeTruthy();
   }
-  root.querySelector<HTMLButtonElement>('.lang')!.click();
+  root.querySelector<HTMLAnchorElement>('.lang')!.click();
 });
 
 it('links to the technology groups and keeps their content when switching languages', () => {
@@ -114,7 +135,7 @@ it('links to the technology groups and keeps their content when switching langua
   expect(original).toContain('PostgreSQL');
   expect(original).toEqual(expect.arrayContaining(['Angular', 'Java', 'Spring Boot', 'MQTT']));
   expect(new Set(original).size).toBe(original.length);
-  const language = root.querySelector<HTMLButtonElement>('.lang')!;
+  const language = root.querySelector<HTMLAnchorElement>('.lang')!;
   language.click();
   fixture.detectChanges();
   expect(section.querySelector('dt')?.textContent).toBe('Languages');
