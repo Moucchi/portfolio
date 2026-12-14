@@ -71,7 +71,13 @@ export function watchProjectNavigation(root: HTMLElement) {
   };
 }
 
-export function watchWheel(root: HTMLElement) {
+interface WaveControl {
+  threshold(): number;
+  playing(): boolean;
+  cancel(): void;
+}
+
+export function watchWheel(root: HTMLElement, wave?: WaveControl) {
   const projects = root.querySelector<HTMLElement>('#projects')!;
   const track = projects.querySelector<HTMLElement>('.project-track');
   const sections = Array.from(root.querySelectorAll<HTMLElement>(
@@ -92,6 +98,7 @@ export function watchWheel(root: HTMLElement) {
   const glide = gsap.quickTo(cursor, 'y', {
     duration: .26, ease: 'power2.out',
     onUpdate: () => {
+      if (wave?.playing()) return cancelGlide();
       if (destination !== null) window.scrollTo({ top: cursor.y, behavior: 'instant' });
     },
     onComplete: () => { destination = null; },
@@ -116,6 +123,15 @@ export function watchWheel(root: HTMLElement) {
     }
     previous = event.timeStamp;
     direction = sign;
+    if (wave?.playing()) {
+      cancelGlide();
+      if (sign > 0) {
+        moved = true;
+        event.preventDefault();
+        return;
+      }
+      wave.cancel();
+    }
     const rect = projects.getBoundingClientRect();
     const index = scrollPixel(rect.top + scrollY);
     const current = scrollPixel(scrollY);
@@ -127,7 +143,9 @@ export function watchWheel(root: HTMLElement) {
       if (destination === null && event.deltaMode === 0 && Math.abs(step) < 32 &&
           step < remaining) return;
       event.preventDefault();
-      const next = gsap.utils.clamp(0, index, (destination ?? current) + step);
+      const threshold = wave?.threshold() ?? index;
+      const limit = current < threshold ? threshold : index;
+      const next = gsap.utils.clamp(0, limit, (destination ?? current) + step);
       if (next !== destination && next !== current) {
         destination = next;
         glide(next, current);
@@ -153,11 +171,18 @@ export function watchWheel(root: HTMLElement) {
     window.scrollTo({ top, behavior: 'smooth' });
   };
   window.addEventListener('wheel', wheel, { passive: false });
+  const interrupt = (event: Event) => {
+    cancelGlide();
+    if (event.type === 'pointerdown' || event.type === 'hashchange' ||
+        (event instanceof KeyboardEvent && ['Home', 'End', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', ' ', 'Tab'].includes(event.key))) {
+      wave?.cancel();
+    }
+  };
   const interrupts = ['pointerdown', 'keydown', 'resize', 'hashchange'];
-  for (const event of interrupts) window.addEventListener(event, cancelGlide);
+  for (const event of interrupts) window.addEventListener(event, interrupt);
   return () => {
     window.removeEventListener('wheel', wheel);
-    for (const event of interrupts) window.removeEventListener(event, cancelGlide);
+    for (const event of interrupts) window.removeEventListener(event, interrupt);
     glide.tween.kill();
   };
 }

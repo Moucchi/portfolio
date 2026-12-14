@@ -75,7 +75,25 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   let range = 1;
   let overflow = 0;
   let beyondCover = false;
-  const paint = () => {
+  let wasCovered = false;
+  let navigating = false;
+  let autoplay: gsap.core.Tween | undefined;
+  const cancelWave = () => {
+    autoplay?.kill();
+    autoplay = undefined;
+  };
+  const playWave = (lift: number) => {
+    const progress = { lift };
+    autoplay = gsap.to(progress, {
+      lift: 1, duration: .78 * (1 - lift), ease: 'power2.inOut',
+      onUpdate: () => {
+        const top = range - (1 - progress.lift) * (range - overflow) / 2;
+        window.scrollTo({ top, behavior: 'instant' });
+      },
+      onComplete: () => { autoplay = undefined; },
+    });
+  };
+  const paint = (event?: Event) => {
     const distance = scrollPixel(window.scrollY);
     const pastIndex = distance > range + 1;
     if (beyondCover && pastIndex) return;
@@ -85,6 +103,9 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
       entrance = undefined;
     }
     const { scale, wave: lift, covered } = wipeProgress(distance - overflow, range - overflow);
+    if (!covered || lift === 1) cancelWave();
+    else if (!wasCovered && !navigating && event?.type === 'scroll') playWave(lift);
+    wasCovered = covered;
     const rect = scale && !covered ? dot.getBoundingClientRect() : null;
     document.documentElement.classList.toggle('scrolling-cover', !pastIndex);
     intro.style.setProperty('--expansion', String(scale));
@@ -124,12 +145,34 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   const observer = new ResizeObserver(measure);
   observer.observe(intro);
   measure();
-  window.addEventListener('resize', measure);
-  window.addEventListener('scroll', paint, { passive: true });
+  const stopWheel = watchWheel(root, {
+    threshold: () => Math.ceil((range + overflow) / 2),
+    playing: () => !!autoplay,
+    cancel: cancelWave,
+  });
+  const onAnchor = () => {
+    cancelWave();
+    navigating = true;
+  };
+  const resume = () => { navigating = false; };
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  root.addEventListener('click', event => {
+    if (!event.defaultPrevented && event.target instanceof Element &&
+        event.target.closest('a[href*="#"]')) onAnchor();
+  }, { signal });
+  window.addEventListener('hashchange', onAnchor, { signal });
+  document.addEventListener('scrollend', resume, { signal });
+  window.addEventListener('wheel', resume, { passive: true, signal });
+  window.addEventListener('touchstart', resume, { passive: true, signal });
+  window.addEventListener('keydown', resume, { signal });
+  window.addEventListener('resize', measure, { signal });
+  window.addEventListener('scroll', paint, { passive: true, signal });
   return () => {
+    cancelWave();
+    stopWheel();
+    listeners.abort();
     observer.disconnect();
-    window.removeEventListener('scroll', paint);
-    window.removeEventListener('resize', measure);
     landing.classList.remove('pinned');
     projects.classList.remove('holding');
     projects.style.removeProperty('--wave-travel');
@@ -149,7 +192,6 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
 export function observeReveals(root: HTMLElement) {
   const entrance = enterHome(root);
   const stopHero = watchHero(root, entrance);
-  const stopWheel = watchWheel(root);
   const effects = new Map<Element, gsap.core.Timeline>();
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
@@ -172,7 +214,6 @@ export function observeReveals(root: HTMLElement) {
   };
   root.addEventListener('focusin', showFocused);
   return () => {
-    stopWheel();
     stopHero();
     observer.disconnect();
     root.removeEventListener('focusin', showFocused);

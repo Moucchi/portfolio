@@ -541,3 +541,72 @@ it('holds the first project until the wave clears and pins it again in reverse',
   expect(projects.style.getPropertyValue('--wave-travel')).toBe('');
   expect(projects.style.getPropertyValue('--wave-offset')).toBe('');
 });
+
+it('finishes the wave without another wheel step and leaves the return under user control', () => {
+  const root = document.createElement('main');
+  root.innerHTML = `<div id="top"><div class="intro"><div class="name-line"><span class="period"></span></div></div></div>
+    <div class="project-wipe"><span></span><svg></svg></div><div id="projects"></div>`;
+  const projects = root.querySelector<HTMLElement>('#projects')!;
+  vi.stubGlobal('scrollY', 0);
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  vi.spyOn(projects, 'getBoundingClientRect')
+    .mockImplementation(() => new DOMRect(0, 1152 - scrollY, 1280, 720));
+  const scroll = vi.spyOn(window, 'scrollTo').mockImplementation((options: number | ScrollToOptions) => {
+    if (typeof options === 'object') vi.stubGlobal('scrollY', Math.round(options.top ?? 0));
+    window.dispatchEvent(new Event('scroll'));
+  });
+  const quickTo = vi.spyOn(gsap, 'quickTo');
+  const stop = watchHero(root);
+  const glide = quickTo.mock.results[0].value.tween;
+  const animate = vi.spyOn(gsap, 'to');
+  const wheel = (deltaY: number) => window.dispatchEvent(new WheelEvent('wheel', { deltaY, cancelable: true }));
+  try {
+    wheel(480);
+    glide.progress(1);
+    expect(scrollY).toBe(480);
+    expect(animate).not.toHaveBeenCalled();
+    wheel(800);
+    glide.progress(1);
+    expect(scrollY).toBe(576);
+    expect(animate).toHaveBeenCalledTimes(1);
+    const wave = animate.mock.results[0].value;
+    wave.progress(.5);
+    expect(scrollY).toBe(864);
+    expect(projects.classList.contains('holding')).toBe(true);
+    expect(wheel(120)).toBe(false);
+    expect(glide.isActive()).toBe(false);
+    wave.progress(1);
+    expect(scrollY).toBe(1152);
+    expect(projects.classList.contains('holding')).toBe(false);
+    wheel(-720);
+    glide.progress(.2);
+    expect(scrollY).toBeLessThan(1152);
+    glide.progress(1);
+    expect(scrollY).toBe(432);
+    expect(animate).toHaveBeenCalledTimes(1);
+
+    wheel(180);
+    glide.progress(1);
+    const replay = animate.mock.results[1].value;
+    replay.progress(.5);
+    wheel(-120);
+    expect(replay.parent).toBeNull();
+    glide.progress(1);
+    expect(scrollY).toBe(744);
+
+    const link = document.createElement('a');
+    link.href = '#tech-stack';
+    root.append(link);
+    window.scrollTo({ top: 0 });
+    root.addEventListener('click', event => event.preventDefault(), { once: true });
+    link.click();
+    window.scrollTo({ top: 720 });
+    expect(animate).toHaveBeenCalledTimes(2);
+  } finally {
+    stop();
+    animate.mockRestore();
+    quickTo.mockRestore();
+    scroll.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});
