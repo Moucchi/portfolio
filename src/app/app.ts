@@ -1,3 +1,5 @@
+import { AsciiMark } from './features/ascii-mark';
+import { stepProject, watchProjectNavigation } from './features/section-scroll';
 import { updatePageInfo } from './seo';
 import { DOCUMENT, PlatformLocation } from '@angular/common';
 import { TechStack } from './features/tech-stack';
@@ -9,7 +11,7 @@ import { Home } from './features/home/home';
 
 @Component({
   selector: 'app-root',
-  imports: [Home, TechStack],
+  imports: [Home, TechStack, AsciiMark],
   templateUrl: './app.html',
   host: { class: 'block', '(window:popstate)': 'syncLanguage()' },
 })
@@ -19,6 +21,7 @@ export class App {
   readonly copyError = signal(false);
   private resetMessage?: number;
   readonly projects = projects;
+  readonly stepProject = stepProject;
   readonly shortcuts = [
     { id: 'projects', icon: 'folder', fr: 'Projets', en: 'Projects' },
     { id: 'tech-stack', icon: 'layers', fr: 'Tech stack', en: 'Tech stack' },
@@ -36,9 +39,10 @@ export class App {
     this.syncLanguage(inject(PlatformLocation).pathname);
     const host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
     const destroy = inject(DestroyRef);
-    destroy.onDestroy(() => window.clearTimeout(this.resetMessage));
+    destroy.onDestroy(() => clearTimeout(this.resetMessage));
     afterNextRender(() => {
       if (!window.matchMedia || !window.IntersectionObserver) return;
+      destroy.onDestroy(watchProjectNavigation(host));
       const blocks = Array.from(host.querySelectorAll<HTMLElement>(
         '.story, #tech-stack, #valorant, #contact, footer'
       ));
@@ -60,7 +64,7 @@ export class App {
           } else {
             this.activeSection.set(visible.has(footer) ? 'contact' : current?.id ?? 'top');
           }
-        }, { rootMargin: `-${middle}px 0px 0px` });
+        }, { rootMargin: `-${middle}px -${Math.floor(innerWidth * .49)}px 0px` });
         blocks.forEach(block => tracker.observe(block));
       };
       updateTracker();

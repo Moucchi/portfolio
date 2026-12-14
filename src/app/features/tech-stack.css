@@ -4,16 +4,17 @@
   display: block;
   overflow-x: clip;
   margin-bottom: var(--space);
-  scroll-margin-top: 4vh;
 }
 section { border-inline: 1px dashed var(--dash) }
 .stack-intro, .tech-row {
   display: grid;
   border-top: 1px dashed var(--dash);
-  grid-template-columns: 36% 1fr;
 }
-.stack-intro { position: relative; isolation: isolate }
-.stack-intro > div:first-child { padding: var(--pad); border-right: 1px dashed var(--dash) }
+.stack-intro {
+  grid-template-columns: 36% minmax(0,1fr) 24%;
+  align-items: center;
+}
+.stack-intro > div:first-child { align-self: stretch; padding: var(--pad); border-right: 1px dashed var(--dash) }
 h2 {
   font-size: min(6.15vw,6.5rem);
   line-height: .84;
@@ -28,19 +29,25 @@ h2 {
   border-radius: 50%;
 }
 h2 .stack-dot { margin-left: .065em }
-.prose { align-self: end; margin: var(--pad); max-width: min(38ch,62%) }
+.prose { align-self: end; margin: var(--pad) 1rem var(--pad) var(--pad); max-width: 38ch }
 .ascii-logo {
-  position: absolute;
-  right: 2%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20%;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: center;
+  width: 84%;
+  margin-block: 1rem;
   container-type: inline-size;
   user-select: none;
   pointer-events: none;
 }
 .ascii-logo pre {
-  font: bold 3.15cqi/1.04 Consolas, "Courier New", monospace;
+  
+  font: bold 3.15cqi/1.04 "Courier New", monospace;
+  height: 28lh;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  width: 52ch;
+  margin-inline: auto;
   white-space: pre;
   color: var(--color-lilac);
   background: linear-gradient(140deg, white, var(--color-lilac) 56%, #b560f1);
@@ -77,18 +84,34 @@ li .stack-dot { width: .13em; margin: 0 .32em; flex: none }
   ul:has(.tool-name:hover) .tool-name:not(:hover) { color: #988ca9 }
   .tool-name:hover { color: var(--color-accent) }
 }
-@media (max-width: 760px) {
-  :host { --pad: 4.5vw }
-  .stack-intro,.tech-row { grid-template-columns: 1fr }
-  .stack-intro > div:first-child { border-right: 0; padding-bottom: 0 }
-  h2 { font-size: 12vw }
-  .prose { max-width: 42ch; font-size: .96rem }
-  .ascii-logo { width: 28%; top: 2vw; right: 6%; transform: none }
-  figcaption { font-size: .6rem; margin-top: .15rem }
-  dt { font-size: .68rem; margin-bottom: .8rem; padding: 0 }
-  ul { font-size: 8.45vw; line-height: 1.04 }
+@media (max-width: 900px) {
+  :host { --pad: clamp(1rem, 4vw, 2rem) }
+  .stack-intro {
+    grid-template-columns: minmax(0, 1fr) 46%;
+    gap: var(--pad) .5rem;
+    padding: var(--pad);
+  }
+  .stack-intro > div:first-child { display: contents }
+  .eyebrow, .prose { grid-column: 1 / -1 }
+  h2 { font-size: min(12.5vw, 5.5rem); margin: 0 }
+  .ascii-logo {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(100%, 12rem);
+    margin: 0;
+  }
+  .ascii-logo pre { -webkit-text-stroke: .03em var(--color-lilac) }
+  figcaption { font-size: clamp(.625rem, 2.7vw, .75rem); margin-top: .35rem }
+  .prose { margin: 0; max-width: 52ch; font-size: clamp(.94rem, 2.5vw, 1.1rem) }
 }
-@media (max-width: 400px) {
-  .ascii-logo { top: calc(var(--pad) + 1.55rem); width: 25% }
-  figcaption { font-size: .62rem }
+@media (max-width: 760px) {
+  .tech-row { grid-template-columns: minmax(0, 1fr) }
+  dt { font-size: .68rem; margin-bottom: .8rem; padding: 0 }
+  ul { font-size: min(8.45vw, 3rem); line-height: 1.04 }
+}
+@media (max-height: 480px) and (min-width: 540px) {
+  :host { --pad: 1rem }
+  .ascii-logo { width: min(100%, 36svh) }
+  h2 { font-size: min(10vw, 19svh) }
+  .prose { font-size: .95rem }
 }

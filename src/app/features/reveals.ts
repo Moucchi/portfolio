@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { scrollPixel, watchWheel } from './section-scroll';
 
-const selectors = '.story:not(:first-of-type) > .spread, .stack-intro, .tech-row, .game-details, .contact';
+const selectors = '.stack-intro, .tech-row, .game-details, .contact';
 
 export function enterHome(root: HTMLElement) {
   const intro = root.querySelector<HTMLElement>('#top .intro')!;
@@ -48,11 +48,6 @@ function reveal(element: HTMLElement) {
     animation
       .from(find('.eyebrow, h2, p'), { y: 24, opacity: 0, stagger: .07 }, 0)
       .from(find('.stack-dot'), { scale: 0 }, .22);
-  } else if (element.matches('.spread')) {
-    animation
-      .from(find('.story-copy h2'), { yPercent: 112, duration: .72 }, 0)
-      .from(find('.story-copy > :not(.title-mask)'), { y: 24, opacity: 0, stagger: .055 }, .06)
-      .from(find('.project-art'), { opacity: 0, scale: .91, duration: .8 }, 0);
   } else {
     animation.from(find(':scope > div:first-child > *, :scope > dl > div'),
       { opacity: 0, y: 25, stagger: .055 }, 0);
@@ -78,6 +73,7 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   const wave = wipe.querySelector('svg')!;
   const projects = root.querySelector<HTMLElement>('#projects')!;
   let range = 1;
+  let overflow = 0;
   let beyondCover = false;
   const paint = () => {
     const distance = scrollPixel(window.scrollY);
@@ -88,7 +84,7 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
       entrance.progress(1);
       entrance = undefined;
     }
-    const { scale, wave: lift, covered } = wipeProgress(distance, range);
+    const { scale, wave: lift, covered } = wipeProgress(distance - overflow, range - overflow);
     const rect = scale && !covered ? dot.getBoundingClientRect() : null;
     document.documentElement.classList.toggle('scrolling-cover', !pastIndex);
     intro.style.setProperty('--expansion', String(scale));
@@ -117,8 +113,10 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   const measure = () => {
     const top = projects.getBoundingClientRect().top + window.scrollY;
     range = scrollPixel(top);
+    overflow = Math.max(0, intro.offsetHeight - innerHeight);
+    intro.style.top = -overflow + 'px';
     projects.style.setProperty('--wave-offset', (top - range) + 'px');
-    projects.style.setProperty('--wave-travel', Math.ceil(range / 2) + 'px');
+    projects.style.setProperty('--wave-travel', Math.ceil((range - overflow) / 2) + 'px');
     beyondCover = false;
     paint();
   };
@@ -137,6 +135,7 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
     projects.style.removeProperty('--wave-travel');
     projects.style.removeProperty('--wave-offset');
     document.documentElement.classList.remove('scrolling-cover');
+    intro.style.removeProperty('top');
     intro.style.removeProperty('--expansion');
     intro.style.removeProperty('--push');
     intro.style.removeProperty('visibility');

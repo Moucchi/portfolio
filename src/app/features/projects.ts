@@ -13,7 +13,7 @@ interface Project {
 export const projects: Project[] = [
   {
     "name": "RANEW",
-    "art": "ranew.svg",
+    "art": "ranew-ascii.svg",
     "icon": "water",
     "fr": {
       "type": "Projet entrepreneurial",
@@ -32,7 +32,7 @@ export const projects: Project[] = [
   },
   {
     "name": "ADEMA",
-    "art": "adema-points.webp",
+    "art": "adema-ascii.svg",
     "icon": "plane",
     "fr": {
       "type": "Stage · Aéroports de Madagascar",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
   },
   {
     "name": "Medikation",
-    "art": "docteur.webp",
+    "art": "docteur-ascii.svg",
     "icon": "capsule",
     "fr": {
       "type": "Projet personnel",
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   },
   {
     "name": "MadaPay",
-    "art": "madapay-points.webp",
+    "art": "madapay-ascii.svg",
     "icon": "wallet",
     "fr": {
       "type": "Projet académique",
@@ -89,7 +89,7 @@ export const projects: Project[] = [
   },
   {
     "name": "Vrooom",
-    "art": "vrooom-points.webp",
+    "art": "vrooom-ascii.svg",
     "icon": "wrench",
     "fr": {
       "type": "Projet académique en binôme",

@@ -74,8 +74,9 @@ it('shows five projects in order and only links public repositories', () => {
   expect(Array.from(page.querySelectorAll('.story h2'), h => h.textContent))
     .toEqual(['RANEW', 'ADEMA', 'Medikation', 'MadaPay', 'Vrooom']);
   expect(Array.from(page.querySelectorAll('.project-art img'), img => img.getAttribute('src')))
-    .toEqual(['art/ranew.svg', 'art/adema-points.webp', 'art/docteur.webp',
-      'art/madapay-points.webp', 'art/vrooom-points.webp']);
+    .toEqual(['art/ranew-ascii.svg', 'art/adema-ascii.svg', 'art/docteur-ascii.svg',
+      'art/madapay-ascii.svg', 'art/vrooom-ascii.svg']);
+  expect(page.querySelectorAll('.project-art[asciiMark] canvas')).toHaveLength(5);
   expect(page.querySelectorAll('.story a[href^="https"]')).toHaveLength(2);
 });
 
@@ -256,6 +257,46 @@ it('rotates the ASCII technology logos every second and stops offscreen', () => 
   }
 });
 
+it('resumes the ASCII rotation when Angular replaces the visible figure', () => {
+  vi.useFakeTimers();
+  const observers = new Map<Element, (visible: boolean) => void>();
+  vi.stubGlobal('IntersectionObserver', class {
+    constructor(private notify: (entries: { isIntersecting: boolean }[]) => void) {}
+    observe(element: Element) {
+      observers.set(element, visible => this.notify([{ isIntersecting: visible }]));
+    }
+    disconnect() { observers.clear(); }
+  });
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+  TestBed.overrideComponent(TechStack, {
+    set: { template: `
+      @if (en()) { <figure #art></figure> } @else { <figure #art></figure> }
+      <figcaption>{{ tools[active()] }}</figcaption>
+    ` },
+  });
+  const fixture = TestBed.createComponent(TechStack);
+  try {
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const original = root.querySelector('figure')!;
+    observers.get(original)!(true);
+    vi.advanceTimersByTime(800);
+    fixture.componentRef.setInput('en', true);
+    fixture.detectChanges();
+    const replacement = root.querySelector('figure')!;
+    expect(replacement).not.toBe(original);
+    expect(observers.has(original)).toBe(false);
+    observers.get(replacement)!(true);
+    vi.advanceTimersByTime(1000);
+    fixture.detectChanges();
+    expect(root.querySelector('figcaption')?.textContent).toBe('TypeScript');
+  } finally {
+    fixture.destroy();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  }
+});
+
 it('brings the menu down and social bar up, then reveals the period after the last letter', () => {
   const fixture = TestBed.createComponent(App);
   fixture.detectChanges();
@@ -358,11 +399,14 @@ it('smooths coarse wheel input, reverses immediately and stops at the first proj
   root.innerHTML = '<div id="projects"><section class="story"></section><section class="story"></section></div>';
   vi.stubGlobal('scrollY', 0);
   vi.spyOn(root.querySelector('#projects')!, 'getBoundingClientRect')
-    .mockImplementation(() => new DOMRect(0, 720 - scrollY, 1280, 1440));
-  root.querySelectorAll('.story').forEach((story, i) => {
-    vi.spyOn(story, 'getBoundingClientRect')
-      .mockImplementation(() => new DOMRect(0, 720 + i * 720 - scrollY, 1280, 720));
-  });
+    .mockImplementation(() => new DOMRect(0, 720 - scrollY, 1280, 720));
+  const track = document.createElement('div');
+  track.className = 'project-track';
+  const projects = root.querySelector('#projects')!;
+  track.append(...projects.children);
+  projects.append(track);
+  Object.defineProperty(track, 'clientWidth', { value: 1280 });
+  track.scrollTo = vi.fn();
   const scroll = vi.spyOn(window, 'scrollTo').mockImplementation((options: number | ScrollToOptions) => {
     if (typeof options === 'object') vi.stubGlobal('scrollY', Math.round(options.top ?? 0));
   });
@@ -404,7 +448,10 @@ it('smooths coarse wheel input, reverses immediately and stops at the first proj
     expect(scrollY).toBe(720);
     expect(wheel(-8)).toBe(true);
     wheel(90);
-    expect(scroll).toHaveBeenLastCalledWith({ top: 1440, behavior: 'smooth' });
+    expect(track.scrollTo).toHaveBeenCalledWith({ left: 1280 });
+    track.scrollLeft = 1280;
+    wheel(-90);
+    expect(track.scrollTo).toHaveBeenLastCalledWith({ left: 0 });
   } finally {
     dispose();
     quickTo.mockRestore();
@@ -435,6 +482,14 @@ it('holds the first project until the wave clears and pins it again in reverse',
   };
   const free = () => document.documentElement.classList.contains('scrolling-cover');
   try {
+    const introHeight = vi.spyOn(intro, 'offsetHeight', 'get').mockReturnValue(innerHeight + 120);
+    window.dispatchEvent(new Event('resize'));
+    pauseAt(120);
+    expect(intro.style.top).toBe('-120px');
+    expect(intro.style.getPropertyValue('--expansion')).toBe('0');
+    expect(wipe.style.visibility).not.toBe('visible');
+    introHeight.mockRestore();
+    window.dispatchEvent(new Event('resize'));
     pauseAt(240);
     const expansion = () => Number(intro.style.getPropertyValue('--expansion'));
     expect(expansion()).toBeCloseTo(240 / 576);

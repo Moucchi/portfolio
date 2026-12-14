@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, DestroyRef, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import {
+  afterRenderEffect, ChangeDetectionStrategy, Component, ElementRef, input, signal, untracked, viewChild,
+} from '@angular/core';
 
 import { logos } from './tech-logos';
 
@@ -25,11 +27,11 @@ export class TechStack {
   protected readonly frame = signal<string>(logos.Java);
   protected readonly tools = this.groups.flatMap(group => [...group.tools]);
   protected readonly active = signal(0);
-  private readonly art = viewChild.required<ElementRef>('art');
+  private readonly art = viewChild.required<ElementRef<HTMLElement>>('art');
 
   constructor() {
-    const destroy = inject(DestroyRef);
-    afterNextRender(() => {
+    afterRenderEffect(onCleanup => {
+      const figure = this.art().nativeElement;
       if (!window.matchMedia || !window.IntersectionObserver) return;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       let timer: number | undefined;
@@ -55,23 +57,23 @@ export class TechStack {
       };
       const sync = () => {
         window.clearTimeout(timer);
-        this.frame.set(logos[this.tools[this.active()]]);
+        this.frame.set(logos[this.tools[untracked(this.active)]]);
         if (visible && !document.hidden && !reduced.matches) hold();
       };
-      const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting;
         sync();
       });
       const applyMotion = () => {
         observer.disconnect();
         visible = false;
         sync();
-        if (!reduced.matches) observer.observe(this.art().nativeElement);
+        if (!reduced.matches) observer.observe(figure);
       };
       applyMotion();
       document.addEventListener('visibilitychange', sync);
       reduced.addEventListener('change', applyMotion);
-      destroy.onDestroy(() => {
+      onCleanup(() => {
         window.clearTimeout(timer);
         observer.disconnect();
         document.removeEventListener('visibilitychange', sync);
