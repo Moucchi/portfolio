@@ -1,3 +1,156 @@
+<a class="skip" href="{{page}}#projects">{{ en ? 'Skip to projects' : 'Aller aux projets' }}</a>
+<div class="reading-scale" aria-hidden="true"></div>
+<div class="project-wipe" aria-hidden="true">
+  <span></span>
+  <svg viewBox="0 0 2000 1080" preserveAspectRatio="none" focusable="false">
+    <path d="M0 0V1040 C83 1061 167 1080 250 1080
+      S417 1061 500 1040 667 1000 750 1000 917 1019 1000 1040
+      1167 1080 1250 1080 1417 1061 1500 1040 1667 1000 1750 1000 1917 1019 2000 1040
+      V0Z"/>
+  </svg>
+</div>
 <main>
-  <home />
+  <div id="top">
+    <div class="intro">
+      <header class="shell">
+        <a class="logo" href="{{page}}#top">Moucchi<span>.</span></a>
+        <nav [attr.aria-label]="en ? 'Main' : 'Navigation principale'">
+          @for (link of shortcuts; track link.id) {
+            <a [href]="page + '#' + link.id" [attr.lang]="link.id === 'tech-stack' ? 'en' : null">
+              <span class="roll"><span>{{ en ? link.en : link.fr }}</span></span>
+            </a>
+          }
+        </nav>
+        <button class="lang" (click)="toggle()" [attr.aria-label]="en ? 'Switch to French' : 'Passer en anglais'">
+          <span [class.chosen]="!en">FR</span> <span class="slash">/</span> <span [class.chosen]="en">EN</span>
+        </button>
+      </header>
+      <home [page]="page" [en]="en" />
+    </div>
+  </div>
+  <nav class="page-shortcuts" [style.--link-count]="shortcuts.length + 1"
+       [attr.aria-label]="en ? 'Quick links' : 'Accès rapide'">
+    <a href="{{page}}#top" [attr.aria-current]="activeSection() === 'top' ? 'location' : null">
+      <svg class="icon" aria-hidden="true"><use href="icons.svg?v=5#home"/></svg>
+      <span>{{ en ? 'Home' : 'Accueil' }}</span>
+    </a>
+    @for (link of shortcuts; track link.id) {
+      <a [href]="page + '#' + link.id" [attr.lang]="link.id === 'tech-stack' ? 'en' : null"
+         [attr.aria-current]="activeSection() === link.id ? 'location' : null">
+        <svg class="icon" aria-hidden="true"><use [attr.href]="'icons.svg?v=5#' + link.icon"/></svg>
+        <span>{{ en ? link.en : link.fr }}</span>
+      </a>
+    }
+  </nav>
+  <div id="projects">
+    <div class="project-list">
+      <nav class="project-index" [attr.aria-label]="en ? 'Project index' : 'Index des projets'">
+        <div class="shell">
+          @for (project of projects; track project.name; let i = $index) {
+            <a [href]="page + '#' + project.name" [style.--tone]="project.color"
+               [attr.aria-current]="active() === project.name ? 'location' : null">
+              <span>0{{i + 1}}</span>{{project.name}}
+            </a>
+          }
+        </div>
+      </nav>
+      @for (project of projects; track project.name) {
+        @let copy = en ? project.en : project.fr;
+        <section class="story" [id]="project.name" [style.--tone]="project.color"
+                 [attr.aria-labelledby]="project.name+'-title'">
+          <div class="shell spread" [class.reversed]="$even">
+            <div class="story-copy">
+              <div class="project-type">{{copy.type}}</div>
+              <div class="title-mask"><h2 [id]="project.name+'-title'">{{project.name}}</h2></div>
+              <h3>{{copy.title}}</h3>
+              <p>{{copy.body}}</p>
+              <ul class="stack" [attr.aria-label]="en ? 'Technologies used' : 'Technologies utilisées'">
+                @for (tech of project.stack; track tech) { <li>{{tech}}</li> }
+              </ul>
+              @if (project.demo || project.repo) {
+                <div class="links">
+                  @if (project.demo) {
+                    <a [href]="project.demo">{{en ? 'Live demo' : 'Démo'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+                  }
+                  @if (project.repo) {
+                    <a [href]="'https://github.com/Moucchi/' + project.repo">GitHub <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+                  }
+                </div>
+              }
+            </div>
+            <div class="project-art" aria-hidden="true">
+              <svg class="project-symbol" focusable="false">
+                <use [attr.href]="'icons.svg?v=5#' + project.icon"/>
+              </svg>
+              <img width="940" height="940" loading="lazy" decoding="async" alt=""
+                   [src]="'art/' + project.art">
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+  <tech-stack id="tech-stack" class="shell" [en]="en" />
+  <section class="gaming" id="valorant" aria-labelledby="game-heading">
+    <div class="shell eyebrow game-label">{{en ? 'After hours' : 'Hors du code'}} · Valorant</div>
+    <div class="game-panel">
+      <img class="gaming-scene" src="art/hors-du-code.webp" width="2042" height="770"
+           loading="lazy" decoding="async"
+           [alt]="en ? 'Pencil sketch of Rem and Raze almost touching fingertips between Seven and Reyna'
+                     : 'Croquis de Rem et Raze qui se frôlent du bout des doigts entre Seven et Reyna'">
+      <div class="shell game-details">
+        <div>
+          <h2 id="game-heading">Jena<span>#</span>Kanto</h2>
+          <p>{{en ? 'Competitive' : 'Compétitif'}} · PC · V26 {{en ? 'Act' : 'Acte'}} VI · <time datetime="2026-12-14">{{en ? '14 Dec 2026' : '14 déc. 2026'}}</time></p>
+          <div class="links">
+            <a href="https://tracker.gg/valorant/profile/riot/Jena%23Kanto">{{en ? 'Latest stats on Tracker.gg' : 'Stats à jour sur Tracker.gg'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+          </div>
+        </div>
+        <dl class="stats">
+          <div>
+            <dt>{{en ? 'Rank' : 'Rang'}}</dt>
+            <dd>
+              <svg class="gem" aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" fill="none">
+                <path d="m20 2 17 18-17 18L3 20Z M20 2l9 18-9 18-9-18ZM3 20h34M11 11h18M11 29h18"/>
+                <path fill="currentColor" d="m20 11 5 9-5 9-5-9Z"/>
+              </svg>
+              {{en ? 'Diamond' : 'Diamant'}} 1
+            </dd>
+          </div>
+          <div><dt>{{en ? 'Matches' : 'Parties'}}</dt><dd>89</dd></div>
+          <div><dt>{{en ? 'Win rate' : 'Victoires'}}</dt><dd>{{en ? '51.7%' : '51,7 %'}}</dd></div>
+          <div><dt>K/D</dt><dd>{{en ? '1.02' : '1,02'}}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="shell block-section contact" id="contact" aria-labelledby="contact-heading">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2 id="contact-heading">{{en ? 'Get in touch' : 'Échangeons'}}<span>.</span></h2>
+      <div class="mail-row">
+        <a class="email" [href]="'mailto:'+email">{{email}}</a>
+        <button class="round" (click)="copyEmail()" [attr.aria-label]="en ? 'Copy email address' : 'Copier l’adresse e-mail'"
+                [title]="en ? 'Copy email address' : 'Copier l’adresse e-mail'">
+          <svg aria-hidden="true" class="icon"><use [attr.href]="copied() ? 'icons.svg#check' : 'icons.svg#copy'"/></svg>
+        </button>
+      </div>
+      <div role="status" class="feedback">
+        @if (copied()) { {{en ? 'Address copied' : 'Adresse copiée'}} }
+        @if (copyError()) { {{en ? 'Select the address to copy it manually.' : 'Sélectionne l’adresse pour la copier manuellement.'}} }
+      </div>
+      <div class="actions">
+        <a class="primary" [href]="'mailto:'+email">{{en ? 'Send an email' : 'Envoyer un e-mail'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+        <a class="secondary" href="https://www.moucchi.me/CV-Emmanuel-Rafidinjanahary.pdf" download><svg class="icon " aria-hidden="true"><use href="icons.svg#download"/></svg> {{en ? 'CV (French)' : 'Mon CV'}}</a>
+      </div>
+    </div>
+  </section>
 </main>
+<footer class="shell">
+  <span>© 2026 Emmanuel Rafidinjanahary</span>
+  <div class="socials">
+      <a href="https://github.com/Moucchi"><svg class="icon " aria-hidden="true"><use href="icons.svg#github"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/moucchi/"><svg class="icon " aria-hidden="true"><use href="icons.svg#linkedin"/></svg>LinkedIn</a>
+    </div>
+  <a class="round" href="{{page}}#top" [attr.aria-label]="en ? 'Back to top' : 'Retour en haut'"><svg class="icon up" aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+</footer>

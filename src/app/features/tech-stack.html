@@ -1,0 +1,32 @@
+<section aria-labelledby="stack-heading">
+  <div class="stack-intro">
+    <div>
+      <div class="eyebrow">{{ en() ? 'Toolbox' : 'Boîte à outils' }}</div>
+      <h2 id="stack-heading" lang="en">Tech <br>stack<span class="stack-dot" aria-hidden="true"></span></h2>
+    </div>
+    <p class="prose">{{ en()
+      ? 'The tools I use to build web apps and connect devices, from sensors to screens.'
+      : 'Du capteur à l’écran, les outils que j’utilise pour développer mes applications.' }}</p>
+    <figure #art class="ascii-logo" aria-hidden="true">
+      <pre [textContent]="frame()"></pre>
+      <figcaption>{{ tools[active()] }}</figcaption>
+    </figure>
+  </div>
+  <dl>
+    @for (group of groups; track group.en) {
+      <div class="tech-row">
+        <dt>{{ en() ? group.en : group.fr }}</dt>
+        <dd>
+          <ul role="list">
+            @for (tool of group.tools; track tool) {
+              <li>
+                <span class="tool-mask"><span class="tool-name">{{ tool }}</span></span>
+                @if (!$last) { <span class="stack-dot" aria-hidden="true"></span> }
+              </li>
+            }
+          </ul>
+        </dd>
+      </div>
+    }
+  </dl>
+</section>
