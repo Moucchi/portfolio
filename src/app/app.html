@@ -37,13 +37,13 @@
   <nav class="page-shortcuts" [style.--link-count]="shortcuts.length + 1"
        [attr.aria-label]="en ? 'Quick links' : 'Accès rapide'">
     <a href="{{page}}#top" [attr.aria-current]="activeSection() === 'top' ? 'location' : null">
-      <svg class="icon" aria-hidden="true"><use href="icons.svg?v=5#home"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="icons.svg#home"/></svg>
       <span>{{ en ? 'Home' : 'Accueil' }}</span>
     </a>
     @for (link of shortcuts; track link.id) {
       <a [href]="page + '#' + link.id" [attr.lang]="link.id === 'tech-stack' ? 'en' : null"
          [attr.aria-current]="activeSection() === link.id ? 'location' : null">
-        <svg class="icon" aria-hidden="true"><use [attr.href]="'icons.svg?v=5#' + link.icon"/></svg>
+        <svg class="icon" aria-hidden="true"><use [attr.href]="'icons.svg#' + link.icon"/></svg>
         <span>{{ en ? link.en : link.fr }}</span>
       </a>
     }
@@ -97,7 +97,7 @@
               </div>
               <div class="project-art relative isolate aspect-square w-[min(100%,73svh)] justify-self-center" asciiMark aria-hidden="true">
                 <svg class="project-symbol absolute top-0 right-0 z-[1] aspect-square h-auto w-[clamp(3.25rem,17%,6.5rem)] fill-none stroke-white stroke-[1.85] text-(--tone) [stroke-linecap:round] [stroke-linejoin:round]" focusable="false">
-                  <use [attr.href]="'icons.svg?v=6#' + project.icon"/>
+                  <use [attr.href]="'icons.svg#' + project.icon"/>
                 </svg>
                 <img fill alt="" [ngSrc]="'art/' + project.art">
                 <canvas></canvas>
@@ -111,12 +111,22 @@
   <tech-stack id="tech-stack" class="shell" [en]="en" />
   <section class="gaming" id="valorant" aria-labelledby="game-heading">
     <div class="shell eyebrow game-label min-h-(--label-height)">{{en ? 'After hours' : 'Hors du code'}} · Valorant</div>
-    <div class="game-panel">
-      <div class="gaming-scene">
-        <img class="object-cover object-[46%_66%]" fill ngSrc="art/hors-du-code.webp"
-             [alt]="en ? 'Pencil sketch of Rem and Raze almost touching fingertips between Seven and Reyna'
-                       : 'Croquis de Rem et Raze qui se frôlent du bout des doigts entre Seven et Reyna'">
-      </div>
+    <div #gamePanel class="game-panel">
+      @defer (on viewport({ trigger: gamePanel, rootMargin: '900px 0px' })) {
+        <picture class="gaming-scene">
+          <source type="image/avif" sizes="120vw"
+                  srcset="art/responsive/hors-du-code-640.avif 640w, art/responsive/hors-du-code-896.avif 896w,
+                          art/responsive/hors-du-code-1280.avif 1280w, art/responsive/hors-du-code-1600.avif 1600w,
+                          art/responsive/hors-du-code-2042.avif 2042w">
+          <source type="image/webp" sizes="120vw"
+                  srcset="art/responsive/hors-du-code-640.webp 640w, art/responsive/hors-du-code-896.webp 896w,
+                          art/responsive/hors-du-code-1280.webp 1280w, art/responsive/hors-du-code-1600.webp 1600w,
+                          art/hors-du-code.webp 2042w">
+          <img class="object-cover object-[46%_66%]" fill ngSrc="art/hors-du-code.webp"
+               [alt]="en ? 'Pencil sketch of Rem and Raze almost touching fingertips between Seven and Reyna'
+                         : 'Croquis de Rem et Raze qui se frôlent du bout des doigts entre Seven et Reyna'">
+        </picture>
+      }
       <div class="shell game-details row-start-2 grid grid-cols-[.95fr_1.05fr] items-center gap-[7vw]">
         <div>
           <h2 id="game-heading">Jena<span>#</span>Kanto</h2>

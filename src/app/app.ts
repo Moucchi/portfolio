@@ -43,42 +43,51 @@ export class App {
     destroy.onDestroy(() => clearTimeout(this.resetMessage));
     afterNextRender(() => {
       if (!window.matchMedia || !window.IntersectionObserver) return;
-      destroy.onDestroy(watchProjectNavigation(host));
-      const blocks = Array.from(host.querySelectorAll<HTMLElement>(
-        '.story, #tech-stack, #valorant, #contact, footer'
-      ));
-      const footer = host.querySelector('footer')!;
-      let tracker: IntersectionObserver;
-      const updateTracker = () => {
-        tracker?.disconnect();
-        const visible = new Set<Element>();
-        const middle = Math.floor(window.innerHeight / 2);
-        tracker = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) visible.add(entry.target);
-            else visible.delete(entry.target);
-          }
-          const current = blocks.find(block => visible.has(block));
-          if (current?.classList.contains('story')) {
-            this.active.set(current.id);
-            this.activeSection.set('projects');
-          } else {
-            this.activeSection.set(visible.has(footer) ? 'contact' : current?.id ?? 'top');
-          }
-        }, { rootMargin: `-${middle}px -${Math.floor(innerWidth * .49)}px 0px` });
-        blocks.forEach(block => tracker.observe(block));
-      };
-      updateTracker();
-      window.addEventListener('resize', updateTracker);
-      destroy.onDestroy(() => {
-        tracker.disconnect();
-        window.removeEventListener('resize', updateTracker);
-      });
+      const start = () => {
+        destroy.onDestroy(watchProjectNavigation(host));
+        const blocks = Array.from(host.querySelectorAll<HTMLElement>(
+          '.story, #tech-stack, #valorant, #contact, footer'
+        ));
+        const footer = host.querySelector('footer')!;
+        let tracker: IntersectionObserver;
+        const updateTracker = () => {
+          tracker?.disconnect();
+          const visible = new Set<Element>();
+          const middle = Math.floor(window.innerHeight / 2);
+          tracker = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) visible.add(entry.target);
+              else visible.delete(entry.target);
+            }
+            const current = blocks.find(block => visible.has(block));
+            if (current?.classList.contains('story')) {
+              this.active.set(current.id);
+              this.activeSection.set('projects');
+            } else {
+              this.activeSection.set(visible.has(footer) ? 'contact' : current?.id ?? 'top');
+            }
+          }, { rootMargin: `-${middle}px -${Math.floor(innerWidth * .49)}px 0px` });
+          blocks.forEach(block => tracker.observe(block));
+        };
+        updateTracker();
+        window.addEventListener('resize', updateTracker);
+        destroy.onDestroy(() => {
+          tracker.disconnect();
+          window.removeEventListener('resize', updateTracker);
+        });
 
-      const media = gsap.matchMedia();
-      media.add('(prefers-reduced-motion: no-preference)', () => observeReveals(host));
-      destroy.onDestroy(() => media.revert());
-      if (window.ResizeObserver) destroy.onDestroy(watchReadingScale(host));
+        const media = gsap.matchMedia();
+        media.add('(prefers-reduced-motion: no-preference)', () => observeReveals(host));
+        destroy.onDestroy(() => media.revert());
+        if (window.ResizeObserver) destroy.onDestroy(watchReadingScale(host));
+      };
+      if (!window.ResizeObserver) return start();
+      const ready = new ResizeObserver(() => {
+        ready.disconnect();
+        start();
+      });
+      ready.observe(this.doc.documentElement);
+      destroy.onDestroy(() => ready.disconnect());
     });
   }
 

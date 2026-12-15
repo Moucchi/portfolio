@@ -1,12 +1,23 @@
 import { watchPageSwipes } from './features/project-swipes';
 import { readingPosition } from './features/reading-scale';
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { gsap } from 'gsap';
 import { TechStack } from './features/tech-stack';
 import { scrollPixel, sectionStops, watchWheel } from './features/section-scroll';
 import { enterHome, watchHero, wipeProgress } from './features/reveals';
 import { App } from './app';
+
+class ViewportStub {
+  observe(_: Element) {}
+  unobserve(_: Element) {}
+  disconnect() {}
+}
+beforeEach(() => {
+  vi.stubGlobal('IntersectionObserver', ViewportStub);
+  TestBed.configureTestingModule({ deferBlockBehavior: DeferBlockBehavior.Manual });
+});
+afterEach(() => { vi.unstubAllGlobals(); });
 
 it('renders the bilingual portfolio and resolves internal links', () => {
   const fixture = TestBed.createComponent(App);
@@ -82,6 +93,15 @@ it('shows five projects in order and only links public repositories', () => {
   expect(page.querySelectorAll('.story a[href^="https"]')).toHaveLength(2);
 });
 
+it('shares one SVG file across the header, projects, shortcuts and contact links', () => {
+  const fixture = TestBed.createComponent(App);
+  fixture.detectChanges();
+  const page: HTMLElement = fixture.nativeElement;
+  const sprites = Array.from(page.querySelectorAll('svg use'), use =>
+    use.getAttribute('href')?.split('#')[0]);
+  expect(new Set(sprites)).toEqual(new Set(['icons.svg']));
+});
+
 it('pairs each project with its own decorative symbol', () => {
   const fixture = TestBed.createComponent(App);
   fixture.detectChanges();
@@ -91,14 +111,20 @@ it('pairs each project with its own decorative symbol', () => {
     .toEqual(['water', 'plane', 'capsule', 'wallet', 'wrench']);
 });
 
-it('exposes working contact paths and a dated gaming snapshot', () => {
+it('loads the illustration separately from the gaming stats and contact links', async () => {
   const fixture = TestBed.createComponent(App);
   fixture.detectChanges();
   const page: HTMLElement = fixture.nativeElement;
+  expect(page.querySelector('#valorant time')).toBeTruthy();
+  expect(page.querySelector('#valorant picture')).toBeNull();
+  const [, art] = await fixture.getDeferBlocks();
+  await art.render(DeferBlockState.Complete);
   const scene = page.querySelector<HTMLImageElement>('#valorant img')!;
   expect(scene.getAttribute('loading')).toBe('lazy');
   expect(scene.getAttribute('src')).toBe('art/hors-du-code.webp');
   expect(scene.hasAttribute('fill')).toBe(true);
+  expect(Array.from(page.querySelectorAll('.gaming-scene source'), el => el.getAttribute('type')))
+    .toEqual(['image/avif', 'image/webp']);
   const mail = page.querySelector<HTMLAnchorElement>('.email')!;
   expect(mail.getAttribute('href')).toBe('mailto:' + mail.textContent);
   expect(page.querySelectorAll('a[download]')).toHaveLength(2);
@@ -151,6 +177,7 @@ it('leaves every section readable when motion is reduced', () => {
   const watch = vi.fn();
   vi.stubGlobal('IntersectionObserver', class {
     observe = watch;
+    unobserve() {}
     disconnect() {}
   });
   vi.stubGlobal('matchMedia', (query: string) => ({
@@ -164,7 +191,7 @@ it('leaves every section readable when motion is reduced', () => {
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
     const observed = watch.mock.calls.map(([element]) => element);
-    expect(observed).toEqual(Array.from(root.querySelectorAll(
+    expect(observed.filter(el => !el.matches('.game-panel, .ascii-logo'))).toEqual(Array.from(root.querySelectorAll(
       '.story, #tech-stack, #valorant, #contact, footer'
     )));
     expect(root.querySelector('.tool-name[style], .letter[style], .typed[style]')).toBeNull();
@@ -178,8 +205,11 @@ it('marks one shortcut while scrolling across projects, sections and the end of 
   type Change = { target: Element; isIntersecting: boolean };
   let notify: (entries: Change[]) => void = () => {};
   vi.stubGlobal('IntersectionObserver', class {
-    constructor(callback: typeof notify) { notify = callback; }
+    constructor(callback: typeof notify, options?: IntersectionObserverInit) {
+      if (options?.rootMargin?.startsWith('-')) notify = callback;
+    }
     observe() {}
+    unobserve() {}
     disconnect() {}
   });
   vi.stubGlobal('matchMedia', (query: string) => ({
@@ -215,15 +245,19 @@ it('marks one shortcut while scrolling across projects, sections and the end of 
   }
 });
 
-it('rotates the ASCII technology logos every second and stops offscreen', () => {
+it('rotates the ASCII technology logos every second and stops offscreen', async () => {
   vi.useFakeTimers();
   let visibility: (entries: { isIntersecting: boolean }[]) => void = () => {};
   vi.stubGlobal('IntersectionObserver', class {
-    constructor(callback: typeof visibility) { visibility = callback; }
+    constructor(callback: typeof visibility, options?: IntersectionObserverInit) {
+      if (!options?.rootMargin) visibility = callback;
+    }
     observe() {}
+    unobserve() {}
     disconnect() {}
   });
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+  await TestBed.configureTestingModule({ imports: [TechStack] }).compileComponents();
   const fixture = TestBed.createComponent(TechStack);
   try {
     fixture.detectChanges();
@@ -231,6 +265,10 @@ it('rotates the ASCII technology logos every second and stops offscreen', () => 
     const caption = () => root.querySelector('figcaption')?.textContent;
     const logo = () => root.querySelector('pre')?.textContent;
     const java = logo();
+    expect(java?.split('\n')).toHaveLength(28);
+    const [rotation] = await fixture.getDeferBlocks();
+    await rotation.render(DeferBlockState.Complete);
+    expect(logo()).toBe(java);
     visibility([{ isIntersecting: true }]);
     vi.advanceTimersByTime(850);
     fixture.detectChanges();
@@ -260,7 +298,7 @@ it('rotates the ASCII technology logos every second and stops offscreen', () => 
   }
 });
 
-it('resumes the ASCII rotation when Angular replaces the visible figure', () => {
+it('resumes the ASCII rotation when Angular replaces the visible figure', async () => {
   vi.useFakeTimers();
   const observers = new Map<Element, (visible: boolean) => void>();
   vi.stubGlobal('IntersectionObserver', class {
@@ -273,10 +311,17 @@ it('resumes the ASCII rotation when Angular replaces the visible figure', () => 
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   TestBed.overrideComponent(TechStack, {
     set: { template: `
-      @if (en()) { <figure #art></figure> } @else { <figure #art></figure> }
+      @if (en()) {
+        <figure #art></figure>
+        <ng-container [rotateLogos]="art" [tools]="tools" [(frame)]="frame" [(active)]="active" />
+      } @else {
+        <figure #art></figure>
+        <ng-container [rotateLogos]="art" [tools]="tools" [(frame)]="frame" [(active)]="active" />
+      }
       <figcaption>{{ tools[active()] }}</figcaption>
     ` },
   });
+  await TestBed.configureTestingModule({ imports: [TechStack] }).compileComponents();
   const fixture = TestBed.createComponent(TechStack);
   try {
     fixture.detectChanges();
@@ -493,7 +538,7 @@ it('holds the first project until the wave clears and pins it again in reverse',
     expect(wipe.style.visibility).not.toBe('visible');
     introHeight.mockRestore();
     window.dispatchEvent(new Event('resize'));
-    vi.spyOn(root.querySelector('.period')!, 'getBoundingClientRect')
+    const dotRect = vi.spyOn(root.querySelector('.period')!, 'getBoundingClientRect')
       .mockReturnValue(new DOMRect(312, 190, 8, 8));
     Object.defineProperty(wipe, 'clientWidth', { value: 390 });
     Object.defineProperty(wipe, 'clientHeight', { value: 710 });
@@ -502,6 +547,13 @@ it('holds the first project until the wave clears and pins it again in reverse',
       .toContain('translate3d(316px,194px,0) translate(-50%,-50%)');
     const expansion = () => Number(intro.style.getPropertyValue('--expansion'));
     expect(expansion()).toBeCloseTo(240 / 576);
+    pauseAt(310);
+    expect(dotRect).toHaveBeenCalledTimes(1);
+    expect(expansion()).toBeCloseTo(310 / 576);
+    dotRect.mockReturnValue(new DOMRect(320, 198, 8, 8));
+    window.dispatchEvent(new Event('resize'));
+    expect(dotRect).toHaveBeenCalledTimes(2);
+    expect(wipe.querySelector('span')!.style.transform).toContain('translate3d(324px,202px,0)');
     expect(free()).toBe(true);
     expect(intro.style.visibility).not.toBe('hidden');
     expect(scroll).not.toHaveBeenCalled();

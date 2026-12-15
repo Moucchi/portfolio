@@ -24,19 +24,28 @@ export function watchReadingScale(root: HTMLElement) {
   const sections = root.querySelectorAll<HTMLElement>('#projects, #tech-stack, #valorant, #contact');
   let points: Stop[] = [];
   let pending = 0;
+  let trackWidth = 1;
+  let slide = 0;
   const update = () => {
     pending = 0;
-    const slide = track.scrollLeft / Math.max(1, track.clientWidth);
+    if (!points.length) return;
     const progress = readingPosition(points, window.scrollY, slide);
     const nearest = Math.round(progress);
     scale.style.setProperty('--progress', String(progress / Math.max(1, points.length - 1)));
-    input.value = String(nearest);
-    input.setAttribute('aria-valuetext', points[nearest].name);
+    if (input.valueAsNumber !== nearest) input.valueAsNumber = nearest;
+    const name = points[nearest].name;
+    if (input.getAttribute('aria-valuetext') !== name) input.setAttribute('aria-valuetext', name);
   };
   const schedule = () => {
     if (!pending) pending = requestAnimationFrame(update);
   };
+  const onSlide = () => {
+    slide = track.scrollLeft / trackWidth;
+    schedule();
+  };
   const measure = () => {
+    trackWidth = Math.max(1, track.clientWidth);
+    slide = track.scrollLeft / trackWidth;
     const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     points = [{ y: 0, name: 'Moucchi' }];
     for (const section of sections) {
@@ -60,7 +69,7 @@ export function watchReadingScale(root: HTMLElement) {
     const point = points[input.valueAsNumber];
     if (!point) return;
     if (point.slide !== undefined || point.y === 0) {
-      smoothScroll(track, (point.slide ?? 0) * track.clientWidth);
+      smoothScroll(track, (point.slide ?? 0) * trackWidth);
     }
     smoothScroll(document.documentElement, point.y);
   };
@@ -74,18 +83,18 @@ export function watchReadingScale(root: HTMLElement) {
   };
   const observer = new ResizeObserver(measure);
   observer.observe(root);
+  observer.observe(track);
   sections.forEach(section => observer.observe(section));
-  measure();
   window.addEventListener('resize', measure);
   window.addEventListener('scroll', schedule, { passive: true });
-  track.addEventListener('scroll', schedule, { passive: true });
+  track.addEventListener('scroll', onSlide, { passive: true });
   input.addEventListener('input', seek);
   input.addEventListener('keydown', keydown);
   return () => {
     observer.disconnect();
     window.removeEventListener('resize', measure);
     window.removeEventListener('scroll', schedule);
-    track.removeEventListener('scroll', schedule);
+    track.removeEventListener('scroll', onSlide);
     input.removeEventListener('input', seek);
     input.removeEventListener('keydown', keydown);
     cancelAnimationFrame(pending);

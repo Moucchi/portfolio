@@ -1,4 +1,3 @@
-import { NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender, ChangeDetectionStrategy, Component, DestroyRef,
   ElementRef, inject, input, signal, viewChild,
@@ -7,7 +6,6 @@ import { gsap } from 'gsap';
 
 @Component({
   selector: 'home',
-  imports: [NgOptimizedImage],
   templateUrl: './home.html',
   styleUrl: './home.css',
   host: { class: 'block' },
@@ -16,6 +14,12 @@ import { gsap } from 'gsap';
 export class Home {
   readonly en = input(false);
   readonly page = input('');
+  protected readonly lanternSizes = [
+    '(min-width: 540px) and (max-height: 500px) min(37vw, 68svh)',
+    '(max-width: 760px) and (max-height: 830px) min(77vw, clamp(7rem, 100svh - 28rem, 21rem))',
+    '(max-width: 760px) min(85vw, clamp(9rem, 100svh - 30rem, 24rem))',
+    'min(47vw, 48.25rem, max(22rem, 73svh))',
+  ].join(', ');
   protected readonly titles = [
     'Full-stack Developer.',
     'Java & Angular Fullstack Developer.',

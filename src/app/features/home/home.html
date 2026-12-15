@@ -24,8 +24,19 @@
       </div>
     </div>
     <figure class="lantern relative aspect-square justify-self-center">
-      <img width="1254" height="1254" priority ngSrc="art/lanterne.webp"
-           [alt]="en() ? 'Black cat curled up on a glowing lantern' : 'Chat noir allongé sur une lanterne lumineuse'">
+      
+      <picture>
+        <source type="image/avif" [attr.sizes]="lanternSizes"
+                srcset="art/responsive/lanterne-384.avif 384w, art/responsive/lanterne-576.avif 576w,
+                        art/responsive/lanterne-768.avif 768w, art/responsive/lanterne-1024.avif 1024w,
+                        art/responsive/lanterne-1254.avif 1254w">
+        <img width="1254" height="1254" loading="eager" fetchpriority="high"
+             [attr.sizes]="lanternSizes" src="art/lanterne.webp"
+             srcset="art/responsive/lanterne-384.webp 384w, art/responsive/lanterne-576.webp 576w,
+                     art/responsive/lanterne-768.webp 768w, art/responsive/lanterne-1024.webp 1024w,
+                     art/lanterne.webp 1254w"
+             [alt]="en() ? 'Black cat curled up on a glowing lantern' : 'Chat noir allongé sur une lanterne lumineuse'">
+      </picture>
     </figure>
   </div>
   <div class="hero-foot flex min-h-[clamp(5.2rem,11svh,7rem)] items-center gap-[1.6rem] border-t border-rule py-4 max-[761px]:min-h-15 max-[761px]:flex-wrap max-[761px]:gap-[.4rem] max-[761px]:border-0 max-[761px]:py-1">

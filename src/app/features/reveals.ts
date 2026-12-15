@@ -112,23 +112,33 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
     }
     return true;
   };
-  const paint = (event?: Event) => {
-    const distance = scrollPixel(window.scrollY);
+  const measureCircle = () => {
+    const rect = dot.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const side = wipe.clientWidth || innerWidth;
+    const height = wipe.clientHeight || innerHeight;
+    const diameter = 2 * Math.hypot(Math.max(x, side - x), Math.max(y, height - y)) + 2;
+    return { x, y, side, diameter, width: rect.width };
+  };
+  let bounds: ReturnType<typeof measureCircle> | undefined;
+  const paint = (event?: Event, distance = scrollPixel(window.scrollY)) => {
     const direction = Math.sign(distance - lastScroll);
     lastScroll = distance;
     const pastIndex = distance > range + 1;
     if (beyondCover && pastIndex) return;
     beyondCover = pastIndex;
+    const { scale, wave: lift, covered } = wipeProgress(distance - overflow, range - overflow);
+    if (!scale || covered) bounds = undefined;
+    else if (!bounds?.width) bounds = measureCircle();
     if (distance > 0 && entrance) {
       entrance.progress(1);
       entrance = undefined;
     }
-    const { scale, wave: lift, covered } = wipeProgress(distance - overflow, range - overflow);
     if (event && direction && scale > 0 && lift < 1 && !navigating && !autoplay &&
         !document.documentElement.classList.contains('gliding')) {
       playTransition(distance, direction);
     }
-    const rect = scale && !covered ? dot.getBoundingClientRect() : null;
     document.documentElement.classList.toggle('scrolling-cover', !pastIndex);
     intro.style.setProperty('--expansion', String(scale));
     intro.style.visibility = covered ? 'hidden' : '';
@@ -139,43 +149,44 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
       wave.style.transform = `translate3d(${-33 * lift}%, ${-100 * lift}%, 0)`;
       return;
     }
-    if (!rect) {
+    if (!bounds) {
       intro.style.removeProperty('--push');
       return;
     }
 
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const side = wipe.clientWidth || innerWidth;
-    const height = wipe.clientHeight || innerHeight;
-    const diameter = 2 * Math.hypot(Math.max(x, side - x), Math.max(y, height - y)) + 2;
-    const growth = (diameter - rect.width) * scale;
+    const { x, y, width, side, diameter } = bounds;
+    const growth = (diameter - width) * scale;
     intro.style.setProperty('--push', growth / 2 + 'px');
-    const ratio = (rect.width + growth) / side;
+    const ratio = (width + growth) / side;
     circle.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${ratio})`;
   };
   const measure = () => {
     const rect = projects.getBoundingClientRect();
+    let distance = scrollPixel(window.scrollY);
     const top = rect.top + window.scrollY;
+    const viewport = innerHeight;
+    overflow = Math.max(0, intro.offsetHeight - viewport);
+    bounds = undefined;
     const previous = range;
     const inGallery = previous > 0 && lastScroll >= previous - 1 && lastScroll <= galleryEnd + 1;
     range = scrollPixel(top);
-    galleryEnd = range + Math.max(0, rect.height - innerHeight);
+    galleryEnd = range + Math.max(0, rect.height - viewport);
     if (inGallery && range !== previous && !autoplay &&
         !document.documentElement.classList.contains('gliding')) {
       const offset = Math.max(0, lastScroll - previous);
       window.scrollTo({ top: Math.min(range + offset, galleryEnd), behavior: 'instant' });
+      distance = scrollPixel(window.scrollY);
     }
-    overflow = Math.max(0, intro.offsetHeight - innerHeight);
     intro.style.top = -overflow + 'px';
     projects.style.setProperty('--wave-offset', (top - range) + 'px');
     projects.style.setProperty('--wave-travel', Math.ceil((range - overflow) / 2) + 'px');
     beyondCover = false;
-    paint();
+    paint(undefined, distance);
   };
   landing.classList.add('pinned');
   const observer = new ResizeObserver(measure);
   observer.observe(intro);
+  observer.observe(dot);
   measure();
   const stopWheel = watchWheel(root, {
     start: playTransition,

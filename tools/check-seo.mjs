@@ -13,6 +13,13 @@ assert.deepEqual([...sitemap.querySelectorAll('loc')].map(loc => loc.textContent
 assert.ok(read('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
 assert.match(read('404.html'), /name="robots" content="noindex"/);
 
+const favicon = readFileSync(join(dir, 'favicon-96.png'));
+assert.equal(favicon.readUInt32BE(16), 96);
+assert.equal(favicon.readUInt32BE(20), 96);
+const iconSelector = 'link[rel="icon"][type="image/png"][sizes="96x96"]';
+const errorPage = new JSDOM(read('404.html'), { url: origin + '/missing/page' }).window.document;
+assert.equal(errorPage.querySelector(iconSelector)?.href, origin + '/favicon-96.png');
+
 for (const [lang, path] of Object.entries(pages)) {
   const url = origin + path;
   const doc = new JSDOM(read(path + 'index.html'), { url }).window.document;
@@ -22,6 +29,7 @@ for (const [lang, path] of Object.entries(pages)) {
     return nodes[0];
   };
   assert.equal(doc.documentElement.lang, lang);
+  assert.equal(one(iconSelector).href, origin + '/favicon-96.png');
   assert.equal(one('link[rel="canonical"]').href, url);
   for (const [locale, href] of Object.entries({ ...pages, 'x-default': '/' })) {
     assert.equal(one(`link[rel="alternate"][hreflang="${locale}"]`).href, origin + href);

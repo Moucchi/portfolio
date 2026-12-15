@@ -8,6 +8,13 @@ it('presents the lantern illustration without the former gallery', () => {
   expect(root.querySelector('figure img')?.getAttribute('src')).toBe('art/lanterne.webp');
   expect(root.querySelector('figure img')?.getAttribute('fetchpriority')).toBe('high');
   expect(root.querySelector('figure img')?.getAttribute('loading')).toBe('eager');
+  const avif = root.querySelector('figure picture source[type="image/avif"]')!;
+  const webp = root.querySelector('figure picture img')!;
+  expect(avif.getAttribute('sizes')).toBe(webp.getAttribute('sizes'));
+  for (const image of [avif, webp]) {
+    expect(image.getAttribute('srcset')?.match(/\d+w/g))
+      .toEqual(['384w', '576w', '768w', '1024w', '1254w']);
+  }
   expect(root.querySelector('.gallery, .eyebrow')).toBeNull();
   expect(root.querySelectorAll('figure img')).toHaveLength(1);
 });
