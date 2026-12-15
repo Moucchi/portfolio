@@ -1,7 +1,8 @@
+import { watchReadingScale } from './features/reading-scale';
 import { AsciiMark } from './features/ascii-mark';
 import { stepProject, watchProjectNavigation } from './features/section-scroll';
 import { updatePageInfo } from './seo';
-import { DOCUMENT, PlatformLocation } from '@angular/common';
+import { DOCUMENT, NgOptimizedImage, PlatformLocation } from '@angular/common';
 import { TechStack } from './features/tech-stack';
 import { projects } from './features/projects';
 import { gsap } from 'gsap';
@@ -11,7 +12,7 @@ import { Home } from './features/home/home';
 
 @Component({
   selector: 'app-root',
-  imports: [Home, TechStack, AsciiMark],
+  imports: [Home, TechStack, AsciiMark, NgOptimizedImage],
   templateUrl: './app.html',
   host: { class: 'block', '(window:popstate)': 'syncLanguage()' },
 })
@@ -77,6 +78,7 @@ export class App {
       const media = gsap.matchMedia();
       media.add('(prefers-reduced-motion: no-preference)', () => observeReveals(host));
       destroy.onDestroy(() => media.revert());
+      if (window.ResizeObserver) destroy.onDestroy(watchReadingScale(host));
     });
   }
 

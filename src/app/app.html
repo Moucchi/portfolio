@@ -1,8 +1,13 @@
-<a class="skip" href="{{page}}#projects">{{ en ? 'Skip to projects' : 'Aller aux projets' }}</a>
-<div class="reading-scale" aria-hidden="true"></div>
-<div class="project-wipe" aria-hidden="true">
-  <span></span>
-  <svg viewBox="0 0 2000 1080" preserveAspectRatio="none" focusable="false">
+<a class="skip absolute -top-[200px] left-2.5 z-20 bg-ink p-3 focus:top-2.5" href="{{page}}#projects">{{ en ? 'Skip to projects' : 'Aller aux projets' }}</a>
+<div class="reading-scale fixed top-[21vh] right-[.7vw] z-[6] hidden h-[58vh] w-12 min-[980px]:block">
+  <input type="range" min="0" max="1" value="0" step="1" aria-orientation="vertical"
+         class="absolute inset-0 size-full cursor-pointer touch-none opacity-0 [writing-mode:vertical-lr]"
+         [attr.aria-label]="en ? 'Scroll through sections and projects' : 'Parcourir les sections et les projets'">
+  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-2 w-8 overflow-hidden"></span>
+</div>
+<div class="project-wipe pointer-events-none invisible fixed inset-0 z-[8] overflow-clip" aria-hidden="true">
+  <span class="absolute top-0 left-0 aspect-square w-full origin-center rounded-full bg-accent"></span>
+  <svg class="hidden h-[108%] w-[200%] max-w-none fill-accent" viewBox="0 0 2000 1080" preserveAspectRatio="none" focusable="false">
     <path d="M0 0V1040 C83 1061 167 1080 250 1080
       S417 1061 500 1040 667 1000 750 1000 917 1019 1000 1040
       1167 1080 1250 1080 1417 1061 1500 1040 1667 1000 1750 1000 1917 1019 2000 1040
@@ -13,17 +18,17 @@
   <div id="top">
     <div class="intro">
       <header class="shell">
-        <a class="logo" href="{{page}}#top">Moucchi<span>.</span></a>
+        <a class="logo mr-auto text-[1.8rem] font-[790] tracking-[-.06em] text-paper" href="{{page}}#top">Moucchi<span>.</span></a>
         <nav [attr.aria-label]="en ? 'Main' : 'Navigation principale'">
           @for (link of shortcuts; track link.id) {
             <a [href]="page + '#' + link.id" [attr.lang]="link.id === 'tech-stack' ? 'en' : null">
-              <span class="roll"><span>{{ en ? link.en : link.fr }}</span></span>
+              <span class="roll block overflow-hidden leading-[1.55]"><span>{{ en ? link.en : link.fr }}</span></span>
             </a>
           }
         </nav>
-        <a class="lang" [href]="en ? '/' : '/en/'" [attr.hreflang]="en ? 'fr' : 'en'"
+        <a class="lang min-h-11 gap-[.55em] font-mono text-[.82rem] text-muted" [href]="en ? '/' : '/en/'" [attr.hreflang]="en ? 'fr' : 'en'"
            (click)="toggle($event)" [attr.aria-label]="en ? 'Switch to French' : 'Passer en anglais'">
-          <span [class.chosen]="!en">FR</span> <span class="slash">/</span> <span [class.chosen]="en">EN</span>
+          <span [class.chosen]="!en">FR</span> <span class="slash text-[#9683a8]">/</span> <span [class.chosen]="en">EN</span>
         </a>
       </header>
       <home [page]="page" [en]="en" />
@@ -43,9 +48,9 @@
       </a>
     }
   </nav>
-  <div id="projects">
-    <div class="project-list">
-      <nav class="project-index" [attr.aria-label]="en ? 'Project index' : 'Index des projets'">
+  <div id="projects" tabindex="-1">
+    <div class="project-list relative">
+      <nav class="project-index sticky top-0 z-[3] h-(--index-height) border-y border-rule bg-ink" [attr.aria-label]="en ? 'Project index' : 'Index des projets'">
         <div class="shell">
           <button type="button" [disabled]="active() === projects[0].name"
                   [attr.aria-label]="en ? 'Previous project' : 'Projet précédent'"
@@ -65,22 +70,22 @@
           </button>
         </div>
       </nav>
-      <div class="project-track" #track>
+      <div class="project-track flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]" #track>
         @for (project of projects; track project.name) {
           @let copy = en ? project.en : project.fr;
-          <section class="story" [id]="project.name" [style.--tone]="project.color"
+          <section class="story grid min-h-[calc(100svh-var(--index-height))] min-w-0 flex-[0_0_100%] scroll-mt-(--index-height) snap-start grid-cols-1 items-center py-[clamp(3.5rem,7svh,7rem)]" [id]="project.name" [style.--tone]="project.color"
                    [attr.aria-labelledby]="project.name+'-title'">
-            <div class="shell spread" [class.reversed]="$even">
+            <div class="shell spread grid grid-cols-2 items-center gap-[6vw]" [class.reversed]="$even">
               <div class="story-copy">
                 <div class="project-type">{{copy.type}}</div>
-                <div class="title-mask"><h2 [id]="project.name+'-title'">{{project.name}}</h2></div>
+                <div class="title-mask -mx-1 overflow-clip px-1"><h2 [id]="project.name+'-title'">{{project.name}}</h2></div>
                 <h3>{{copy.title}}</h3>
                 <p>{{copy.body}}</p>
-                <ul class="stack" [attr.aria-label]="en ? 'Technologies used' : 'Technologies utilisées'">
+                <ul class="stack mt-[1.55rem] flex-wrap gap-2" [attr.aria-label]="en ? 'Technologies used' : 'Technologies utilisées'">
                   @for (tech of project.stack; track tech) { <li>{{tech}}</li> }
                 </ul>
                 @if (project.demo || project.repo) {
-                  <div class="links">
+                  <div class="links mt-[1.4rem] flex-wrap gap-[1.8rem]">
                     @if (project.demo) {
                       <a [href]="project.demo">{{en ? 'Live demo' : 'Démo'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
                     }
@@ -90,12 +95,11 @@
                   </div>
                 }
               </div>
-              <div class="project-art" asciiMark aria-hidden="true">
-                <svg class="project-symbol" focusable="false">
+              <div class="project-art relative isolate aspect-square w-[min(100%,73svh)] justify-self-center" asciiMark aria-hidden="true">
+                <svg class="project-symbol absolute top-0 right-0 z-[1] aspect-square h-auto w-[clamp(3.25rem,17%,6.5rem)] fill-none stroke-white stroke-[1.85] text-(--tone) [stroke-linecap:round] [stroke-linejoin:round]" focusable="false">
                   <use [attr.href]="'icons.svg?v=6#' + project.icon"/>
                 </svg>
-                <img width="940" height="940" loading="lazy" decoding="async" alt=""
-                     [src]="'art/' + project.art">
+                <img fill alt="" [ngSrc]="'art/' + project.art">
                 <canvas></canvas>
               </div>
             </div>
@@ -106,25 +110,26 @@
   </div>
   <tech-stack id="tech-stack" class="shell" [en]="en" />
   <section class="gaming" id="valorant" aria-labelledby="game-heading">
-    <div class="shell eyebrow game-label">{{en ? 'After hours' : 'Hors du code'}} · Valorant</div>
+    <div class="shell eyebrow game-label min-h-(--label-height)">{{en ? 'After hours' : 'Hors du code'}} · Valorant</div>
     <div class="game-panel">
-      <img class="gaming-scene" src="art/hors-du-code.webp" width="2042" height="770"
-           loading="lazy" decoding="async"
-           [alt]="en ? 'Pencil sketch of Rem and Raze almost touching fingertips between Seven and Reyna'
-                     : 'Croquis de Rem et Raze qui se frôlent du bout des doigts entre Seven et Reyna'">
-      <div class="shell game-details">
+      <div class="gaming-scene">
+        <img class="object-cover object-[46%_66%]" fill ngSrc="art/hors-du-code.webp"
+             [alt]="en ? 'Pencil sketch of Rem and Raze almost touching fingertips between Seven and Reyna'
+                       : 'Croquis de Rem et Raze qui se frôlent du bout des doigts entre Seven et Reyna'">
+      </div>
+      <div class="shell game-details row-start-2 grid grid-cols-[.95fr_1.05fr] items-center gap-[7vw]">
         <div>
           <h2 id="game-heading">Jena<span>#</span>Kanto</h2>
           <p>{{en ? 'Competitive' : 'Compétitif'}} · PC · V26 {{en ? 'Act' : 'Acte'}} VI · <time datetime="2026-12-14">{{en ? '14 Dec 2026' : '14 déc. 2026'}}</time></p>
-          <div class="links">
+          <div class="links mt-[1.4rem] flex-wrap gap-[1.8rem]">
             <a href="https://tracker.gg/valorant/profile/riot/Jena%23Kanto">{{en ? 'Latest stats on Tracker.gg' : 'Stats à jour sur Tracker.gg'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
           </div>
         </div>
-        <dl class="stats">
+        <dl class="stats grid grid-cols-[1.2fr_.8fr] gap-x-8">
           <div>
             <dt>{{en ? 'Rank' : 'Rang'}}</dt>
             <dd>
-              <svg class="gem" aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" fill="none">
+              <svg class="gem w-[1.1em] flex-none" aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" fill="none">
                 <path d="m20 2 17 18-17 18L3 20Z M20 2l9 18-9 18-9-18ZM3 20h34M11 11h18M11 29h18"/>
                 <path fill="currentColor" d="m20 11 5 9-5 9-5-9Z"/>
               </svg>
@@ -143,13 +148,13 @@
       <div class="eyebrow">Contact</div>
       <h2 id="contact-heading">{{en ? 'Get in touch' : 'Échangeons'}}<span>.</span></h2>
       <div class="mail-row">
-        <a class="email" [href]="'mailto:'+email">{{email}}</a>
+        <a class="email text-[clamp(1.06rem,1.85vw,1.85rem)] tracking-tight text-muted [overflow-wrap:anywhere]" [href]="'mailto:'+email">{{email}}</a>
         <button class="round" (click)="copyEmail()" [attr.aria-label]="en ? 'Copy email address' : 'Copier l’adresse e-mail'"
                 [title]="en ? 'Copy email address' : 'Copier l’adresse e-mail'">
           <svg aria-hidden="true" class="icon"><use [attr.href]="copied() ? 'icons.svg#check' : 'icons.svg#copy'"/></svg>
         </button>
       </div>
-      <div role="status" class="feedback">
+      <div role="status" class="feedback min-h-10 pt-[.18rem] text-[.88rem]">
         @if (copied()) { {{en ? 'Address copied' : 'Adresse copiée'}} }
         @if (copyError()) { {{en ? 'Select the address to copy it manually.' : 'Sélectionne l’adresse pour la copier manuellement.'}} }
       </div>

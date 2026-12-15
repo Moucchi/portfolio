@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender, ChangeDetectionStrategy, Component, DestroyRef,
   ElementRef, inject, input, signal, viewChild,
@@ -6,6 +7,7 @@ import { gsap } from 'gsap';
 
 @Component({
   selector: 'home',
+  imports: [NgOptimizedImage],
   templateUrl: './home.html',
   styleUrl: './home.css',
   host: { class: 'block' },

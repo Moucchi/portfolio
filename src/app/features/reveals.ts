@@ -72,29 +72,50 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   const circle = wipe.querySelector('span')!;
   const wave = wipe.querySelector('svg')!;
   const projects = root.querySelector<HTMLElement>('#projects')!;
-  let range = 1;
+  const track = projects.querySelector<HTMLElement>('.project-track');
+  let range = 0;
+  let galleryEnd = 0;
   let overflow = 0;
   let beyondCover = false;
-  let wasCovered = false;
+  let lastScroll = 0;
   let navigating = false;
-  let autoplay: gsap.core.Tween | undefined;
-  const cancelWave = () => {
-    autoplay?.kill();
+  let autoplay: { timeline: gsap.core.Timeline; direction: number } | undefined;
+  const cancelTransition = () => {
+    autoplay?.timeline.kill();
     autoplay = undefined;
+    lastScroll = scrollPixel(window.scrollY);
   };
-  const playWave = (lift: number) => {
-    const progress = { lift };
-    autoplay = gsap.to(progress, {
-      lift: 1, duration: .78 * (1 - lift), ease: 'power2.inOut',
+  const playTransition = (distance: number, direction: number) => {
+    const returning = direction < 0;
+    if (returning ? distance <= overflow || distance > range + 1
+                  : distance < overflow || distance >= range) return false;
+    const { scale, wave } = wipeProgress(distance - overflow, range - overflow);
+    const progress = { position: scale + wave, offset: 1 };
+    const timeline = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
       onUpdate: () => {
-        const top = range - (1 - progress.lift) * (range - overflow) / 2;
+        const top = overflow * progress.offset + progress.position * (range - overflow) / 2;
         window.scrollTo({ top, behavior: 'instant' });
       },
       onComplete: () => { autoplay = undefined; },
     });
+    autoplay = { timeline, direction };
+    const circleDuration = .64;
+    const waveDuration = .78;
+    if (returning) {
+      if (wave > 0) timeline.to(progress, { position: 1, duration: waveDuration * wave });
+      timeline.to(progress, { position: 0, duration: circleDuration * scale });
+      if (overflow > 0) timeline.to(progress, { offset: 0, duration: Math.min(.4, overflow / innerHeight) });
+    } else {
+      if (scale < 1) timeline.to(progress, { position: 1, duration: circleDuration * (1 - scale) });
+      timeline.to(progress, { position: 2, duration: waveDuration * (1 - wave) });
+    }
+    return true;
   };
   const paint = (event?: Event) => {
     const distance = scrollPixel(window.scrollY);
+    const direction = Math.sign(distance - lastScroll);
+    lastScroll = distance;
     const pastIndex = distance > range + 1;
     if (beyondCover && pastIndex) return;
     beyondCover = pastIndex;
@@ -103,9 +124,10 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
       entrance = undefined;
     }
     const { scale, wave: lift, covered } = wipeProgress(distance - overflow, range - overflow);
-    if (!covered || lift === 1) cancelWave();
-    else if (!wasCovered && !navigating && event?.type === 'scroll') playWave(lift);
-    wasCovered = covered;
+    if (event && direction && scale > 0 && lift < 1 && !navigating && !autoplay &&
+        !document.documentElement.classList.contains('gliding')) {
+      playTransition(distance, direction);
+    }
     const rect = scale && !covered ? dot.getBoundingClientRect() : null;
     document.documentElement.classList.toggle('scrolling-cover', !pastIndex);
     intro.style.setProperty('--expansion', String(scale));
@@ -124,16 +146,26 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
 
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    const side = Math.max(innerWidth, innerHeight);
-    const diameter = 2 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2;
+    const side = wipe.clientWidth || innerWidth;
+    const height = wipe.clientHeight || innerHeight;
+    const diameter = 2 * Math.hypot(Math.max(x, side - x), Math.max(y, height - y)) + 2;
     const growth = (diameter - rect.width) * scale;
     intro.style.setProperty('--push', growth / 2 + 'px');
     const ratio = (rect.width + growth) / side;
-    circle.style.transform = `translate3d(${x - side / 2}px,${y - side / 2}px,0) scale(${ratio})`;
+    circle.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${ratio})`;
   };
   const measure = () => {
-    const top = projects.getBoundingClientRect().top + window.scrollY;
+    const rect = projects.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const previous = range;
+    const inGallery = previous > 0 && lastScroll >= previous - 1 && lastScroll <= galleryEnd + 1;
     range = scrollPixel(top);
+    galleryEnd = range + Math.max(0, rect.height - innerHeight);
+    if (inGallery && range !== previous && !autoplay &&
+        !document.documentElement.classList.contains('gliding')) {
+      const offset = Math.max(0, lastScroll - previous);
+      window.scrollTo({ top: Math.min(range + offset, galleryEnd), behavior: 'instant' });
+    }
     overflow = Math.max(0, intro.offsetHeight - innerHeight);
     intro.style.top = -overflow + 'px';
     projects.style.setProperty('--wave-offset', (top - range) + 'px');
@@ -146,17 +178,40 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   observer.observe(intro);
   measure();
   const stopWheel = watchWheel(root, {
-    threshold: () => Math.ceil((range + overflow) / 2),
-    playing: () => !!autoplay,
-    cancel: cancelWave,
+    start: playTransition,
+    direction: () => autoplay?.direction ?? 0,
+    cancel: cancelTransition,
   });
   const onAnchor = () => {
-    cancelWave();
+    cancelTransition();
     navigating = true;
   };
   const resume = () => { navigating = false; };
   const listeners = new AbortController();
   const { signal } = listeners;
+  let touch: Touch | undefined;
+  let captured = false;
+  root.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : undefined;
+    captured = false;
+  }, { capture: true, passive: true, signal });
+  root.addEventListener('touchmove', event => {
+    if (!touch || !event.cancelable || event.touches.length !== 1) return;
+    if (captured) {
+      event.preventDefault();
+      return;
+    }
+    const dy = touch.clientY - event.touches[0].clientY;
+    const dx = touch.clientX - event.touches[0].clientX;
+    if (Math.abs(dy) <= Math.abs(dx) || (dy < 0 && track?.scrollLeft)) {
+      touch = undefined;
+      return;
+    }
+    if (!autoplay && playTransition(scrollPixel(scrollY), Math.sign(dy))) {
+      captured = true;
+      event.preventDefault();
+    }
+  }, { capture: true, passive: false, signal });
   root.addEventListener('click', event => {
     if (!event.defaultPrevented && event.target instanceof Element &&
         event.target.closest('a[href*="#"]')) onAnchor();
@@ -165,11 +220,13 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   document.addEventListener('scrollend', resume, { signal });
   window.addEventListener('wheel', resume, { passive: true, signal });
   window.addEventListener('touchstart', resume, { passive: true, signal });
-  window.addEventListener('keydown', resume, { signal });
+  window.addEventListener('keydown', event => {
+    navigating = event.key === 'End' || event.key === 'Tab';
+  }, { signal });
   window.addEventListener('resize', measure, { signal });
   window.addEventListener('scroll', paint, { passive: true, signal });
   return () => {
-    cancelWave();
+    cancelTransition();
     stopWheel();
     listeners.abort();
     observer.disconnect();

@@ -1,3 +1,5 @@
+import { watchPageSwipes } from './features/project-swipes';
+import { readingPosition } from './features/reading-scale';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { gsap } from 'gsap';
@@ -94,8 +96,9 @@ it('exposes working contact paths and a dated gaming snapshot', () => {
   fixture.detectChanges();
   const page: HTMLElement = fixture.nativeElement;
   const scene = page.querySelector<HTMLImageElement>('#valorant img')!;
-  expect(scene.getAttribute('src')).toBe('art/hors-du-code.webp');
   expect(scene.getAttribute('loading')).toBe('lazy');
+  expect(scene.getAttribute('src')).toBe('art/hors-du-code.webp');
+  expect(scene.hasAttribute('fill')).toBe(true);
   const mail = page.querySelector<HTMLAnchorElement>('.email')!;
   expect(mail.getAttribute('href')).toBe('mailto:' + mail.textContent);
   expect(page.querySelectorAll('a[download]')).toHaveLength(2);
@@ -490,7 +493,13 @@ it('holds the first project until the wave clears and pins it again in reverse',
     expect(wipe.style.visibility).not.toBe('visible');
     introHeight.mockRestore();
     window.dispatchEvent(new Event('resize'));
+    vi.spyOn(root.querySelector('.period')!, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(312, 190, 8, 8));
+    Object.defineProperty(wipe, 'clientWidth', { value: 390 });
+    Object.defineProperty(wipe, 'clientHeight', { value: 710 });
     pauseAt(240);
+    expect(wipe.querySelector('span')!.style.transform)
+      .toContain('translate3d(316px,194px,0) translate(-50%,-50%)');
     const expansion = () => Number(intro.style.getPropertyValue('--expansion'));
     expect(expansion()).toBeCloseTo(240 / 576);
     expect(free()).toBe(true);
@@ -542,7 +551,7 @@ it('holds the first project until the wave clears and pins it again in reverse',
   expect(projects.style.getPropertyValue('--wave-offset')).toBe('');
 });
 
-it('finishes the wave without another wheel step and leaves the return under user control', () => {
+it('plays both directions from one small wheel step and reverses either phase without jumping', () => {
   const root = document.createElement('main');
   root.innerHTML = `<div id="top"><div class="intro"><div class="name-line"><span class="period"></span></div></div></div>
     <div class="project-wipe"><span></span><svg></svg></div><div id="projects"></div>`;
@@ -558,41 +567,101 @@ it('finishes the wave without another wheel step and leaves the return under use
   const quickTo = vi.spyOn(gsap, 'quickTo');
   const stop = watchHero(root);
   const glide = quickTo.mock.results[0].value.tween;
-  const animate = vi.spyOn(gsap, 'to');
+  const animate = vi.spyOn(gsap, 'timeline');
   const wheel = (deltaY: number) => window.dispatchEvent(new WheelEvent('wheel', { deltaY, cancelable: true }));
   try {
-    wheel(480);
+    const intro = root.querySelector<HTMLElement>('.intro')!;
+    const height = vi.spyOn(intro, 'offsetHeight', 'get').mockReturnValue(innerHeight + 120);
+    window.dispatchEvent(new Event('resize'));
+    wheel(60);
     glide.progress(1);
-    expect(scrollY).toBe(480);
+    expect(scrollY).toBe(60);
     expect(animate).not.toHaveBeenCalled();
-    wheel(800);
-    glide.progress(1);
-    expect(scrollY).toBe(576);
+    window.scrollTo({ top: 0 });
+    height.mockRestore();
+    window.dispatchEvent(new Event('resize'));
+
+    const swipe = (type: string, clientY: number) => intro.dispatchEvent(Object.assign(
+      new Event(type, { cancelable: true }), { touches: [{ clientX: 200, clientY }] }
+    ));
+    swipe('touchstart', 420);
+    expect(swipe('touchmove', 325)).toBe(false);
+    expect(scrollY).toBe(0);
     expect(animate).toHaveBeenCalledTimes(1);
-    const wave = animate.mock.results[0].value;
-    wave.progress(.5);
-    expect(scrollY).toBe(864);
+    window.dispatchEvent(new Event('pointerdown'));
+    animate.mockClear();
+
+    expect(wheel(1)).toBe(false);
+    expect(animate).toHaveBeenCalledTimes(1);
+    const reveal = animate.mock.results[0].value;
+    reveal.time(.32);
+    expect(scrollY).toBe(288);
+    expect(projects.classList.contains('holding')).toBe(false);
+    expect(wheel(800)).toBe(false);
+    expect(animate).toHaveBeenCalledTimes(1);
+    reveal.time(.64);
+    expect(scrollY).toBe(576);
     expect(projects.classList.contains('holding')).toBe(true);
-    expect(wheel(120)).toBe(false);
+    reveal.time(1.03);
+    expect(scrollY).toBe(864);
     expect(glide.isActive()).toBe(false);
-    wave.progress(1);
+    reveal.progress(1);
     expect(scrollY).toBe(1152);
     expect(projects.classList.contains('holding')).toBe(false);
-    wheel(-720);
-    glide.progress(.2);
-    expect(scrollY).toBeLessThan(1152);
-    glide.progress(1);
-    expect(scrollY).toBe(432);
-    expect(animate).toHaveBeenCalledTimes(1);
 
+    expect(wheel(-1)).toBe(false);
+    const back = animate.mock.results[1].value;
+    back.time(.39);
+    expect(scrollY).toBe(864);
+    expect(projects.classList.contains('holding')).toBe(true);
+    expect(wheel(-800)).toBe(false);
+    expect(animate).toHaveBeenCalledTimes(2);
+    back.time(.78);
+    expect(scrollY).toBe(576);
+    back.time(1.10);
+    expect(scrollY).toBe(288);
+    expect(intro.style.visibility).toBe('');
+    back.progress(1);
+    expect(scrollY).toBe(0);
+    expect(intro.style.getPropertyValue('--expansion')).toBe('0');
+    expect(projects.classList.contains('holding')).toBe(false);
+
+    animate.mockClear();
     wheel(180);
-    glide.progress(1);
-    const replay = animate.mock.results[1].value;
-    replay.progress(.5);
+    const replay = animate.mock.results[0].value;
+    replay.time(.32);
     wheel(-120);
     expect(replay.parent).toBeNull();
-    glide.progress(1);
-    expect(scrollY).toBe(744);
+    expect(scrollY).toBe(288);
+    const shrink = animate.mock.results[1].value;
+    shrink.progress(.5);
+    expect(scrollY).toBe(144);
+    wheel(1);
+    expect(shrink.parent).toBeNull();
+    const resume = animate.mock.results[2].value;
+    resume.progress(.8);
+    expect(scrollY).toBeGreaterThan(576);
+    wheel(-1);
+    expect(resume.parent).toBeNull();
+    animate.mock.results[3].value.progress(1);
+    expect(scrollY).toBe(0);
+
+    animate.mockClear();
+    window.scrollTo({ top: 4 });
+    animate.mock.results[0].value.progress(1);
+    expect(scrollY).toBe(1152);
+    window.scrollTo({ top: 1148 });
+    animate.mock.results[1].value.progress(1);
+    expect(scrollY).toBe(0);
+    animate.mockClear();
+
+    for (const key of ['End', 'Tab']) {
+      window.scrollTo({ top: 0 });
+      window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+      window.scrollTo({ top: 120 });
+      expect(animate).not.toHaveBeenCalled();
+      document.dispatchEvent(new Event('scrollend'));
+    }
 
     const link = document.createElement('a');
     link.href = '#tech-stack';
@@ -601,11 +670,149 @@ it('finishes the wave without another wheel step and leaves the return under use
     root.addEventListener('click', event => event.preventDefault(), { once: true });
     link.click();
     window.scrollTo({ top: 720 });
-    expect(animate).toHaveBeenCalledTimes(2);
+    expect(animate).not.toHaveBeenCalled();
   } finally {
     stop();
     animate.mockRestore();
     quickTo.mockRestore();
+    scroll.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});
+
+it('includes horizontal projects in the vertical reading scale', () => {
+  const points = [
+    { y: 0, name: 'Moucchi' },
+    { y: 800, name: 'RANEW', slide: 0 },
+    { y: 800, name: 'ADEMA', slide: 1 },
+    { y: 1600, name: 'Tech stack' },
+  ];
+  expect(readingPosition(points, 400, 1)).toBe(.5);
+  expect(readingPosition(points, 800, .5)).toBe(1.5);
+  expect(readingPosition(points, 800, 1)).toBe(2);
+  expect(readingPosition(points, 1200, 1)).toBe(2.5);
+  expect(readingPosition(points, 1600, 0)).toBe(3);
+  const tall = points.map(point => point.slide === undefined ? point : { ...point, bottom: 1100 });
+  expect(readingPosition(tall, 1100, 0)).toBe(1);
+  expect(readingPosition(tall, 1100, 1)).toBe(2);
+  expect(readingPosition(tall, 1350, 1)).toBe(2.5);
+});
+
+it('routes vertical swipes through all projects, preserving horizontal gestures and both exits', () => {
+  const projects = document.createElement('div');
+  const track = document.createElement('div');
+  projects.append(track);
+  for (let i = 0; i < 5; i++) track.append(document.createElement('section'));
+  Object.defineProperty(track, 'clientWidth', { value: 390 });
+  track.scrollTo = vi.fn((options?: number | ScrollToOptions) => {
+    if (typeof options === 'object') track.scrollLeft = options.left ?? 0;
+  });
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  vi.stubGlobal('scrollY', 1000);
+  const scroll = vi.spyOn(window, 'scrollTo').mockImplementation((options: number | ScrollToOptions) => {
+    if (typeof options === 'object') vi.stubGlobal('scrollY', options.top);
+  });
+  let overflow = 0;
+  vi.spyOn(projects, 'getBoundingClientRect').mockImplementation(
+    () => new DOMRect(0, 1000 - scrollY, 390, innerHeight + overflow));
+  const next = vi.fn(() => 2000);
+  const stop = watchPageSwipes(projects, projects, track, next);
+  const swipe = (dy: number, dx = 0) => {
+    const send = (type: string, x: number, y: number) => projects.dispatchEvent(Object.assign(
+      new Event(type, { cancelable: true }), { touches: [{ clientX: x, clientY: y }] }
+    ));
+    send('touchstart', 100, 300);
+    const native = send('touchmove', 100 - dx, 300 - dy);
+    send('touchend', 0, 0);
+    return native;
+  };
+  try {
+    expect(swipe(-80)).toBe(true);
+    expect(swipe(10, 100)).toBe(true);
+    swipe(8);
+    expect(track.scrollLeft).toBe(0);
+    for (let i = 1; i < 5; i++) {
+      expect(swipe(100)).toBe(false);
+      expect(track.scrollLeft).toBe(i * 390);
+      expect(scrollY).toBe(1000);
+    }
+    expect(swipe(100)).toBe(true);
+    expect(swipe(-90)).toBe(false);
+    expect(track.scrollLeft).toBe(3 * 390);
+    overflow = 160;
+    swipe(100);
+    expect(scrollY).toBe(1160);
+    expect(track.scrollLeft).toBe(3 * 390);
+    swipe(100);
+    expect(scrollY).toBe(1000);
+    expect(track.scrollLeft).toBe(4 * 390);
+
+    overflow = 0;
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    const tween = vi.spyOn(gsap, 'to');
+    try {
+      expect(swipe(80)).toBe(false);
+      expect(next).toHaveBeenLastCalledWith(1);
+      expect(tween).toHaveBeenCalledWith(document.documentElement, expect.objectContaining({
+        scrollTo: { y: 2000, autoKill: true },
+      }));
+      tween.mock.results[0].value.kill();
+    } finally {
+      tween.mockRestore();
+    }
+  } finally {
+    stop();
+    scroll.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});
+
+it('returns from the first project with one swipe and restores the top on a short screen', () => {
+  const root = document.createElement('main');
+  root.innerHTML = `<div id="top"><div class="intro"><div class="name-line"><span class="period"></span></div></div></div>
+    <div class="project-wipe"><span></span><svg></svg></div>
+    <div id="projects"><div class="project-track"><section></section><section></section></div></div>`;
+  const projects = root.querySelector<HTMLElement>('#projects')!;
+  const track = root.querySelector<HTMLElement>('.project-track')!;
+  vi.stubGlobal('scrollY', 1000);
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  vi.spyOn(root.querySelector<HTMLElement>('.intro')!, 'offsetHeight', 'get').mockReturnValue(innerHeight + 100);
+  vi.spyOn(projects, 'getBoundingClientRect')
+    .mockImplementation(() => new DOMRect(0, 1000 - scrollY, 390, innerHeight + 100));
+  const scroll = vi.spyOn(window, 'scrollTo').mockImplementation((options: number | ScrollToOptions) => {
+    if (typeof options === 'object') vi.stubGlobal('scrollY', Math.round(options.top ?? 0));
+    window.dispatchEvent(new Event('scroll'));
+  });
+  const stop = watchHero(root);
+  const animate = vi.spyOn(gsap, 'timeline');
+  const swipe = (dx = 0) => {
+    const touch = (type: string, x: number, y: number) => track.dispatchEvent(Object.assign(
+      new Event(type, { bubbles: true, cancelable: true }), { touches: [{ clientX: x, clientY: y }] }
+    ));
+    touch('touchstart', 100, 300);
+    return touch('touchmove', 100 + dx, 350);
+  };
+  try {
+    track.scrollLeft = 390;
+    expect(swipe()).toBe(true);
+    track.scrollLeft = 0;
+    expect(swipe(90)).toBe(true);
+    vi.stubGlobal('scrollY', 1100);
+    expect(swipe()).toBe(true);
+    expect(animate).not.toHaveBeenCalled();
+    vi.stubGlobal('scrollY', 1000);
+    expect(swipe()).toBe(false);
+    const back = animate.mock.results[0].value;
+    back.time(.78);
+    expect(scrollY).toBe(550);
+    back.time(1.42);
+    expect(scrollY).toBe(100);
+    back.progress(1);
+    expect(scrollY).toBe(0);
+    expect(animate).toHaveBeenCalledTimes(1);
+  } finally {
+    stop();
+    animate.mockRestore();
     scroll.mockRestore();
     vi.unstubAllGlobals();
   }

@@ -1,34 +1,34 @@
-<section class="hero shell" aria-labelledby="intro-title">
-  <div class="hero-grid">
-    <div #introCopy class="hero-copy">
-      <h1 id="intro-title" aria-label="Emmanuel Rafidinjanahary">
+<section class="hero shell flex min-h-[calc(100svh-var(--bar))] flex-col" aria-labelledby="intro-title">
+  <div class="hero-grid relative grid flex-1 grid-cols-[54%_46%] items-center py-[clamp(1rem,3svh,3rem)] max-[761px]:grid-cols-1 max-[761px]:gap-3 max-[761px]:pt-[1.3rem] max-[761px]:pb-2">
+    <div #introCopy class="hero-copy z-[1] py-4 max-[761px]:py-0">
+      <h1 class="text-[length:min(6.25vw,6.5rem)] leading-none font-[640] tracking-[-.067em] max-[761px]:text-[11.45vw]" id="intro-title" aria-label="Emmanuel Rafidinjanahary">
         @for (line of nameLines; track $index) {
-          <span class="name-line" aria-hidden="true">
-            <span class="name-text">
+          <span class="name-line block whitespace-nowrap" aria-hidden="true">
+            <span class="name-text -mx-[.08em] -mb-[.16em] inline-block overflow-clip px-[.08em] pb-[.16em]">
               @for (glyph of line; track $index) {
-                <span class="letter">{{glyph}}</span>
+                <span class="letter inline-block">{{glyph}}</span>
               }
             </span>
-            @if ($last) { <span class="period">.</span> } @else { &ngsp; }
+            @if ($last) { <span class="period ml-[.055em] inline-block size-[.155em] overflow-hidden rounded-full bg-accent align-baseline text-transparent">.</span> } @else { &ngsp; }
           </span>
         }
       </h1>
-      <div class="role" lang="en">
+      <div class="role my-[clamp(1.2rem,3svh,2rem)] min-h-[1.45em] font-mono text-[clamp(1.05rem,1.58vw,1.68rem)] leading-[1.45] tracking-tight text-lilac max-[961px]:min-h-[2.9em] max-[961px]:mb-[.6rem]" lang="en">
         <span class="sr-only">{{titles.join(' ')}}</span>
-        <span aria-hidden="true"><span class="typed">{{ displayedTitle() }}</span><span class="caret" [class.blinking]="blinking()">_</span></span>
+        <span aria-hidden="true"><span class="typed">{{ displayedTitle() }}</span><span class="caret ml-[.08em] text-accent" [class.blinking]="blinking()">_</span></span>
       </div>
       <p class="prose">{{ en() ? 'I’m a full-stack developer building Angular interfaces and Java APIs with Spring Boot for web and IoT projects.' : 'Développeur full-stack, je crée des interfaces Angular et des API Java avec Spring Boot pour le web et les objets connectés.' }}</p>
-      <div class="actions">
+      <div class="actions mt-[clamp(1.7rem,4.7svh,3.5rem)] max-[761px]:mt-6">
         <a class="primary" href="{{page()}}#projects">{{ en() ? 'View projects' : 'Voir mes projets' }} <svg class="icon down" aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
         <a class="secondary" href="https://www.moucchi.me/CV-Emmanuel-Rafidinjanahary.pdf" download><svg class="icon " aria-hidden="true"><use href="icons.svg#download"/></svg> {{ en() ? 'CV (French)' : 'Mon CV' }}</a>
       </div>
     </div>
-    <figure class="lantern">
-      <img width="1254" height="1254" fetchpriority="high" src="art/lanterne.webp"
+    <figure class="lantern relative aspect-square justify-self-center">
+      <img width="1254" height="1254" priority ngSrc="art/lanterne.webp"
            [alt]="en() ? 'Black cat curled up on a glowing lantern' : 'Chat noir allongé sur une lanterne lumineuse'">
     </figure>
   </div>
-  <div class="hero-foot">
+  <div class="hero-foot flex min-h-[clamp(5.2rem,11svh,7rem)] items-center gap-[1.6rem] border-t border-rule py-4 max-[761px]:min-h-15 max-[761px]:flex-wrap max-[761px]:gap-[.4rem] max-[761px]:border-0 max-[761px]:py-1">
     <div class="socials">
       <a href="https://github.com/Moucchi"><svg class="icon " aria-hidden="true"><use href="icons.svg#github"/></svg>GitHub</a>
       <a href="https://www.linkedin.com/in/moucchi/"><svg class="icon " aria-hidden="true"><use href="icons.svg#linkedin"/></svg>LinkedIn</a>

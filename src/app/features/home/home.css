@@ -1,77 +1,18 @@
-.hero { min-height: calc(100svh - var(--bar)); display: flex; flex-direction: column }
-.hero-grid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 54% 46%;
-  align-items: center;
-  position: relative;
-  padding-block: clamp(1rem,3svh,3rem);
-}
-.hero-copy { z-index: 1; padding-block: 1rem }
-h1 {
-  font-size: min(6.25vw,6.5rem);
-  line-height: 1;
-  letter-spacing: -.067em;
-  font-weight: 640;
-}
-.name-line {
-  display: block;
-  white-space: nowrap;
-}
-.name-text {
-  display: inline-block;
-  overflow: clip;
-  padding: 0 .08em .16em;
-  margin: 0 -.08em -.16em;
-}
-.letter { display: inline-block }
-.period {
-  display: inline-block;
-  width: .155em;
-  height: .155em;
-  margin-left: .055em;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: transparent;
-  overflow: hidden;
-  vertical-align: baseline;
-}
-.caret { margin-left: .08em; color: var(--color-accent) }
 @media (prefers-reduced-motion: no-preference) {
   .caret.blinking { animation: blink-caret 1s steps(1, end) infinite }
   @keyframes blink-caret { 50% { opacity: 0 } }
 }
-.role {
-  color: var(--color-lilac);
-  font: 400 clamp(1.05rem,1.58vw,1.68rem)/1.45 var(--font-mono);
-  letter-spacing: -.025em;
-  min-height: 1.45em;
-  margin-block: clamp(1.2rem,3svh,2rem);
-}
 .hero .prose { max-width: 45ch; width: 92% }
-.actions { margin-top: clamp(1.7rem,4.7svh,3.5rem) }
 .lantern {
-  position: relative;
   width: min(114%, max(22rem, calc(100svh - var(--bar) - max(5.2rem, 11svh) - 6svh - 2px)));
-  aspect-ratio: 1;
-  justify-self: center;
   mask-image: linear-gradient(to right,transparent,black 5% 95%,transparent),
     linear-gradient(transparent,black 4% 96%,transparent);
   mask-composite: intersect;
 }
-.hero-foot { display: flex; align-items: center; min-height: clamp(5.2rem,11svh,7rem); gap: 1.6rem; padding-block: 1rem; border-top: 1px solid var(--rule) }
-@media(max-width: 960px) {
-  .role { min-height: 2.9em; margin-bottom: .6rem }
-}
 @media(max-width: 760px) {
-  .hero-grid { grid-template-columns: 1fr; padding: 1.3rem 0 .5rem; gap: .75rem }
-  h1 { font-size: 11.45vw }
-  .hero-copy { padding: 0 }
   .hero .prose { width: auto; max-width: 38ch }
   .role { font-size: clamp(.94rem,3.8vw,1.3rem); margin-top: 1.2rem; margin-bottom: .25rem }
   .lantern { width: min(95%,clamp(9rem,100svh - 30rem,24rem)) }
-  .actions { margin-top: 1.5rem }
-  .hero-foot { flex-wrap: wrap; gap: .4rem; min-height: 3.75rem; padding-block: .25rem; border: 0 }
 }
 
 

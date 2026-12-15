@@ -6,6 +6,8 @@ it('presents the lantern illustration without the former gallery', () => {
   fixture.detectChanges();
   const root: HTMLElement = fixture.nativeElement;
   expect(root.querySelector('figure img')?.getAttribute('src')).toBe('art/lanterne.webp');
+  expect(root.querySelector('figure img')?.getAttribute('fetchpriority')).toBe('high');
+  expect(root.querySelector('figure img')?.getAttribute('loading')).toBe('eager');
   expect(root.querySelector('.gallery, .eyebrow')).toBeNull();
   expect(root.querySelectorAll('figure img')).toHaveLength(1);
 });
