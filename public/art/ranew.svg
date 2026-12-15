@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>RANEW</title>
+  <defs>
+    <pattern id="mesh" width="1.45" height="1.45" patternUnits="userSpaceOnUse">
+      <circle cx=".725" cy=".725" r=".69" fill="white"/>
+    </pattern>
+    <mask id="points">
+      <rect width="128" height="128" fill="#555"/>
+      <rect width="128" height="128" fill="url(#mesh)"/>
+    </mask>
+  </defs>
+  <g mask="url(#points)" stroke-linejoin="round" stroke-width=".55">
+    <path fill="#fff" stroke="#fff" d="M19 107C32 90 27 52 42 32C50 21 59 17 72 17
+      C90 17 103 30 103 46C103 65 88 76 68 76L15 67Q10 66 11 62Q12 58 17 58
+      L67 65C82 66 92 58 92 46C92 35 83 27 72 27C51 27 45 46 41 69
+      C38 90 34 105 25 112Q21 115 18 112Q16 110 19 107Z"/>
+    <path fill="#23e4d9" stroke="#23e4d9" d="M12 58C34 57 48 65 63 69
+      C83 75 85 101 102 103C109 104 114 100 118 95
+      C116 106 109 114 98 113C75 111 76 84 56 78
+      C40 73 23 72 11 67C5 65 6 59 12 58Z"/>
+  </g>
+</svg>

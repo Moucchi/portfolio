@@ -1,0 +1,68 @@
+import { Directive, ElementRef, inject, OnDestroy } from '@angular/core';
+import { gsap } from 'gsap';
+
+@Directive({
+  selector: '[asciiMark]',
+  host: {
+    '(pointerenter)': 'start($event)',
+    '(pointermove)': 'aim($event)',
+    '(pointerleave)': 'stop()',
+    '(pointercancel)': 'stop()',
+  },
+})
+export class AsciiMark implements OnDestroy {
+  private readonly host = inject(ElementRef<HTMLElement>).nativeElement;
+  private animation?: gsap.core.Tween;
+  private centre = .5;
+
+  aim(event: PointerEvent) {
+    const rect = this.host.getBoundingClientRect();
+    this.centre = (event.clientY - rect.top) / rect.height;
+  }
+
+  start(event: PointerEvent) {
+    const image = this.host.querySelector('img')!;
+    if (!image.naturalWidth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = this.host.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    this.stop();
+    this.aim(event);
+    const size = Math.min(1280, Math.round(this.host.clientWidth * devicePixelRatio));
+    const gutter = Math.ceil(size * .05);
+    canvas.width = size + gutter * 2;
+    canvas.height = size;
+    const source = document.createElement('canvas');
+    source.width = source.height = size;
+    const scale = size / Math.max(image.naturalWidth, image.naturalHeight);
+    const width = image.naturalWidth * scale;
+    const height = image.naturalHeight * scale;
+    source.getContext('2d')!.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+    const phase = { time: 0 };
+    const band = Math.max(1, Math.round(size / 64));
+    const render = () => {
+      ctx.clearRect(0, 0, canvas.width, size);
+      for (let y = 0; y < size; y += band) {
+        const distance = y / size - this.centre;
+        const amplitude = .008 + .036 * Math.exp(-20 * distance * distance);
+        const dx = Math.round(size * amplitude * Math.sin(distance * 14 - phase.time));
+        ctx.drawImage(source, 0, y, size, band, gutter + dx, y, size, band);
+      }
+    };
+    render();
+    this.host.classList.add('rippling');
+    this.animation = gsap.to(phase, {
+      time: Math.PI * 2, duration: 1.65, repeat: -1, ease: 'none', onUpdate: render,
+    });
+  }
+
+  stop() {
+    this.animation?.kill();
+    this.animation = undefined;
+    this.host.classList.remove('rippling');
+  }
+
+  ngOnDestroy() {
+    this.stop();
+  }
+}

@@ -1,31 +1,59 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { Home, typewriter } from './home';
 
-import { Home } from './home';
+it('presents the lantern illustration without the former gallery', () => {
+  const fixture = TestBed.createComponent(Home);
+  fixture.detectChanges();
+  const root: HTMLElement = fixture.nativeElement;
+  expect(root.querySelector('figure img')?.getAttribute('src')).toBe('art/lanterne.webp');
+  expect(root.querySelector('figure img')?.getAttribute('fetchpriority')).toBe('high');
+  expect(root.querySelector('figure img')?.getAttribute('loading')).toBe('eager');
+  const avif = root.querySelector('figure picture source[type="image/avif"]')!;
+  const webp = root.querySelector('figure picture img')!;
+  expect(avif.getAttribute('sizes')).toBe(webp.getAttribute('sizes'));
+  for (const image of [avif, webp]) {
+    expect(image.getAttribute('srcset')?.match(/\d+w/g))
+      .toEqual(['384w', '576w', '768w', '1024w', '1254w']);
+  }
+  expect(root.querySelector('.gallery, .eyebrow')).toBeNull();
+  expect(root.querySelectorAll('figure img')).toHaveLength(1);
+});
 
-describe('Home', () => {
-  let component: Home;
-  let fixture: ComponentFixture<Home>;
+it('keeps each role readable as text and exposes a single name to assistive technology', () => {
+  const fixture = TestBed.createComponent(Home);
+  fixture.detectChanges();
+  const root: HTMLElement = fixture.nativeElement;
+  expect(root.querySelector('h1')?.getAttribute('aria-label')).toBe('Emmanuel Rafidinjanahary');
+  expect(root.querySelectorAll('.name-line[aria-hidden="true"]')).toHaveLength(2);
+  expect(root.querySelector('.typed')?.textContent).toBe('Full-stack Developer.');
+  expect(root.querySelector('.hero-foot button')).toBeNull();
+  expect(root.querySelector('.role .sr-only')?.textContent).toContain('Java & Angular');
+});
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Home]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(Home);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('positions the ASCII highlight under the pointer', () => {
-    const portrait: HTMLElement = fixture.nativeElement.querySelector('figure');
-    portrait.dispatchEvent(new MouseEvent('pointermove', { clientX: 42, clientY: 28 }));
-
-    expect(portrait.style.getPropertyValue('--pointer-x')).toBe('42px');
-    expect(portrait.style.getPropertyValue('--pointer-y')).toBe('28px');
-  });
+it('blinks only while holding a complete title between typing and erasing', () => {
+  let value = '';
+  let blinking = false;
+  const animation = typewriter(['Java', 'Angular'], (text, resting) => {
+    value = text;
+    blinking = resting;
+  }).pause();
+  try {
+    animation.time(.09);
+    expect(value).toBe('Ja');
+    expect(blinking).toBe(false);
+    animation.time(1);
+    expect(value).toBe('Java');
+    expect(blinking).toBe(true);
+    animation.time(2.824);
+    expect(value).toBe('Ja');
+    expect(blinking).toBe(false);
+    animation.time(3.003);
+    expect(value).toBe('Ang');
+    expect(blinking).toBe(false);
+    animation.time(4);
+    expect(value).toBe('Angular');
+    expect(blinking).toBe(true);
+  } finally {
+    animation.kill();
+  }
 });

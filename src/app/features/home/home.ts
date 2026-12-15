@@ -1,98 +1,71 @@
 import {
-  afterNextRender,
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  inject,
-  signal,
-  viewChild,
+  afterNextRender, ChangeDetectionStrategy, Component, DestroyRef,
+  ElementRef, inject, input, signal, viewChild,
 } from '@angular/core';
 import { gsap } from 'gsap';
-import { asciiPortrait } from './ascii-portrait';
-
-const titles = ['Full stack web-developer', 'Data scientist', 'Valorant maniac.'];
-const introKey = 'moucchi-intro-v1';
 
 @Component({
   selector: 'home',
   templateUrl: './home.html',
+  styleUrl: './home.css',
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
-  protected readonly asciiPortrait = asciiPortrait;
-  protected readonly displayedTitle = signal(titles[0]);
-  private readonly loader = viewChild.required<ElementRef<HTMLElement>>('loader');
-  private readonly loaderBar = viewChild.required<ElementRef<HTMLElement>>('loaderBar');
+  readonly en = input(false);
+  readonly page = input('');
+  protected readonly lanternSizes = [
+    '(min-width: 540px) and (max-height: 500px) min(37vw, 68svh)',
+    '(max-width: 760px) and (max-height: 830px) min(77vw, clamp(7rem, 100svh - 28rem, 21rem))',
+    '(max-width: 760px) min(85vw, clamp(9rem, 100svh - 30rem, 24rem))',
+    'min(47vw, 48.25rem, max(22rem, 73svh))',
+  ].join(', ');
+  protected readonly titles = [
+    'Full-stack Developer.',
+    'Java & Angular Fullstack Developer.',
+    'IoT Enthusiast.',
+    'AI Evangelist.',
+    'Valorant & Path of Exile 2 Enjoyer.',
+  ];
+  protected readonly displayedTitle = signal(this.titles[0]);
+  protected readonly blinking = signal(false);
+  protected readonly nameLines = ['Emmanuel', 'Rafidinjanahary'];
   private readonly introCopy = viewChild.required<ElementRef<HTMLElement>>('introCopy');
-  private readonly portrait = viewChild.required<ElementRef<HTMLElement>>('portrait');
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-
+    const destroy = inject(DestroyRef);
     afterNextRender(() => {
-      if (typeof window.matchMedia !== 'function') return;
-
+      if (!window.matchMedia || !window.IntersectionObserver) return;
       const media = gsap.matchMedia();
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        const delay = this.shouldPlayIntro() ? this.playIntro() : 0;
-        this.playTypewriter(delay);
-        return () => this.displayedTitle.set(titles[0]);
+        const copy = this.introCopy().nativeElement;
+        const typing = typewriter(this.titles, (title, resting) => {
+          this.displayedTitle.set(title);
+          this.blinking.set(resting);
+        });
+        const observer = new IntersectionObserver(([entry]) => {
+          typing.paused(!entry.isIntersecting);
+        });
+        observer.observe(copy);
+        return () => {
+          observer.disconnect();
+          this.displayedTitle.set(this.titles[0]);
+          this.blinking.set(false);
+        };
       });
-      destroyRef.onDestroy(() => media.revert());
+      destroy.onDestroy(() => media.revert());
     });
   }
+}
 
-  protected moveHighlight(event: PointerEvent): void {
-    if (event.pointerType === 'touch') return;
-
-    const portrait = this.portrait().nativeElement;
-    const bounds = portrait.getBoundingClientRect();
-    portrait.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
-    portrait.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
-  }
-
-  private shouldPlayIntro(): boolean {
-    try {
-      if (localStorage.getItem(introKey)) return false;
-      localStorage.setItem(introKey, '1');
-    } catch {
-    }
-    return true;
-  }
-
-  private playIntro(): number {
-    const loader = this.loader().nativeElement;
-    const copy = this.introCopy().nativeElement;
-    const portrait = this.portrait().nativeElement;
-    const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
-
+export function typewriter(titles: readonly string[], display: (text: string, resting: boolean) => void) {
+  const timeline = gsap.timeline({ repeat: -1, defaults: { ease: 'none' } });
+  titles.forEach(title => {
+    const cursor = { length: 0 };
+    const render = () => display(title.slice(0, Math.round(cursor.length)), cursor.length === title.length);
     timeline
-      .set(loader, { display: 'grid' })
-      .fromTo(this.loaderBar().nativeElement, { scaleX: 0 }, { scaleX: 1, duration: 0.48 })
-      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.43, ease: 'power3.inOut' })
-      .set(loader, { display: 'none' })
-      .from(copy, { y: 22, opacity: 0, duration: 0.5 }, '-=0.25')
-      .fromTo(portrait, { clipPath: 'inset(0 100% 0 0)' }, {
-        clipPath: 'inset(0)', duration: 0.7,
-      }, '<');
-
-    return timeline.duration();
-  }
-
-  private playTypewriter(delay: number): void {
-    const timeline = gsap.timeline({ delay, repeat: -1, defaults: { ease: 'none' } });
-
-    for (const title of titles) {
-      const state = { length: 0 };
-      const updateTitle = () => this.displayedTitle.set(title.slice(0, Math.round(state.length)));
-      timeline
-        .set(state, { length: 0 })
-        .call(updateTitle)
-        .to(state, { length: title.length, duration: title.length * 0.08, onUpdate: updateTitle })
-        .to({}, { duration: 1.2 })
-        .to(state, { length: 0, duration: title.length * 0.04, onUpdate: updateTitle });
-    }
-  }
+      .to(cursor, { length: title.length, duration: title.length * .045, onUpdate: render })
+      .to(cursor, { length: 0, duration: title.length * .022, delay: 2.6, onUpdate: render });
+  });
+  return timeline;
 }

@@ -1,0 +1,35 @@
+<section class="border-x border-dashed border-(--dash)" aria-labelledby="stack-heading">
+  <div class="stack-intro grid grid-cols-[36%_minmax(0,1fr)_24%] items-center border-t border-dashed border-(--dash)">
+    <div>
+      <div class="eyebrow">{{ en() ? 'Toolbox' : 'Boîte à outils' }}</div>
+      <h2 id="stack-heading" lang="en">Tech <br>stack<span class="stack-dot inline-block aspect-square rounded-full bg-accent" aria-hidden="true"></span></h2>
+    </div>
+    <p class="prose">{{ en()
+      ? 'The tools I use to build web apps and connect devices, from sensors to screens.'
+      : 'Du capteur à l’écran, les outils que j’utilise pour développer mes applications.' }}</p>
+    <figure #art class="ascii-logo pointer-events-none col-start-3 row-start-1 my-4 w-[84%] justify-self-center select-none [container-type:inline-size]" aria-hidden="true">
+      <pre class="mx-auto h-[28lh] w-[52ch] whitespace-pre text-lilac" [textContent]="frame()"></pre>
+      <figcaption class="mt-[.4rem] text-center font-mono text-[.7rem] leading-[1.3] tracking-[.075em] text-muted">{{ tools[active()] }}</figcaption>
+      @defer (on viewport({ trigger: art, rootMargin: '640px 0px' })) {
+        <ng-container [rotateLogos]="art" [tools]="tools" [(frame)]="frame" [(active)]="active" />
+      }
+    </figure>
+  </div>
+  <dl>
+    @for (group of groups; track group.en) {
+      <div class="tech-row grid grid-cols-[28%_minmax(0,1fr)] border-t border-dashed border-(--dash) px-(--pad) py-[calc(var(--pad)*1.25)] last:border-b max-[761px]:grid-cols-1">
+        <dt>{{ en() ? group.en : group.fr }}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-y-[.02em] text-[length:min(5.34vw,5.65rem)] leading-[.94] font-[530] tracking-[-.065em] max-[761px]:text-[length:min(8.45vw,3rem)] max-[761px]:leading-[1.04]" role="list">
+            @for (tool of group.tools; track tool) {
+              <li class="inline-flex items-center">
+                <span class="tool-mask -my-[.14em] overflow-clip py-[.14em]"><span class="tool-name block whitespace-nowrap transition-colors duration-200 hover:text-accent">{{ tool }}</span></span>
+                @if (!$last) { <span class="stack-dot inline-block aspect-square rounded-full bg-accent" aria-hidden="true"></span> }
+              </li>
+            }
+          </ul>
+        </dd>
+      </div>
+    }
+  </dl>
+</section>

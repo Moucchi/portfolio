@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="6 5 52 52" fill="none" color="#ceff44">
+  <g xmlns="http://www.w3.org/2000/svg" id="kitten" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#06091b" d="M13 32Q11 20 14 14L25 21Q32 19 39 21L50 14Q53 21 51 32C58 54 7 54 13 32Z"/>
+    <path d="M17 25l-.5-5 4 3M43 23l4.5-3-.5 5" stroke="currentColor"/>
+    <path d="M24 32v3m16-3v3" stroke="#ffe095" stroke-width="4.3"/>
+    <path d="M28 38q2 3 4 0 2 3 4 0" stroke-width="1.5"/>
+    <path d="M17 36 8 34m9 5-8 2m38-5 9-2m-9 5 8 2" stroke-width="1.35"/>
+  </g>
+</svg>

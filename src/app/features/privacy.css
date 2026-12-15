@@ -1,0 +1,32 @@
+@reference "../../styles.css";
+
+.notice {
+  @apply fixed z-30 rounded-2xl border border-line bg-ink p-5 text-left text-[.91rem] leading-normal text-paper;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 1rem 4rem #0006;
+}
+aside {
+  inset: auto max(1rem, 4vw) max(1rem, env(safe-area-inset-bottom)) auto;
+  width: min(26rem, 92vw);
+}
+strong { @apply text-xl font-bold tracking-tight; }
+strong span { @apply text-accent; }
+p, .explain { @apply mt-2 text-muted; }
+.choices { @apply mt-4 grid grid-cols-2 gap-2; }
+.choices button {
+  @apply min-h-11 rounded-md border border-lilac bg-lilac px-1 text-sm font-bold text-ink;
+}
+.choices button:hover, .choices button:focus-visible { @apply border-accent bg-accent text-ink; }
+.details { @apply -mb-3 min-h-11 w-full text-center text-sm; }
+.details, a { @apply underline underline-offset-4; }
+.settings { @apply m-auto w-[min(34rem,92vw)]; }
+.settings::backdrop { background: rgb(2 6 24 / 80%); }
+label { @apply mt-4 flex cursor-pointer items-start gap-3 border-t border-rule pt-4 font-semibold; }
+input { @apply mt-1 size-5 shrink-0 accent-accent; }
+.explain { @apply mt-1 block font-normal; }
+@media (max-width: 480px) {
+  .notice { @apply p-4 text-sm; }
+  .details { @apply -mb-2; }
+}
