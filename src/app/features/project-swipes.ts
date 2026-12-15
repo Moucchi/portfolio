@@ -9,7 +9,8 @@ export function watchPageSwipes(
   let delta = 0;
   const begin = (event: TouchEvent) => {
     target = undefined;
-    start = event.touches.length === 1 && !projects.classList.contains('holding')
+    const inNotice = event.target instanceof Element && event.target.closest('privacy-choices');
+    start = !inNotice && event.touches.length === 1 && !projects.classList.contains('holding')
       ? event.touches[0] : undefined;
   };
   const move = (event: TouchEvent) => {

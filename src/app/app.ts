@@ -1,3 +1,5 @@
+import { Measurement } from './features/measurement';
+import { Privacy } from './features/privacy';
 import { watchReadingScale } from './features/reading-scale';
 import { AsciiMark } from './features/ascii-mark';
 import { stepProject, watchProjectNavigation } from './features/section-scroll';
@@ -12,11 +14,16 @@ import { Home } from './features/home/home';
 
 @Component({
   selector: 'app-root',
-  imports: [Home, TechStack, AsciiMark, NgOptimizedImage],
+  imports: [Privacy, Home, TechStack, AsciiMark, NgOptimizedImage],
   templateUrl: './app.html',
-  host: { class: 'block', '(window:popstate)': 'syncLanguage()' },
+  host: {
+    class: 'block',
+    '(window:popstate)': 'syncLanguage()',
+    '(click)': 'measurement.link($event)',
+  },
 })
 export class App {
+  protected readonly measurement = inject(Measurement);
   readonly email = 'emmanuel.rafidinjanahary@etu.univ-cotedazur.fr';
   readonly copied = signal(false);
   readonly copyError = signal(false);
@@ -60,6 +67,7 @@ export class App {
               else visible.delete(entry.target);
             }
             const current = blocks.find(block => visible.has(block));
+            this.measurement.project(current?.classList.contains('story') ? current.id : undefined);
             if (current?.classList.contains('story')) {
               this.active.set(current.id);
               this.activeSection.set('projects');
@@ -120,5 +128,6 @@ export class App {
     this.en = path === '/en' || path.startsWith('/en/');
     this.page = this.en ? '/en/' : '/';
     updatePageInfo(this.doc, this.en);
+    this.measurement.page();
   }
 }

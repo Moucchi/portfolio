@@ -157,7 +157,7 @@
     <div>
       <div class="eyebrow">Contact</div>
       <h2 id="contact-heading">{{en ? 'Get in touch' : 'Échangeons'}}<span>.</span></h2>
-      <div class="mail-row">
+      <div class="mail-row" data-clarity-mask="true">
         <a class="email text-[clamp(1.06rem,1.85vw,1.85rem)] tracking-tight text-muted [overflow-wrap:anywhere]" [href]="'mailto:'+email">{{email}}</a>
         <button class="round" (click)="copyEmail()" [attr.aria-label]="en ? 'Copy email address' : 'Copier l’adresse e-mail'"
                 [title]="en ? 'Copy email address' : 'Copier l’adresse e-mail'">
@@ -177,9 +177,10 @@
 </main>
 <footer class="shell">
   <span>© 2026 Emmanuel Rafidinjanahary</span>
+  <privacy-choices [en]="en" [email]="email" />
   <div class="socials">
-      <a href="https://github.com/Moucchi"><svg class="icon " aria-hidden="true"><use href="icons.svg#github"/></svg>GitHub</a>
-      <a href="https://www.linkedin.com/in/moucchi/"><svg class="icon " aria-hidden="true"><use href="icons.svg#linkedin"/></svg>LinkedIn</a>
+      <a href="https://github.com/Moucchi" rel="me"><svg class="icon " aria-hidden="true"><use href="icons.svg#github"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/moucchi/" rel="me"><svg class="icon " aria-hidden="true"><use href="icons.svg#linkedin"/></svg>LinkedIn</a>
     </div>
   <a class="round" href="{{page}}#top" [attr.aria-label]="en ? 'Back to top' : 'Retour en haut'"><svg class="icon up" aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
 </footer>

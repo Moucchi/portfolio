@@ -52,7 +52,14 @@ it('keeps the language link, social tags and structured data in sync', () => {
     const schemas = document.head.querySelectorAll('#portfolio-schema');
     expect(schemas).toHaveLength(1);
     const graph = JSON.parse(schemas[0].textContent!)['@graph'];
-    expect(graph).toContainEqual(expect.objectContaining({ '@type': 'ProfilePage', url, inLanguage: lang }));
+    const personId = 'https://www.moucchi.me/#emmanuel';
+    expect(graph).toContainEqual(expect.objectContaining({
+      '@type': 'Person', '@id': personId, name: 'Emmanuel Rafidinjanahary',
+      givenName: 'Emmanuel', familyName: 'Rafidinjanahary', alternateName: 'Moucchi',
+    }));
+    expect(graph).toContainEqual(expect.objectContaining({
+      '@type': 'ProfilePage', url, inLanguage: lang, mainEntity: { '@id': personId },
+    }));
     link.click();
   }
 });

@@ -47,6 +47,23 @@ for (const [lang, path] of Object.entries(pages)) {
   }
   const graph = JSON.parse(one('script[type="application/ld+json"]').textContent)['@graph'];
   const profile = graph.find(entity => entity['@type'] === 'ProfilePage');
+  const person = graph.find(entity => entity['@type'] === 'Person');
+  const site = graph.find(entity => entity['@type'] === 'WebSite');
+  assert.equal(person.givenName, 'Emmanuel');
+  assert.equal(person.familyName, 'Rafidinjanahary');
+  assert.equal(person.name, person.givenName + ' ' + person.familyName);
+  assert.equal(person.alternateName, 'Moucchi');
+  assert.equal(person['@id'], origin + '/#emmanuel');
+  assert.equal(site.author['@id'], person['@id']);
+  assert.equal(profile.mainEntity['@id'], person['@id']);
+  assert.equal(one('meta[name="author"]').content, person.name);
+  assert.equal(one('h1').getAttribute('aria-label'), person.name);
+  assert.ok(doc.title.startsWith(person.name + ' — '));
+  assert.ok(one('meta[name="description"]').content.includes(person.name));
+  for (const section of ['.hero', 'footer']) {
+    const profiles = [...doc.querySelectorAll(`${section} a[rel~="me"]`)].map(link => link.href);
+    assert.deepEqual(new Set(profiles), new Set(person.sameAs));
+  }
   assert.equal(profile.url, url);
   assert.equal(profile.inLanguage, lang);
   assert.deepEqual(profile.hasPart.map(item => item.name),

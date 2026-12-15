@@ -1,7 +1,9 @@
 import { projects } from './features/projects';
 
 const origin = 'https://www.moucchi.me';
-const name = 'Emmanuel Rafidinjanahary';
+const givenName = 'Emmanuel';
+const familyName = 'Rafidinjanahary';
+const name = `${givenName} ${familyName}`;
 const personId = origin + '/#emmanuel';
 const websiteId = origin + '/#website';
 
@@ -11,8 +13,8 @@ export function updatePageInfo(doc: Document, en: boolean) {
   const role = en ? 'Java & Angular Full-Stack Developer' : 'Développeur full-stack Java et Angular';
   const title = name + ' — ' + role;
   const description = en
-    ? 'Explore Emmanuel Rafidinjanahary’s portfolio (Moucchi), from IoT water treatment to garage management. Java, Spring Boot and Angular projects, CV and contact.'
-    : 'Emmanuel Rafidinjanahary (Moucchi), développeur full-stack Java et Angular. Découvrez mes projets web et IoT avec Spring Boot, mon CV et mes coordonnées.';
+    ? `Explore ${name}’s portfolio (Moucchi), from IoT water treatment to garage management. Java, Spring Boot and Angular projects, CV and contact.`
+    : `${name} (Moucchi), développeur full-stack Java et Angular. Découvrez mes projets web et IoT avec Spring Boot, mon CV et mes coordonnées.`;
 
   doc.documentElement.lang = lang;
   doc.title = title;
@@ -52,7 +54,7 @@ export function updatePageInfo(doc: Document, en: boolean) {
         url: origin + '/', inLanguage: ['fr', 'en'], author: { '@id': personId },
       },
       {
-        '@type': 'Person', '@id': personId, name, alternateName: 'Moucchi',
+        '@type': 'Person', '@id': personId, name, givenName, familyName, alternateName: 'Moucchi',
         url: origin + '/', jobTitle: role, knowsAbout: ['Java', 'Angular', 'Spring Boot', 'IoT'],
         sameAs: ['https://github.com/Moucchi', 'https://www.linkedin.com/in/moucchi/'],
       },

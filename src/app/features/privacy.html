@@ -1,0 +1,63 @@
+<button class="min-h-11 text-[.9rem] underline underline-offset-4" type="button" (click)="open()"
+        aria-haspopup="dialog">{{ en() ? 'Cookie settings' : 'Gérer les cookies' }}</button>
+@if (pending() || storageError()) {
+  <aside class="notice" aria-labelledby="consent-title" (wheel)="$event.stopPropagation()">
+    <strong id="consent-title">{{ en() ? 'Your privacy' : 'Votre confidentialité' }}<span>.</span></strong>
+    @if (storageError()) {
+      <p role="status">{{ en() ? 'Your browser could not save this choice. Both tools are off.' : 'Enregistrement impossible dans ce navigateur. Les deux outils restent désactivés.' }}</p>
+      <button type="button" (click)="storageError.set(false); pending.set(false)">{{ en() ? 'Close' : 'Fermer' }}</button>
+    } @else {
+      <p>{{ en()
+        ? 'With your permission, Google Analytics uses cookies to measure visits and Microsoft Clarity records interactions for session replays and heatmaps. Both are optional.'
+        : 'Avec votre accord, Google Analytics utilise des cookies pour mesurer les visites et Microsoft Clarity enregistre vos interactions pour rejouer les sessions et créer des cartes de chaleur. Les deux sont facultatifs.' }}</p>
+      <div class="choices">
+        <button type="button" (click)="all(false)">{{ en() ? 'Reject all' : 'Tout refuser' }}</button>
+        <button type="button" (click)="all(true)">{{ en() ? 'Accept all' : 'Tout accepter' }}</button>
+      </div>
+      <button class="details" type="button" aria-haspopup="dialog" (click)="open()">
+        {{ en() ? 'Details and settings' : 'Détails et personnalisation' }}
+      </button>
+    }
+  </aside>
+}
+<dialog #preferences class="notice settings" aria-labelledby="settings-title" (wheel)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()">
+  <div class="flex items-center justify-between gap-4">
+    <strong id="settings-title">{{ en() ? 'Cookie settings' : 'Gérer les cookies' }}<span>.</span></strong>
+    <button type="button" class="size-11 shrink-0 text-2xl" (click)="preferences.close()"
+            [attr.aria-label]="en() ? 'Close without saving' : 'Fermer sans enregistrer'">×</button>
+  </div>
+  <p>{{ en()
+    ? 'You can browse without either service. Your choice is saved on this device for 180 days for both languages. To withdraw consent, open Cookie settings in the footer. The page reloads when a service is disabled.'
+    : 'Le site fonctionne sans ces services. Votre choix est conservé sur cet appareil pendant 180 jours pour les deux langues. Vous pouvez le retirer dans « Gérer les cookies » en pied de page. La page se recharge à la désactivation d’un service.' }}</p>
+  <label>
+    <input type="checkbox" [checked]="draft().analytics" (change)="change('analytics', $event)">
+    <span>Google Analytics 4
+      <span class="explain">{{ en()
+        ? 'Measures visits, traffic sources, project views and clicks on the CV and email links.'
+        : 'Mesure les visites, leur provenance, les projets consultés et les clics sur le CV et les liens e-mail.' }}</span>
+    </span>
+  </label>
+  <label>
+    <input type="checkbox" [checked]="draft().clarity" (change)="change('clarity', $event)">
+    <span>Microsoft Clarity
+      <span class="explain">{{ en()
+        ? 'Records clicks, scrolling and pointer movement for session replays and heatmaps.'
+        : 'Enregistre les clics, le défilement et les mouvements du pointeur pour les relectures de sessions et les cartes de chaleur.' }}</span>
+    </span>
+  </label>
+  <p>{{ en()
+    ? 'Selected providers use cookies and process technical data such as your browser, device and IP address. Data may be processed outside the EU. Advertising consent is always denied.'
+    : 'Les fournisseurs choisis utilisent des cookies et traitent des données techniques dont le navigateur, l’appareil et l’adresse IP. Le traitement peut avoir lieu hors UE. Le consentement publicitaire est toujours refusé.' }}</p>
+  <p>{{ en() ? 'Privacy notices' : 'Confidentialité' }} ·
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a> ·
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft</a>
+  </p>
+  <p>{{ en() ? 'Contact and privacy rights' : 'Contact et exercice de vos droits' }} ·
+    <a [href]="'mailto:' + email()">Emmanuel Rafidinjanahary</a>
+  </p>
+  <div class="choices">
+    <button type="button" (click)="all(false)">{{ en() ? 'Reject all' : 'Tout refuser' }}</button>
+    <button type="button" (click)="save(draft())">{{ en() ? 'Save choices' : 'Enregistrer' }}</button>
+  </div>
+</dialog>

@@ -203,7 +203,8 @@ export function watchHero(root: HTMLElement, entrance?: gsap.core.Timeline) {
   let touch: Touch | undefined;
   let captured = false;
   root.addEventListener('touchstart', event => {
-    touch = event.touches.length === 1 ? event.touches[0] : undefined;
+    const inNotice = event.target instanceof Element && event.target.closest('privacy-choices');
+    touch = !inNotice && event.touches.length === 1 ? event.touches[0] : undefined;
     captured = false;
   }, { capture: true, passive: true, signal });
   root.addEventListener('touchmove', event => {

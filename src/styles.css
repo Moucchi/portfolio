@@ -441,13 +441,14 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
 .mail-row,footer { @apply flex items-center gap-5; }
 .email:hover { color: var(--color-accent) }
 .mail-row button { @apply flex-none; }
-footer { @apply min-h-[7.75rem] gap-[3.2rem] border-t border-rule py-6 text-muted; }
+footer { @apply min-h-[7.75rem] flex-wrap gap-[clamp(1rem,3vw,3.2rem)] border-t border-rule py-6 text-muted; }
 footer > span { @apply mr-auto text-[.9rem]; }
 footer a.round { @apply text-accent; }
 @media(max-width: 760px) {
   .contact::after { width: clamp(3.25rem, 14%, 5rem); top: 4.75rem; right: 2% }
   footer { flex-wrap: wrap; gap: 1.25rem; justify-content: space-between }
   footer > span { width: 100%; order: 1 }
+  footer privacy-choices { order: 2; margin-top: -.75rem }
   .mail-row { gap: .65rem }
   .email { font-size: clamp(.875rem, 3.9vw, 1.06rem) }
   .contact .actions { gap: .65rem }
