@@ -20,6 +20,7 @@
       <p class="prose">{{ en() ? 'I’m a full-stack developer building Angular interfaces and Java APIs with Spring Boot for web and IoT projects.' : 'Développeur full-stack, je crée des interfaces Angular et des API Java avec Spring Boot pour le web et les objets connectés.' }}</p>
       <div class="actions mt-[clamp(1.7rem,4.7svh,3.5rem)] max-[761px]:mt-6">
         <a class="primary" href="{{page()}}#projects">{{ en() ? 'View projects' : 'Voir mes projets' }} <svg class="icon down" aria-hidden="true"><use href="icons.svg#arrow"/></svg></a>
+        <a appCv [en]="en()"></a>
       </div>
     </div>
     <figure class="lantern relative aspect-square justify-self-center">

@@ -9,12 +9,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { CvLink } from '../../shared/cv-link';
 import { SocialLinks } from '../../shared/social-links';
 import { gsap } from 'gsap';
 
 @Component({
   selector: 'home',
-  imports: [SocialLinks],
+  imports: [CvLink, SocialLinks],
   templateUrl: './home.html',
   styleUrl: './home.css',
   host: { class: 'block' },

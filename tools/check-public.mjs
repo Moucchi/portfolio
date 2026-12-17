@@ -60,6 +60,10 @@ assert.equal(Object.keys(stats).sort().join(','), 'asOf,games,kd,rank,sample,sea
 for (const prefix of ['', 'en']) {
   const page = readFileSync(join(root, prefix, 'index.html'), 'utf8');
   assert.ok(page.includes('datetime="' + stats.asOf + '"'), 'Wrong stats date');
-  assert.ok(!/href="[^"]*\.pdf|href="[^"]*\/documents\//i.test(page), 'Unexpected document link');
+  const links = page.matchAll(/href="([^"]*(?:\.pdf|\/documents\/)[^"]*)"/gi);
+  assert.deepEqual(
+    Array.from(links, (link) => link[1]),
+    Array(2).fill('https://www.moucchi.me/CV-Emmanuel-Rafidinjanahary.pdf'),
+  );
 }
 console.log('Public bundle and Valorant snapshot checked.');

@@ -18,8 +18,8 @@ Le projet utilise le modèle de qualité du produit [ISO/IEC 25010:2023](https:/
 - Vérifier l’historique complet avec Gitleaks. La seule exception porte sur la valeur exacte de la préférence locale de consentement dans ses deux emplacements historiques.
 - Vérifier les dépendances avec `npm audit --audit-level=high`. En cas d’alerte élevée ou critique, suspendre la publication, corriger le verrou de dépendances et rejouer les tests.
 - Le processus de compilation dispose uniquement de la lecture du dépôt. Le travail de déploiement reçoit les droits de publication Pages. Les actions utilisées sont identifiées par leurs révisions complètes.
-- Le [contrôle de sortie](../tools/check-public.mjs) vérifie les chemins autorisés, l’absence de liens vers les justificatifs et les champs publiés pour Valorant. Gitleaks examine ensuite la sortie compilée. Relire les nouveaux fichiers binaires et leurs métadonnées avant de les ajouter au dépôt.
-- Vérifier le refus, le consentement et le retrait dans les deux langues. L’adresse professionnelle et les liens sociaux sont publics. Les documents personnels sont exclus.
+- Le [contrôle de sortie](../tools/check-public.mjs) vérifie les chemins autorisés, les deux liens de téléchargement du CV, l’absence de liens vers les justificatifs et les champs publiés pour Valorant. Gitleaks examine ensuite la sortie compilée. Relire les nouveaux fichiers binaires et leurs métadonnées avant de les ajouter au dépôt.
+- Vérifier le refus, le consentement et le retrait dans les deux langues. L’adresse professionnelle et les liens sociaux sont publics. Le CV et les justificatifs censurés sont ajoutés après vérification de l’empreinte de leur archive. Vérifier les textes extraits, les images, les liens et les métadonnées avant de constituer cette archive. Les justificatifs et les coordonnées privées restent hors de Git.
 
 ## Vérification et reprise
 

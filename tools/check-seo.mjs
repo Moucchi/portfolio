@@ -29,6 +29,13 @@ for (const [lang, path] of Object.entries(pages)) {
     return nodes[0];
   };
   assert.equal(doc.documentElement.lang, lang);
+  for (const location of ['.hero', '#contact']) {
+    const cv = one(location + ' a[download]');
+    assert.equal(cv.href, origin + '/CV-Emmanuel-Rafidinjanahary.pdf');
+    assert.equal(cv.hreflang, 'fr');
+    assert.equal(cv.type, 'application/pdf');
+    assert.equal(cv.textContent.trim(), lang === 'fr' ? 'Mon CV' : 'CV (FR)');
+  }
   const license = one('footer a[href="/LICENSE.txt"]');
   assert.equal(license.hreflang, 'fr');
   assert.equal(license.textContent.trim(), lang === 'fr' ? 'Licence' : 'License (FR)');
