@@ -76,7 +76,11 @@ for (const [lang, path] of Object.entries(pages)) {
   }
   assert.equal(profile.url, url);
   assert.equal(profile.inLanguage, lang);
-  assert.deepEqual(profile.hasPart.map(item => item.name),
-    [...doc.querySelectorAll('.story h2')].map(title => title.textContent));
+  assert.deepEqual(profile.hasPart.map(({ name, headline, description }) => ({ name, headline, description })),
+    [...doc.querySelectorAll('.story')].map(story => ({
+      name: story.querySelector('h2').textContent.trim(),
+      headline: story.querySelector('h3').textContent.trim(),
+      description: story.querySelector('p').textContent.trim(),
+    })));
   console.log('OK', url, doc.title);
 }
