@@ -19,7 +19,7 @@ export function smoothScroll(element: HTMLElement, offset: number) {
     return;
   }
   const distance = Math.abs(offset - start);
-  if (distance < .5) return;
+  if (distance < 0.5) return;
   element.classList.add('gliding');
   const release = () => {
     element.classList.remove('gliding');
@@ -27,7 +27,7 @@ export function smoothScroll(element: HTMLElement, offset: number) {
   };
   const tween = gsap.to(element, {
     scrollTo: vertical ? { y: offset, autoKill: true } : { x: offset, autoKill: true },
-    duration: vertical ? Math.min(.95, .38 + .22 * distance / innerHeight) : .54,
+    duration: vertical ? Math.min(0.95, 0.38 + (0.22 * distance) / innerHeight) : 0.54,
     ease: 'power2.inOut',
     onComplete: release,
     onInterrupt: release,

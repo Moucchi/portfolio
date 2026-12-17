@@ -1,7 +1,9 @@
 import { smoothScroll } from './smooth-scroll';
 
 export function watchPageSwipes(
-  root: HTMLElement, projects: HTMLElement, track: HTMLElement,
+  root: HTMLElement,
+  projects: HTMLElement,
+  track: HTMLElement,
   nextSection: (sign: number) => number | undefined,
 ) {
   let start: Touch | undefined;
@@ -10,8 +12,10 @@ export function watchPageSwipes(
   const begin = (event: TouchEvent) => {
     target = undefined;
     const inNotice = event.target instanceof Element && event.target.closest('privacy-choices');
-    start = !inNotice && event.touches.length === 1 && !projects.classList.contains('holding')
-      ? event.touches[0] : undefined;
+    start =
+      !inNotice && event.touches.length === 1 && !projects.classList.contains('holding')
+        ? event.touches[0]
+        : undefined;
   };
   const move = (event: TouchEvent) => {
     if (!start || event.defaultPrevented || !event.cancelable || event.touches.length !== 1) {
@@ -19,6 +23,7 @@ export function watchPageSwipes(
       return;
     }
     const touch = event.touches[0];
+    if (!touch) return;
     delta = start.clientY - touch.clientY;
     if (!target && Math.abs(delta) <= Math.abs(start.clientX - touch.clientX)) {
       start = undefined;
@@ -37,13 +42,16 @@ export function watchPageSwipes(
     const edge = sign > 0 ? bottom : top;
     const inProjects = window.scrollY <= bottom + 2;
     if (inProjects && sign * (edge - window.scrollY) > 2) {
-      const step = window.scrollY + sign * innerHeight * .8;
+      const step = window.scrollY + sign * innerHeight * 0.8;
       target = { top: Math.max(top, Math.min(bottom, step)), left: index * width };
     } else if (inProjects && index + sign >= 0 && index + sign < track.childElementCount) {
       target = { top: sign > 0 ? top : bottom, left: (index + sign) * width };
     } else {
       const destination = nextSection(sign) ?? (inProjects && sign < 0 ? 0 : undefined);
-      if (destination === undefined || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      if (
+        destination === undefined ||
+        !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+      ) {
         start = undefined;
         return;
       }
@@ -58,7 +66,9 @@ export function watchPageSwipes(
     }
     start = undefined;
   };
-  const cancel = () => { start = undefined; };
+  const cancel = () => {
+    start = undefined;
+  };
   const events = new AbortController();
   const { signal } = events;
   root.addEventListener('touchstart', begin, { passive: true, signal });

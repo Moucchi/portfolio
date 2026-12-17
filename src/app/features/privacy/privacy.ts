@@ -1,11 +1,20 @@
 import { Measurement } from './measurement';
 import {
-  afterNextRender, Component, DestroyRef, ElementRef, inject, input, signal, viewChild,
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  viewChild,
 } from '@angular/core';
-import { Choices, consentKey, readChoice, refused, remember } from './consent';
+import { type Choices, consentKey, readChoice, refused, remember } from './consent';
 
 @Component({
   selector: 'privacy-choices',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './privacy.html',
   styleUrl: './privacy.css',
   host: { 'data-clarity-mask': 'true' },
@@ -46,8 +55,8 @@ export class Privacy {
     this.dialog().nativeElement.showModal();
   }
 
-  protected change(key: keyof Choices, event: Event) {
-    this.draft.update(value => ({ ...value, [key]: (event.target as HTMLInputElement).checked }));
+  protected change(key: keyof Choices, checked: boolean) {
+    this.draft.update((value) => ({ ...value, [key]: checked }));
   }
 
   protected all(value: boolean) {
@@ -64,7 +73,11 @@ export class Privacy {
 
   private restore() {
     let record = null;
-    try { record = readChoice(localStorage); } catch {  }
+    try {
+      record = readChoice(localStorage);
+    } catch {
+      
+    }
     this.apply(record);
   }
 
@@ -75,7 +88,10 @@ export class Privacy {
     this.draft.set(this.choice);
     this.measurement.apply(this.choice);
     if (record) {
-      this.timer = window.setTimeout(() => this.restore(), Math.min(record.expires - Date.now(), 2 ** 31 - 1));
+      this.timer = window.setTimeout(
+        () => this.restore(),
+        Math.min(record.expires - Date.now(), 2 ** 31 - 1),
+      );
     }
   }
 }

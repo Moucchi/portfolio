@@ -1,11 +1,20 @@
 import {
-  afterNextRender, ChangeDetectionStrategy, Component, DestroyRef,
-  ElementRef, inject, input, signal, viewChild,
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  viewChild,
 } from '@angular/core';
+import { SocialLinks } from '../../shared/social-links';
 import { gsap } from 'gsap';
 
 @Component({
   selector: 'home',
+  imports: [SocialLinks],
   templateUrl: './home.html',
   styleUrl: './home.css',
   host: { class: 'block' },
@@ -26,8 +35,8 @@ export class Home {
     'IoT Enthusiast.',
     'AI Evangelist.',
     'Valorant & Path of Exile 2 Enjoyer.',
-  ];
-  protected readonly displayedTitle = signal(this.titles[0]);
+  ] as const;
+  protected readonly displayedTitle = signal<string>(this.titles[0]);
   protected readonly blinking = signal(false);
   protected readonly nameLines = ['Emmanuel', 'Rafidinjanahary'];
   private readonly introCopy = viewChild.required<ElementRef<HTMLElement>>('introCopy');
@@ -44,11 +53,12 @@ export class Home {
           this.blinking.set(resting);
         });
         const observer = new IntersectionObserver(([entry]) => {
-          typing.paused(!entry.isIntersecting);
+          typing.paused(!entry?.isIntersecting);
         });
         observer.observe(copy);
         return () => {
           observer.disconnect();
+          typing.kill();
           this.displayedTitle.set(this.titles[0]);
           this.blinking.set(false);
         };
@@ -58,14 +68,18 @@ export class Home {
   }
 }
 
-export function typewriter(titles: readonly string[], display: (text: string, resting: boolean) => void) {
+export function typewriter(
+  titles: readonly string[],
+  display: (text: string, resting: boolean) => void,
+) {
   const timeline = gsap.timeline({ repeat: -1, defaults: { ease: 'none' } });
-  titles.forEach(title => {
+  titles.forEach((title) => {
     const cursor = { length: 0 };
-    const render = () => display(title.slice(0, Math.round(cursor.length)), cursor.length === title.length);
+    const render = () =>
+      display(title.slice(0, Math.round(cursor.length)), cursor.length === title.length);
     timeline
-      .to(cursor, { length: title.length, duration: title.length * .045, onUpdate: render })
-      .to(cursor, { length: 0, duration: title.length * .022, delay: 2.6, onUpdate: render });
+      .to(cursor, { length: title.length, duration: title.length * 0.045, onUpdate: render })
+      .to(cursor, { length: 0, duration: title.length * 0.022, delay: 2.6, onUpdate: render });
   });
   return timeline;
 }

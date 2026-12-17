@@ -31,15 +31,15 @@
     ? 'You can browse without either service. Your choice is saved on this device for 180 days for both languages. To withdraw consent, open Cookie settings in the footer. The page reloads when a service is disabled.'
     : 'Le site fonctionne sans ces services. Votre choix est conservé sur cet appareil pendant 180 jours pour les deux langues. Vous pouvez le retirer dans « Gérer les cookies » en pied de page. La page se recharge à la désactivation d’un service.' }}</p>
   <label>
-    <input type="checkbox" [checked]="draft().analytics" (change)="change('analytics', $event)">
+    <input type="checkbox" #analytics [checked]="draft().analytics" (change)="change('analytics', analytics.checked)">
     <span>Google Analytics 4
       <span class="explain">{{ en()
-        ? 'Measures visits, traffic sources, project views and clicks on the CV and email links.'
-        : 'Mesure les visites, leur provenance, les projets consultés et les clics sur le CV et les liens e-mail.' }}</span>
+        ? 'Measures visits, traffic sources, project views and clicks on email links.'
+        : 'Mesure les visites, leur provenance, les projets consultés et les clics sur les liens e-mail.' }}</span>
     </span>
   </label>
   <label>
-    <input type="checkbox" [checked]="draft().clarity" (change)="change('clarity', $event)">
+    <input type="checkbox" #clarity [checked]="draft().clarity" (change)="change('clarity', clarity.checked)">
     <span>Microsoft Clarity
       <span class="explain">{{ en()
         ? 'Records clicks, scrolling and pointer movement for session replays and heatmaps.'

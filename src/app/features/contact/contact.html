@@ -1,0 +1,18 @@
+<div>
+  <div class="eyebrow">Contact</div>
+  <h2 id="contact-heading">{{en() ? 'Get in touch' : 'Échangeons'}}<span>.</span></h2>
+  <div class="mail-row" data-clarity-mask="true">
+    <a class="email text-[clamp(1.06rem,1.85vw,1.85rem)] tracking-tight text-muted [overflow-wrap:anywhere]" [href]="'mailto:'+email">{{email}}</a>
+    <button type="button" class="round" [disabled]="status() === 'pending'" (click)="copyEmail()" [attr.aria-label]="en() ? 'Copy email address' : 'Copier l’adresse e-mail'"
+            [title]="en() ? 'Copy email address' : 'Copier l’adresse e-mail'">
+      <svg aria-hidden="true" class="icon"><use [attr.href]="status() === 'success' ? 'icons.svg#check' : 'icons.svg#copy'"/></svg>
+    </button>
+  </div>
+  <div role="status" class="feedback min-h-10 pt-[.18rem] text-[.88rem]">
+    @if (status() === 'success') { {{en() ? 'Address copied' : 'Adresse copiée'}} }
+    @if (status() === 'failure') { {{en() ? 'Select the address to copy it manually.' : 'Sélectionne l’adresse pour la copier manuellement.'}} }
+  </div>
+  <div class="actions">
+    <a class="primary" [href]="'mailto:'+email">{{en() ? 'Send an email' : 'Envoyer un e-mail'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+  </div>
+</div>

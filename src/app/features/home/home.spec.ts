@@ -12,8 +12,13 @@ it('presents the lantern illustration without the former gallery', () => {
   const webp = root.querySelector('figure picture img')!;
   expect(avif.getAttribute('sizes')).toBe(webp.getAttribute('sizes'));
   for (const image of [avif, webp]) {
-    expect(image.getAttribute('srcset')?.match(/\d+w/g))
-      .toEqual(['384w', '576w', '768w', '1024w', '1254w']);
+    expect(image.getAttribute('srcset')?.match(/\d+w/g)).toEqual([
+      '384w',
+      '576w',
+      '768w',
+      '1024w',
+      '1254w',
+    ]);
   }
   expect(root.querySelector('.gallery, .eyebrow')).toBeNull();
   expect(root.querySelectorAll('figure img')).toHaveLength(1);
@@ -38,7 +43,7 @@ it('blinks only while holding a complete title between typing and erasing', () =
     blinking = resting;
   }).pause();
   try {
-    animation.time(.09);
+    animation.time(0.09);
     expect(value).toBe('Ja');
     expect(blinking).toBe(false);
     animation.time(1);

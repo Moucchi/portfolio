@@ -1,4 +1,4 @@
-@reference "../../styles.css";
+@reference "../../../styles.css";
 
 .notice {
   @apply fixed z-30 rounded-2xl border border-line bg-ink p-5 text-left text-[.91rem] leading-normal text-paper;

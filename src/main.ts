@@ -9,5 +9,5 @@ if (lang === 'en' || lang === 'fr') {
   url.searchParams.delete('lang');
   location.replace(url);
 } else {
-  bootstrapApplication(App, appConfig).catch(err => console.error(err));
+  bootstrapApplication(App, appConfig).catch((err) => console.error(err));
 }
