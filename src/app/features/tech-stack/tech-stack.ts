@@ -13,7 +13,7 @@ export class TechStack {
   readonly en = input(false);
   protected readonly groups = [
     { fr: 'Langages', en: 'Languages', tools: ['Java', 'TypeScript', 'C++'] },
-    { fr: 'Front-end', en: 'Frontend', tools: ['Angular', 'RxJS', 'Tailwind CSS', 'GSAP'] },
+    { fr: 'Front-end', en: 'Frontend', tools: ['Angular', 'RxJS', 'Tailwind CSS'] },
     { fr: 'Back-end', en: 'Backend', tools: ['Spring Boot', 'Spring MVC'] },
     { fr: 'Données', en: 'Data', tools: ['PostgreSQL'] },
     { fr: 'Objets connectés', en: 'IoT', tools: ['ESP32', 'MQTT', 'KiCad'] },

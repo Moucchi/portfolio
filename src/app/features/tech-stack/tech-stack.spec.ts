@@ -56,8 +56,15 @@ it('rotates the ASCII technology logos every second and stops offscreen', async 
     fixture.detectChanges();
     expect(caption()).toBe('TypeScript');
     visibility([{ isIntersecting: true }]);
-    vi.advanceTimersByTime(15 * 1000);
+    const tools = Array.from(root.querySelectorAll('.tool-name'), (el) => el.textContent);
+    for (const tool of tools.slice(2)) {
+      vi.advanceTimersByTime(1000);
+      fixture.detectChanges();
+      expect(caption()).toBe(tool);
+    }
+    vi.advanceTimersByTime(1000);
     fixture.detectChanges();
+    expect(caption()).toBe('Java');
     expect(logo()).toBe(java);
   } finally {
     fixture.destroy();
