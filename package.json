@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -9,9 +9,11 @@
     "check:seo": "node tools/check-seo.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
-    "format:check": "prettier --check \"src/**/*.ts\"",
-    "check": "npm run typecheck && npm run format:check && npm test -- --watch=false && npm run build:gh && npm run check:seo"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc -p tsconfig.tools.json",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tools/**/*.ts\"",
+    "check": "npm run typecheck && npm run format:check && npm run stats:test && npm test -- --watch=false && npm run build:gh && npm run check:seo",
+    "stats:sync": "node --experimental-strip-types tools/sync-valorant.ts",
+    "stats:test": "node --experimental-strip-types --test tools/henrik.test.ts"
   },
   "prettier": {
     "printWidth": 100,
@@ -48,6 +50,7 @@
     "@angular/compiler-cli": "^21.1.0",
     "@angular/material": "^21.1.5",
     "@tailwindcss/postcss": "^4.1.12",
+    "@types/node": "24.19.5",
     "angular-cli-ghpages": "^3.0.2",
     "jsdom": "^27.1.0",
     "postcss": "^8.5.3",

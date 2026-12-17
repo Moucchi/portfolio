@@ -18,7 +18,7 @@
   <div class="shell game-details row-start-2 grid grid-cols-[.95fr_1.05fr] items-center gap-[7vw]">
     <div>
       <h2 id="game-heading">Jena<span>#</span>Kanto</h2>
-      <p>{{en() ? 'Competitive' : 'Compétitif'}} · PC · V26 {{en() ? 'Act' : 'Acte'}} VI · <time datetime="2026-12-14">{{en() ? '14 Dec 2026' : '14 déc. 2026'}}</time></p>
+      <p>{{en() ? 'Competitive' : 'Compétitif'}} · PC · {{view().season}} · <time [attr.datetime]="stats.asOf">{{view().date}}</time></p>
       <div class="links mt-[1.4rem] flex-wrap gap-[1.8rem]">
         <a href="https://tracker.gg/valorant/profile/riot/Jena%23Kanto">{{en() ? 'Latest stats on Tracker.gg' : 'Stats à jour sur Tracker.gg'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
       </div>
@@ -27,16 +27,18 @@
       <div>
         <dt>{{en() ? 'Rank' : 'Rang'}}</dt>
         <dd>
+          @if (stats.rank.startsWith('Diamond')) {
           <svg class="gem w-[1.1em] flex-none" aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" fill="none">
             <path d="m20 2 17 18-17 18L3 20Z M20 2l9 18-9 18-9-18ZM3 20h34M11 11h18M11 29h18"/>
             <path fill="currentColor" d="m20 11 5 9-5 9-5-9Z"/>
           </svg>
-          {{en() ? 'Diamond' : 'Diamant'}} 1
+          }
+          {{view().rank}}
         </dd>
       </div>
-      <div><dt>{{en() ? 'Matches' : 'Parties'}}</dt><dd>89</dd></div>
-      <div><dt>{{en() ? 'Win rate' : 'Victoires'}}</dt><dd>{{en() ? '51.7%' : '51,7 %'}}</dd></div>
-      <div><dt>K/D</dt><dd>{{en() ? '1.02' : '1,02'}}</dd></div>
+      <div><dt>{{en() ? 'Matches' : 'Parties'}}</dt><dd>{{stats.games}}</dd></div>
+      <div><dt>{{en() ? 'Win rate' : 'Victoires'}}</dt><dd>{{view().rate}}</dd></div>
+      <div><dt>K/D @if (stats.sample < stats.games) { · {{view().sample}} }</dt><dd>{{view().kd}}</dd></div>
     </dl>
   </div>
 </div>

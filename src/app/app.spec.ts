@@ -164,7 +164,9 @@ it('loads the illustration separately from the gaming stats and contact links', 
   const mail = page.querySelector<HTMLAnchorElement>('.email')!;
   expect(mail.getAttribute('href')).toBe('mailto:' + mail.textContent);
   expect(page.querySelectorAll('a[download],a[href*=".pdf"]')).toHaveLength(0);
-  expect(page.querySelector('#valorant time')?.getAttribute('datetime')).toBe('2026-12-14');
+  expect(page.querySelector('#valorant time')?.getAttribute('datetime')).toMatch(
+    /^\d{4}-\d{2}-\d{2}$/,
+  );
   expect(page.querySelectorAll('.project-art img[loading="lazy"]')).toHaveLength(5);
 });
 
