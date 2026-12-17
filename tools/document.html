@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{label}} — Moucchi</title>
+  <link rel="icon" href="/favicon-96.png">
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans.woff2") format("woff2"); font-display: swap }
+    * { box-sizing: border-box }
+    body { margin: 0; background: #020618; color: white; font: 1rem "DM Sans", Arial, sans-serif }
+    header { border-bottom: 1px solid #392e4b }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 70rem; padding: 1rem 5%; margin: auto }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible { outline: 3px solid #ceff44; outline-offset: 4px }
+    .brand { font-size: 1.45rem; font-weight: 700; letter-spacing: -.06em }
+    .brand span { color: #ceff44 }
+    #pdf { display: inline-flex; align-items: center; gap: .55rem; font-size: .9rem; font-weight: 700;
+      padding: .75rem 1rem; border-radius: .4rem; color: #020618; background: #dfaaff }
+    #pdf:hover { background: #efceff }
+    main { margin: 2rem auto 3rem; width: min(94%, 48rem) }
+    h1 { font-size: clamp(1.35rem, 4vw, 1.8rem); letter-spacing: -.04em; margin: 0 0 1.25rem }
+    h1 span { color: #d0c8df; font-weight: 400 }
+    img { display: block; width: 100%; height: auto; background: white }
+    @media (max-width: 450px) {
+      nav { padding: .85rem 3%; gap: .5rem }
+      #pdf { font-size: .82rem; padding: .75rem .65rem }
+      main { margin-top: 1.5rem }
+      h1 span { display: block; font-size: 1rem; margin-top: .2rem }
+    }
+    @media print { header, h1 { display: none } main { width: 100%; margin: 0 } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Document">
+      <a class="brand" href="/" aria-label="Accueil de Moucchi">Moucchi<span>.</span></a>
+      <a id="pdf" download="{{file}}" href="data:application/pdf;base64,{{pdf}}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+        </svg>
+        Télécharger le PDF
+      </a>
+    </nav>
+  </header>
+  <main>
+    <h1>{{title}} <span>{{description}}</span></h1>
+    <img src="data:image/webp;base64,{{image}}" alt="{{label}}">
+  </main>
+  <script>
+    const link = document.getElementById('pdf');
+    const encoded = link.getAttribute('href').split(',')[1];
+    const data = Uint8Array.fromBase64
+      ? Uint8Array.fromBase64(encoded)
+      : Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+    link.href = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));
+  </script>
+</body>
+</html>

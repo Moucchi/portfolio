@@ -51,8 +51,20 @@ jobs:
             exit 1
           fi
       - run: npm run check
+        env:
+          PUBLIC_GOOGLE_FILE: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLIC_GOOGLE_FILE || '' }}
+          PUBLIC_BING_ID: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLIC_BING_ID || '' }}
       - name: Check final files for secrets
         run: '"$RUNNER_TEMP/gitleaks" dir --redact=100 dist/portfolio/browser'
+      - name: Include the approved public documents
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          file=portfolio-documents.zip
+          curl --fail --location --silent --show-error --proto '=https' --retry 2 --max-time 30 \
+            "https://github.com/Moucchi/portfolio/releases/download/v1.3.0/$file" -o "$RUNNER_TEMP/$file"
+          echo "2d4b8cf82a31b5c8d1309240b5a41ae69cbd51cf7e1b4532b9bcce09f96d63fe  $RUNNER_TEMP/$file" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/$file" -d "$RUNNER_TEMP/documents"
+          node tools/publish-documents.mjs "$RUNNER_TEMP/documents"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

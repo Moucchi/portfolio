@@ -6,12 +6,14 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { CvLink } from '../../shared/cv-link';
 import { contactEmail } from '../../shared/social-links';
 
 type CopyStatus = 'idle' | 'pending' | 'success' | 'failure';
 
 @Component({
   selector: '[appContact]',
+  imports: [CvLink],
   templateUrl: './contact.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

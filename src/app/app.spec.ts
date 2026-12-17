@@ -163,7 +163,13 @@ it('loads the illustration separately from the gaming stats and contact links', 
   ).toEqual(['image/avif', 'image/webp']);
   const mail = page.querySelector<HTMLAnchorElement>('.email')!;
   expect(mail.getAttribute('href')).toBe('mailto:' + mail.textContent);
-  expect(page.querySelectorAll('a[download],a[href*=".pdf"]')).toHaveLength(0);
+  const downloads = page.querySelectorAll<HTMLAnchorElement>('a[download],a[href*=".pdf"]');
+  expect(downloads).toHaveLength(2);
+  for (const link of downloads) {
+    expect(link.href).toBe('https://www.moucchi.me/CV-Emmanuel-Rafidinjanahary.pdf');
+    expect(link.download).toBe('CV-Emmanuel-Rafidinjanahary.pdf');
+    expect(link.hreflang).toBe('fr');
+  }
   expect(page.querySelector('#valorant time')?.getAttribute('datetime')).toMatch(
     /^\d{4}-\d{2}-\d{2}$/,
   );
