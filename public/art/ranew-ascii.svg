@@ -1,209 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="672" height="640" viewBox="0 0 672 640">
-  <g font-family="Consolas, Courier New, monospace" font-weight="bold" font-size="10">
-    <text x="264" y="79" fill="#ffffff">M%@%#M%@%M#%@%M#%@%M#%@8M</text>
-    <text x="228" y="89" fill="#ffffff">#%@%M#%@%M#%@8M#%@8W#%@8W@%@8W@%@WW@%</text>
-    <text x="108" y="99" fill="#aafffb">+8</text>
-    <text x="192" y="99" fill="#ffffff">#%@8M#%@8W#%@8W@%@8W@%@WW@%@W8@%@W8@%#W8@%#M8@</text>
-    <text x="186" y="109" fill="#ffffff">@%@8W@%@8W@%@W8@%@W8@%#W8@%#M8@%#M%@%#M%@%#M%@%M#%</text>
-    <text x="186" y="119" fill="#ffffff">%@W8@%@W8@%#M8@%#M%@%#M%@%#M%@%M#%@%M#%@%M#%@8M#%@8W</text>
-    <text x="180" y="129" fill="#ffffff">%#M%@%#M%@%#M%@%M#%@%M#%@%M#%@8M#%@8W#%@8W@%@8W@%@WW@%</text>
-    <text x="66" y="139" fill="#22f7e6">8$@M</text>
-    <text x="180" y="139" fill="#ffffff">M#%@%M#%@%M#%@8M#%@8W#%@8W@%@8W@%@WW@%@W8@%@W8@%#W8@%#M</text>
-    <text x="78" y="149" fill="#22f7e6">M##M@M</text>
-    <text x="180" y="149" fill="#ffffff">#%@8W#%@8W@%@8W@%@8W@</text>
-    <text x="372" y="149" fill="#ffffff">#W8@%#M8@%#M%@%#M%@%#M%@</text>
-    <text x="90" y="159" fill="#22f7e6">M@$8%M</text>
-    <text x="174" y="159" fill="#ffffff">@%@8W@%@W8@%@W8@</text>
-    <text x="402" y="159" fill="#ffffff">M%@%M#%@%M#%@%M#%@8M</text>
-    <text x="102" y="169" fill="#22f7e6">8@M@8</text>
-    <text x="174" y="169" fill="#ffffff">%@W8@%#W8@%#M8@</text>
-    <text x="420" y="169" fill="#ffffff">M#%@8W#%@8W@%@8W@%</text>
-    <text x="108" y="179" fill="#22f7e6">M%8$@</text>
-    <text x="174" y="179" fill="#ffffff">#M%@%#M%@%MM%@%</text>
-    <text x="426" y="179" fill="#ffffff">%@WW@%@W8@%@W8@%#</text>
-    <text x="612" y="179" fill="#aafffb">#0</text>
-    <text x="114" y="189" fill="#22f7e6">#M@M#</text>
-    <text x="174" y="189" fill="#ffffff">#%@%M#%@8M#%@8</text>
-    <text x="330" y="189" fill="#22f7e6">M@$8@M@8$@</text>
-    <text x="432" y="189" fill="#ffffff">W8@%#M8@%#M%@%#M</text>
-    <text x="612" y="189" fill="#aafffb">#+</text>
-    <text x="120" y="199" fill="#22f7e6">@$#%</text>
-    <text x="168" y="199" fill="#ffffff">#%@8W@%@8W@%@8W</text>
-    <text x="336" y="199" fill="#22f7e6">8$@M%#$@M%#</text>
-    <text x="438" y="199" fill="#ffffff">@%#M%@%M#%@%M#%</text>
-    <text x="126" y="209" fill="#22f7e6">8@M</text>
-    <text x="168" y="209" fill="#ffffff">%@W8@%@W8@%@W8</text>
-    <text x="336" y="209" fill="#22f7e6">M@M%#M@M#%M</text>
-    <text x="438" y="209" fill="#ffffff">%M#%@8M#%@8W#%@</text>
-    <text x="126" y="219" fill="#22f7e6">@M@</text>
-    <text x="168" y="219" fill="#ffffff">#W8@%#M8@%#M%@</text>
-    <text x="336" y="219" fill="#22f7e6">@M#%M@$#%M@$</text>
-    <text x="438" y="219" fill="#ffffff">W@%@8W@%@WW@%@W</text>
-    <text x="564" y="219" fill="#aafffb">8+#%</text>
-    <text x="66" y="229" fill="#aafffb">+#%0</text>
-    <text x="132" y="229" fill="#22f7e6">%#</text>
-    <text x="162" y="229" fill="#ffffff">#M%@%MM%@%M#%@</text>
-    <text x="336" y="229" fill="#22f7e6">$8@M</text>
-    <text x="366" y="229" fill="#22f7e6">$8@M@$</text>
-    <text x="438" y="229" fill="#ffffff">@%@W8@%#W8@%#M8</text>
-    <text x="564" y="229" fill="#aafffb">+#0+8</text>
-    <text x="66" y="239" fill="#aafffb">#0+8+</text>
-    <text x="138" y="239" fill="#22f7e6">M</text>
-    <text x="162" y="239" fill="#ffffff">#%@8M#%@8W#%@8</text>
-    <text x="330" y="239" fill="#22f7e6">8</text>
-    <text x="378" y="239" fill="#22f7e6">M@8$</text>
-    <text x="432" y="239" fill="#ffffff">@%#M%@%#M%@%#M%</text>
-    <text x="564" y="239" fill="#aafffb">0#+8</text>
-    <text x="138" y="249" fill="#22f7e6">@</text>
-    <text x="162" y="249" fill="#ffffff">%@8W@%@8W@%@W</text>
-    <text x="378" y="249" fill="#22f7e6">%#M</text>
-    <text x="426" y="249" fill="#ffffff">@%M#%@%M#%@%M#%</text>
-    <text x="138" y="259" fill="#22f7e6">8</text>
-    <text x="156" y="259" fill="#ffffff">%@W8@%@W8@%#W8</text>
-    <text x="312" y="259" fill="#22f7e6">%</text>
-    <text x="372" y="259" fill="#22f7e6">#%</text>
-    <text x="420" y="259" fill="#ffffff">@8M#%@8W#%@8W@%@</text>
-    <text x="156" y="269" fill="#ffffff">#M8@%#M%@%#M%@</text>
-    <text x="408" y="269" fill="#ffffff">%@8W@%@8W@%@W8@%@</text>
-    <text x="546" y="269" fill="#aafffb">08</text>
-    <text x="636" y="269" fill="#aafffb">+8+</text>
-    <text x="156" y="279" fill="#ffffff">M%@%M#%@%M#%@</text>
-    <text x="396" y="279" fill="#ffffff">@%@W8@%@W8@%#W8@%#</text>
-    <text x="546" y="279" fill="#aafffb">8</text>
-    <text x="150" y="289" fill="#ffffff">#%@8W#%@8W@%@8</text>
-    <text x="378" y="289" fill="#ffffff">W8@%#M8@%#M%@%#M%@%M</text>
-    <text x="150" y="299" fill="#ffffff">%@8W@%@W8@%@</text>
-    <text x="222" y="299" fill="#22f7e6">8$@M@8</text>
-    <text x="336" y="299" fill="#ffffff">#M%@%#M%@%MM%@%M#%@%M#%@8</text>
-    <text x="150" y="309" fill="#ffffff">@W8@</text>
-    <text x="174" y="309" fill="#22f7e6">M%8$@M%#$@M%#M@M%#M@M#</text>
-    <text x="306" y="309" fill="#ffffff">M%@%M#%@%M#%@8M#%@8W#%@8W@%@8</text>
-    <text x="570" y="309" fill="#aafffb">08+#%08+#0</text>
-    <text x="144" y="319" fill="#ffffff">#</text>
-    <text x="150" y="319" fill="#22f7e6">#M@M%#M@M##M@M#%M@M#%M@$#%M@$8</text>
-    <text x="330" y="319" fill="#ffffff">#%@8W@%@8W@%@8W@%@W8@%@</text>
-    <text x="546" y="319" fill="#aafffb">+#0+8+#0+8+</text>
-    <text x="126" y="329" fill="#22f7e6">@M#%M@M#%M@$#%M@$8%M@$8@M@$8@M@$8@M@8</text>
-    <text x="348" y="329" fill="#ffffff">8@%@W8@%@W8@%#W8@</text>
-    <text x="534" y="329" fill="#aafffb">8+0#+8+0#+</text>
-    <text x="108" y="339" fill="#22f7e6">%M@$8%M@$</text>
-    <text x="162" y="339" fill="#ffffff">W@%@</text>
-    <text x="186" y="339" fill="#22f7e6">$8@M@$8@M@8$@M@8$@M@8$@M%8$@M</text>
-    <text x="360" y="339" fill="#ffffff">#M8@%#M%@%#M%</text>
-    <text x="528" y="339" fill="#aafffb">800#+80%#</text>
-    <text x="606" y="339" fill="#00b8ce">x#</text>
-    <text x="90" y="349" fill="#22f7e6">$8@</text>
-    <text x="138" y="349" fill="#ffffff">%@W8@%@W8@%@W</text>
-    <text x="228" y="349" fill="#ffffff">%</text>
-    <text x="234" y="349" fill="#22f7e6">%8$@M%#$@M%#M@M%#M@M##M</text>
-    <text x="372" y="349" fill="#ffffff">@%M#%@%</text>
-    <text x="522" y="349" fill="#aafffb">80%8+80%8</text>
-    <text x="588" y="349" fill="#00b8ce">=%x</text>
-    <text x="72" y="359" fill="#22f7e6">M</text>
-    <text x="138" y="359" fill="#ffffff">#W8@%#M8@%#</text>
-    <text x="204" y="359" fill="#00b8ce">*#x#+*#</text>
-    <text x="246" y="359" fill="#ffffff">@%</text>
-    <text x="258" y="359" fill="#22f7e6">##M@M#%M@M#%M@$#%M@$8</text>
-    <text x="384" y="359" fill="#ffffff">#</text>
-    <text x="516" y="359" fill="#aafffb">8%08+8%08</text>
-    <text x="576" y="359" fill="#00b8ce">+=%x</text>
-    <text x="138" y="369" fill="#ffffff">M%@%MM%@%M#%</text>
-    <text x="222" y="369" fill="#00b8ce">*+#x%*+#</text>
-    <text x="276" y="369" fill="#22f7e6">$8%M@$8@M@$8@M@$8@M@</text>
-    <text x="510" y="369" fill="#aafffb">#008+#0+8</text>
-    <text x="570" y="369" fill="#00b8ce">+*#x#</text>
-    <text x="132" y="379" fill="#ffffff">#%@8M#%@8W#%</text>
-    <text x="240" y="379" fill="#00b8ce">%=x#x%=x</text>
-    <text x="288" y="379" fill="#22f7e6">M@8$@M@8$@M@8$@M%8$</text>
-    <text x="504" y="379" fill="#aafffb">00+8+0#+8</text>
-    <text x="564" y="379" fill="#00b8ce">*+#x%</text>
-    <text x="132" y="389" fill="#ffffff">%@8W@%@8W@%@</text>
-    <text x="252" y="389" fill="#00b8ce">#x=%x#+=</text>
-    <text x="300" y="389" fill="#22f7e6">$@M%#$@M%#M@M%#M@M</text>
-    <text x="492" y="389" fill="#aafffb">00#+80%#+8</text>
-    <text x="558" y="389" fill="#00b8ce">=x#x%=</text>
-    <text x="126" y="399" fill="#ffffff">%@W8@%@W8@%#</text>
-    <text x="264" y="399" fill="#00b8ce">#x#+*#x#</text>
-    <text x="312" y="399" fill="#22f7e6">##M@M#%M@M#%M@$#%M</text>
-    <text x="480" y="399" fill="#aafffb">80%8+80%8+8</text>
-    <text x="546" y="399" fill="#00b8ce">=%x#x=%</text>
-    <text x="126" y="409" fill="#ffffff">#M8@%#M%@%#M</text>
-    <text x="276" y="409" fill="#00b8ce">*+#x%*+#</text>
-    <text x="324" y="409" fill="#22f7e6">@$8%M@$8@M@$8@M@$</text>
-    <text x="462" y="409" fill="#aafffb">8+8%08+8%08+</text>
-    <text x="540" y="409" fill="#00b8ce">=%x#+*%x</text>
-    <text x="642" y="409" fill="#22f7e6">@</text>
-    <text x="126" y="419" fill="#ffffff">M%@%M#%@%M#</text>
-    <text x="288" y="419" fill="#00b8ce">x%=x#x%</text>
-    <text x="336" y="419" fill="#22f7e6">@M@8$@M@8$@M@8$@M</text>
-    <text x="456" y="419" fill="#aafffb">8+#008+#0+8</text>
-    <text x="534" y="419" fill="#00b8ce">*#x#**#x</text>
-    <text x="636" y="419" fill="#22f7e6">@$</text>
-    <text x="120" y="429" fill="#ffffff">#%@8W#%@8W@%</text>
-    <text x="300" y="429" fill="#00b8ce">x#x=%x#</text>
-    <text x="342" y="429" fill="#22f7e6">%8$@M%#$@M%#M@M%#M</text>
-    <text x="516" y="429" fill="#00b8ce">#*+#x%*+#x</text>
-    <text x="624" y="429" fill="#22f7e6">M@$</text>
-    <text x="120" y="439" fill="#ffffff">%@8W@%@W8@%</text>
-    <text x="306" y="439" fill="#00b8ce">+*#x#+*#</text>
-    <text x="354" y="439" fill="#22f7e6">@M##M@M#%M@M#%M@$</text>
-    <text x="474" y="439" fill="#00b8ce">x%=+#x%=x#x%=x#</text>
-    <text x="612" y="439" fill="#22f7e6">@M@8</text>
-    <text x="120" y="449" fill="#ffffff">@W8@%#W8@%</text>
-    <text x="210" y="449" fill="#aafffb">#0</text>
-    <text x="318" y="449" fill="#00b8ce">x#*+#x%</text>
-    <text x="360" y="449" fill="#22f7e6">#%M@$8%M@$8@M@$8@M</text>
-    <text x="486" y="449" fill="#00b8ce">x#x=%x#x=%</text>
-    <text x="600" y="449" fill="#22f7e6">$@M%#</text>
-    <text x="114" y="459" fill="#ffffff">#M%@%#M%@%#</text>
-    <text x="204" y="459" fill="#aafffb">0#+8</text>
-    <text x="330" y="459" fill="#00b8ce">x#x%=x#</text>
-    <text x="372" y="459" fill="#22f7e6">@$8@M@8$@M@8$@M@8$@</text>
-    <text x="588" y="459" fill="#22f7e6">#M@M##</text>
-    <text x="114" y="469" fill="#ffffff">#%@%M#%@%M</text>
-    <text x="210" y="469" fill="#aafffb">+8</text>
-    <text x="336" y="469" fill="#00b8ce">x=%x#x=</text>
-    <text x="378" y="469" fill="#22f7e6">$@M%8$@M%#$@M%#M@M%#M</text>
-    <text x="570" y="469" fill="#22f7e6">M#%M@$#%</text>
-    <text x="114" y="479" fill="#ffffff">%@8W#%@8W</text>
-    <text x="348" y="479" fill="#00b8ce">x#+*#x#</text>
-    <text x="390" y="479" fill="#22f7e6">%#M@M##M@M#%M@M#%M@$#%M@$8%M@$8@M@$8@</text>
-    <text x="108" y="489" fill="#ffffff">%@WW@%@W8</text>
-    <text x="360" y="489" fill="#00b8ce">+#x#*+#</text>
-    <text x="402" y="489" fill="#22f7e6">@$#%M@$8%M@$8@M@$8@M@$8@M@8$@M@8$</text>
-    <text x="108" y="499" fill="#ffffff">#W8@%#M8</text>
-    <text x="258" y="499" fill="#aafffb">0#</text>
-    <text x="372" y="499" fill="#00b8ce">%=x#x%=</text>
-    <text x="420" y="499" fill="#22f7e6">M@$8@M@8$@M@8$@M@8$@M%8$@M%#</text>
-    <text x="102" y="509" fill="#ffffff">#M%@%#M%</text>
-    <text x="384" y="509" fill="#00b8ce">#x=%x#x</text>
-    <text x="438" y="509" fill="#22f7e6">@M%8$@M%#$@M%#M@M%#M@M</text>
-    <text x="102" y="519" fill="#ffffff">#%@%M#</text>
-    <text x="396" y="519" fill="#00b8ce">%x#+*#x</text>
-    <text x="462" y="519" fill="#22f7e6">@M##M@M#%M@M#%M</text>
-    <text x="96" y="529" fill="#ffffff">#%@8W</text>
-    <text x="414" y="529" fill="#00b8ce">+#x#*+#x</text>
-    <text x="96" y="539" fill="#ffffff">%@W</text>
-    <text x="438" y="539" fill="#00b8ce">x#x%=x#x%=x#</text>
-    <text x="522" y="539" fill="#00b8ce">%x#x</text>
-    <text x="486" y="549" fill="#00b8ce">%x</text>
-    <text x="186" y="559" fill="#127b9e">:~.-+:~.-x:~</text>
-    <text x="402" y="559" fill="#127b9e">~:x-.~:+-.~:</text>
-    <text x="102" y="569" fill="#127b9e">.-+:~.-</text>
-    <text x="198" y="569" fill="#00b8ce">%=x#x==x</text>
-    <text x="414" y="569" fill="#00b8ce">#x#**#x#</text>
-    <text x="516" y="569" fill="#127b9e">-+:~.-</text>
-    <text x="78" y="579" fill="#127b9e">x.~.-x</text>
-    <text x="156" y="579" fill="#00b8ce">x=%x#</text>
-    <text x="240" y="579" fill="#22f7e6">M%#$@M%#M</text>
-    <text x="366" y="579" fill="#22f7e6">#%M@M#%M</text>
-    <text x="468" y="579" fill="#00b8ce">#x%=x#</text>
-    <text x="546" y="579" fill="#127b9e">x.~.x</text>
-    <text x="96" y="589" fill="#127b9e">x-.~:x</text>
-    <text x="180" y="589" fill="#00b8ce">+*#x#+*</text>
-    <text x="432" y="589" fill="#00b8ce">#x%=x#x</text>
-    <text x="528" y="589" fill="#127b9e">.x-.~:</text>
-    <text x="162" y="599" fill="#127b9e">.~+:~.~+:</text>
-    <text x="444" y="599" fill="#127b9e">-.~:x-.~:</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280" role="img" aria-labelledby="title">
+  <title id="title">RANEW — Le plongeon en ASCII</title>
+  <defs>
+    <pattern id="courant" width="306.00" height="221.34" patternUnits="userSpaceOnUse">
+      <g fill="#fff" stroke="#fff" stroke-width=".53" font-family="Courier New, monospace" font-size="17" font-weight="bold">
+        <text x="0" y="13.75">%ox+/0x+80%W0x+o+=*+x+o+0@#@WM</text>
+        <text x="0" y="29.56">M#++++++x+0o#+W0#0o#++++00@@W#</text>
+        <text x="0" y="45.37">WW8+H2O+*=+0%o88WWWW8x#+x+%8WW</text>
+        <text x="0" y="61.18">#0W8+*+=+/+=+=+#M#W@@0++++=+++</text>
+        <text x="0" y="76.99">0+08#W%08##xo%0++0W@#@0+/+/+/+</text>
+        <text x="0" y="92.80">=0+x0%#@WM@W+#+=++%+%#@8x%+=++</text>
+        <text x="0" y="108.61">#%+o+x0%W#M@%0#+/=*+0#%W#0x0#%</text>
+        <text x="0" y="124.42">8o+%#0++o+8WW8+o++++++o8WWWW88</text>
+        <text x="0" y="140.23">@0W0o+x+*=0oWW@#+0x+*=x+%#M#W@</text>
+        <text x="0" y="156.04">W%080%++=++0%8@#@M8%ox#++0%ox#</text>
+        <text x="0" y="171.85">++#WM%++/+/+++0@#@WM%+++++/+/+</text>
+        <text x="0" y="187.66">=++8#M@@8+#+=%0+#@WW0#++#x+=++</text>
+        <text x="0" y="203.47">*+xx8WWWWW8%++x0+x%+#o888%+#/=</text>
+        <text x="0" y="219.28">+++++#M#W@@0x0++++++0#%8%@MW8%</text>
+      </g>
+    </pattern>
+    <mask id="ascii" x="0" y="0" width="1280" height="1280" maskUnits="userSpaceOnUse">
+      <rect width="1280" height="1280" fill="#303030"/>
+      <rect width="1280" height="1280" fill="url(#courant)"/>
+    </mask>
+  </defs>
+  <g mask="url(#ascii)" transform="translate(102 -4)">
+    <path fill="#2ffff0" d="M200 74C401 321 698 237 790 480C811 536 811 555 853 603C891 647 906 686 906 730L1001 885L849 783C820 764 785 785 708 751C633 718 568 698 483 727C344 774 262 913 284 1024C306 902 427 798 535 798C610 798 643 852 649 918C596 859 506 897 496 964C484 1043 571 1134 711 1134C830 1134 922 1086 1001 1028C851 1274 443 1257 284 1051C187 926 246 699 448 623C314 672 216 615 182 495C235 531 285 543 342 543C206 505 119 404 153 243C312 480 559 396 650 532C549 338 114 459 200 74Z"/>
+    <path fill="#007781" d="M448 623C301 698 210 908 284 1051C187 926 246 699 448 623Z"/>
+    <path fill="#007781" d="M653 542C728 538 826 574 853 603C891 647 906 686 906 730L1001 885L870 765C774 677 825 604 673 629C675 596 669 569 653 542Z"/>
+    <path fill="#fff" d="M188 290C346 469 567 406 650 532C673 567 680 597 673 629C623 468 360 543 188 290ZM637 655C723 633 778 662 809 707C827 730 848 745 870 765C693 773 737 689 637 655Z"/>
+    <path fill="#2ffff0" d="M1001 910C992 935 970 952 970 971A31 31 0 0 0 1032 971C1032 952 1010 935 1001 910Z"/>
   </g>
+  <circle cx="954" cy="700" r="19" fill="#fff"/>
 </svg>
