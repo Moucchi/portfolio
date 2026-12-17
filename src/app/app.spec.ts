@@ -207,6 +207,7 @@ it('links to the technology groups and keeps their content when switching langua
   const tools = () => Array.from(section.querySelectorAll('li'), (li) => li.textContent?.trim());
   const original = tools();
   expect(original).not.toContain('Vue.js');
+  expect(original).not.toContain('GSAP');
   expect(original).not.toContain('SQL');
   expect(original).toContain('PostgreSQL');
   expect(original).toEqual(expect.arrayContaining(['Angular', 'Java', 'Spring Boot', 'MQTT']));
