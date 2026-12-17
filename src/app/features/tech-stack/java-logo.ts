@@ -1,4 +1,4 @@
-// Java: https://github.com/devicons/devicon 2.18.0 (MIT).
+// Java logo from Devicon 2.18.0, https://github.com/devicons/devicon
 /*
 The MIT License (MIT)
 
@@ -21,5 +21,6 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
+
 export const javaLogo =
   '                               :\n                               *:\n                               %-\n                              +@.\n                            :#@-\n                          :*@#:\n                        -#@%=   :-=:.\n                      -%@#-  :+**-.\n                    :#@%-  :*@*:\n                   -@@*   -@@-\n                   +@@    %@@.\n                   .%@.   *@@#.\n                    .##.   #@@%:\n                      =*:   +@@#\n                       .=:   %@-        .\n              .::::.     .  .+.       :-=**-\n           :*%@*-:.........:-::----:.    .*@=\n           .-=++++*+*****+++====-::       +@+\n                .:                      .*%+\n               -@%*++======++**##+:  .:=+=.\n                .:=++******+++=--:   .:.\n                 .:\n                 #@%##******#%%%+:\n          :::::   .-+**####**+=-:.       ..\n       :*%%=:                       ..:::=.\n       :+*##***+++================+==--::.:-:\n            ..:--=============--------=+===:\n               ..::::----------====--::.';

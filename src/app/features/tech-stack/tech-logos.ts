@@ -1,4 +1,4 @@
-// Other marks: https://github.com/simple-icons/simple-icons 16.41.0 (CC0).
+// Technology marks from Simple Icons 16.41.0, CC0, https://github.com/simple-icons/simple-icons
 import { javaLogo } from './java-logo';
 
 export const logos = {

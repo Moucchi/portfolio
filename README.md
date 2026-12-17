@@ -16,6 +16,10 @@ J’aime relier ce qui se passe sur un appareil à ce qu’on voit à l’écran
 | [MadaPay](https://www.moucchi.me/#MadaPay) | Prévention des doubles transferts dans une API de paiement |
 | [Vrooom](https://www.moucchi.me/#Vrooom) | Interface de garage avec calendrier, tableaux Kanban et rapports imprimables |
 
+## Droits d’utilisation
+
+© 2026 Emmanuel Rafidinjanahary. Tous droits réservés sur mes créations originales. Pour copier, modifier, republier ou vendre tout ou partie du projet, [demandez mon autorisation écrite](https://www.moucchi.me/#contact). La [licence](LICENSE) précise les exceptions applicables et les droits des tiers.
+
 ## Lancer le portfolio
 
 Utiliser **Node.js 24** avec npm. Aucune clé n’est nécessaire pour le développement local.

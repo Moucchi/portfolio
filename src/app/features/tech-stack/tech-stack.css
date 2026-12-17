@@ -15,7 +15,6 @@ h2 {
 h2 .stack-dot { width: .15em; margin-left: .065em }
 .prose { align-self: end; margin: var(--pad) 1rem var(--pad) var(--pad); max-width: 38ch }
 .ascii-logo pre {
-  
   font: bold 3.15cqi/1.04 "Courier New", monospace;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

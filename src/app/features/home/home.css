@@ -15,7 +15,6 @@
   .lantern { width: min(95%,clamp(9rem,100svh - 30rem,24rem)) }
 }
 
-
 @media (prefers-reduced-motion: no-preference) {
   .name-line:first-child .name-text { translate: calc(-.61 * var(--push)) calc(-.22 * var(--push)) }
   .name-line:last-child .name-text { translate: calc(-1.04 * var(--push)) 0 }

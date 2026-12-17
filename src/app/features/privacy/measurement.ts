@@ -136,13 +136,17 @@ export class Measurement {
       win.clarity?.('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
       win.clarity?.('stop');
       this.clearCookies(['_clck', '_clsk']);
-      try {
-        win.sessionStorage.removeItem('_cltk');
-      } catch {
-        
-      }
+      this.clearClaritySession(win);
     }
     win.location.reload();
+  }
+
+  private clearClaritySession(win: Window): void {
+    try {
+      win.sessionStorage.removeItem('_cltk');
+    } catch {
+      return;
+    }
   }
 
   private clearCookies(names: string[]) {
