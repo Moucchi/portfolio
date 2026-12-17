@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact localStorage preference name for analytics consent"
+condition = "AND"
+paths = ['''^src/app/features/(privacy/)?consent\.ts$''']
+regexes = ['''^moucchi\.consent\.v1$''']

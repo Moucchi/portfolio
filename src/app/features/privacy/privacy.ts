@@ -76,7 +76,7 @@ export class Privacy {
     try {
       record = readChoice(localStorage);
     } catch {
-      
+      record = null;
     }
     this.apply(record);
   }

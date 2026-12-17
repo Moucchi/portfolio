@@ -26,7 +26,7 @@ export function readChoice(storage: Storage, now = Date.now()) {
       return { analytics: record.analytics, clarity: record.clarity, expires: record.expires };
     }
   } catch {
-    
+    return null;
   }
   return null;
 }
@@ -40,7 +40,7 @@ export function remember(choice: Choices) {
     try {
       localStorage.removeItem(consentKey);
     } catch {
-      
+      return null;
     }
     return null;
   }

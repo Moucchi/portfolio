@@ -16,14 +16,18 @@ J’aime relier ce qui se passe sur un appareil à ce qu’on voit à l’écran
 | [MadaPay](https://www.moucchi.me/#MadaPay) | Prévention des doubles transferts dans une API de paiement |
 | [Vrooom](https://www.moucchi.me/#Vrooom) | Interface de garage avec calendrier, tableaux Kanban et rapports imprimables |
 
+## Droits d’utilisation
+
+© 2026 Emmanuel Rafidinjanahary. Tous droits réservés sur mes créations originales. Pour copier, modifier, republier ou vendre tout ou partie du projet, [demandez mon autorisation écrite](https://www.moucchi.me/#contact). La [licence](LICENSE) précise les exceptions applicables et les droits des tiers.
+
 ## Lancer le portfolio
 
-Utiliser **Node.js 24** avec npm. Aucune clé n’est nécessaire pour le développement local.
+Utiliser **Node.js 24.15 ou une version 24.x plus récente** avec npm. Aucune clé n’est nécessaire pour le développement local.
 
 ```sh
 git clone https://github.com/Moucchi/portfolio.git
 cd portfolio
-npm ci
+npm ci --ignore-scripts
 npm start
 ```
 
@@ -55,6 +59,8 @@ Le taux de victoire porte sur cet acte. Le K/D divise le total des éliminations
 Pour activer la synchronisation, enregistrer une clé [HenrikDev](https://api.henrikdev.xyz/dashboard/) dans le secret GitHub Actions `HENRIK_API_KEY`. Le [workflow](.github/workflows/portfolio.yml) s’exécute sur `main`, toutes les six heures ou à la demande. Il publie uniquement les agrégats validés. Une erreur de l’API interrompt la mise à jour et laisse en ligne la dernière version publiée. Le fichier versionné sert de référence pour le développement hors ligne.
 
 ## Publication et confidentialité
+
+Les [critères de qualité et de sécurité](docs/qualite.md) décrivent les contrôles appliqués avant déploiement, leurs limites et la procédure de reprise. Le dépôt utilise Angular 22, TypeScript 6 et GitHub Pages.
 
 Les branches `feature/*` partent de `develop`. Les versions passent par `release/*`, puis sont fusionnées dans `main` et reportées dans `develop`. Une étiquette signée identifie chaque version. GitHub Pages publie la version contrôlée de `main`.
 

@@ -7,67 +7,65 @@ const selectors = '.stack-intro, .tech-row, .game-details, .contact';
 export function enterHome(root: HTMLElement) {
   const intro = requiredElement(root, '#top .intro');
   const find = (selector: string) => intro.querySelectorAll<HTMLElement>(selector);
-  return (
-    gsap
-      .timeline({
-        defaults: { ease: 'power3.out', clearProps: 'opacity,transform', lazy: false },
-      })
-      .from(find('.letter'), {
-        yPercent: 125,
-        rotation: 6,
-        duration: 0.68,
-        stagger: 0.022,
-      })
-      .addLabel('nameComplete')
-      .from(
-        find('.lantern'),
-        {
-          scale: 0.92,
-          opacity: 0,
-          duration: 0.85,
-        },
-        0.08,
-      )
-      .from(
-        find('.role, .prose, .actions'),
-        {
-          y: 20,
-          opacity: 0,
-          stagger: 0.07,
-          duration: 0.55,
-        },
-        0.32,
-      )
-      .from(
-        find('header'),
-        {
-          yPercent: -100,
-          opacity: 0,
-          duration: 0.72,
-        },
-        0.04,
-      )
-      .from(
-        find('.hero-foot'),
-        {
-          yPercent: 100,
-          opacity: 0,
-          duration: 0.72,
-        },
-        0.46,
-      )
-      .from(root.querySelector('.reading-scale'), { opacity: 0, duration: 0.55 }, 0.58)
-      .fromTo(
-        find('.name-line .period'),
-        { clipPath: 'circle(0%)' },
-        {
-          clipPath: 'circle(50%)',
-          duration: 0.25,
-          clearProps: 'clipPath',
-        },
-        'nameComplete',
-      )
-  );
+  return gsap
+    .timeline({
+      defaults: { ease: 'power3.out', clearProps: 'opacity,transform', lazy: false },
+    })
+    .from(find('.letter'), {
+      yPercent: 125,
+      rotation: 6,
+      duration: 0.68,
+      stagger: 0.022,
+    })
+    .addLabel('nameComplete')
+    .from(
+      find('.lantern'),
+      {
+        scale: 0.92,
+        opacity: 0,
+        duration: 0.85,
+      },
+      0.08,
+    )
+    .from(
+      find('.role, .prose, .actions'),
+      {
+        y: 20,
+        opacity: 0,
+        stagger: 0.07,
+        duration: 0.55,
+      },
+      0.32,
+    )
+    .from(
+      find('header'),
+      {
+        yPercent: -100,
+        opacity: 0,
+        duration: 0.72,
+      },
+      0.04,
+    )
+    .from(
+      find('.hero-foot'),
+      {
+        yPercent: 100,
+        opacity: 0,
+        duration: 0.72,
+      },
+      0.46,
+    )
+    .from(root.querySelector('.reading-scale'), { opacity: 0, duration: 0.55 }, 0.58)
+    .fromTo(
+      find('.name-line .period'),
+      { clipPath: 'circle(0%)' },
+      {
+        clipPath: 'circle(50%)',
+        duration: 0.25,
+        clearProps: 'clipPath',
+      },
+      'nameComplete',
+    );
 }
 
 function reveal(element: HTMLElement) {

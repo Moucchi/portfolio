@@ -156,7 +156,6 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   *,*::before,*::after { transition: none !important; animation: none !important }
 }
 
-
 #top.pinned { margin-bottom: -100dvh }
 #top.pinned::after { content: ''; display: block; height: 160dvh }
 .pinned .intro {
@@ -168,12 +167,10 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   z-index: 5;
   background: var(--color-ink);
 }
-
 .pinned .intro :is(header, .hero-copy, .hero-foot) {
   opacity: max(0, 1 - var(--expansion, 0) * 1.25);
 }
 .pinned .intro > header { translate: 0 calc(-.32 * var(--push)) }
-
 .project-wipe.revealing span { display: none }
 .project-wipe.revealing svg { display: block }
 .reading-scale:has(input:focus-visible) { outline: 1px solid var(--color-lilac); border-radius: 1rem }
@@ -182,7 +179,6 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   mask-image: repeating-linear-gradient(black 0 1px,transparent 1px 9px);
 }
 .reading-scale:hover span { --outline: var(--color-lilac) }
-
 .reading-scale span::after {
   content: '';
   position: absolute;
@@ -195,7 +191,6 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
 }
 
 #projects { --index-height: 4.5rem; display: flow-root }
-
 #projects.holding .project-list {
   position: sticky;
   top: var(--wave-offset);
@@ -208,7 +203,6 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   display: block;
   height: var(--wave-travel);
 }
-
 .page-shortcuts {
   --size: 2.75rem;
   --gap: .75rem;
@@ -224,7 +218,6 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   margin-bottom: calc(-1 * var(--rail-height));
   z-index: 4;
 }
-
 .pinned + .page-shortcuts {
   position: fixed;
   left: 0;
@@ -370,7 +363,6 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   position: relative;
   isolation: isolate;
   display: grid;
-  
   grid-template-rows: minmax(5rem, 1fr) auto minmax(2rem, 1fr);
   min-height: calc(100dvh - var(--label-height));
   padding-bottom: var(--label-height);
@@ -382,10 +374,8 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   position: absolute;
   inset: 0;
   width: 100%;
-  
   height: min(150%, 45vw);
   z-index: -1;
-  
   --hands: radial-gradient(ellipse 8% 36% at 44% 64%, #000b, #0009 46%, transparent);
   mask-image: var(--hands), linear-gradient(to bottom,
     #000e 0%, #000e 18%, #000d 33%, #000b 46%, #0007 58%,
@@ -404,7 +394,6 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
   .game-details { grid-template-columns: minmax(0,1fr); gap: 2rem }
   .gaming { --label-height: clamp(4rem, 10svh, 6rem) }
   .gaming-scene {
-    
     height: min(120%, 45vw);
     --hands: radial-gradient(ellipse 24% 30% at 46% 65%, #000b, #0008 45%, transparent);
     mask-image: var(--hands), linear-gradient(to bottom,
@@ -461,7 +450,6 @@ footer a.round { @apply text-accent; }
   .contact h2 { font-size: 11vw }
   .game-label { font-size: 3.85vw }
 }
-
 
 @media (prefers-reduced-motion: no-preference) {
   :root:not(.scrolling-cover, .gliding) { scroll-snap-type: y mandatory }
