@@ -29,6 +29,9 @@ for (const [lang, path] of Object.entries(pages)) {
     return nodes[0];
   };
   assert.equal(doc.documentElement.lang, lang);
+  const license = one('footer a[href="/LICENSE.txt"]');
+  assert.equal(license.hreflang, 'fr');
+  assert.equal(license.textContent.trim(), lang === 'fr' ? 'Licence' : 'License (FR)');
   assert.equal(one(iconSelector).href, origin + '/favicon-96.png');
   assert.equal(one('link[rel="canonical"]').href, url);
   for (const [locale, href] of Object.entries({ ...pages, 'x-default': '/' })) {

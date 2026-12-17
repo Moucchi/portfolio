@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { copyFileSync, readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const root = 'dist/portfolio/browser';
@@ -8,6 +8,21 @@ assert.equal(
   readFileSync(join(root, 'LICENSE.txt'), 'utf8').trim(),
   readFileSync('LICENSE', 'utf8').trim(),
 );
+const proofs = new Map();
+const { PUBLIC_GOOGLE_FILE: google, PUBLIC_BING_ID: bing } = process.env;
+if (google || bing) {
+  if (!/^google[a-f0-9]{16}\.html$/.test(google ?? '') || !/^[A-F0-9]{32}$/.test(bing ?? '')) {
+    throw new Error('Invalid site verification configuration');
+  }
+  proofs.set(google, 'google-site-verification: ' + google);
+  proofs.set(
+    'BingSiteAuth.xml',
+    '<?xml version="1.0" encoding="utf-8"?>\n<users>\n  <user>' + bing + '</user>\n</users>\n',
+  );
+  for (const [name, content] of proofs) {
+    writeFileSync(join(root, name), content, { flag: 'wx' });
+  }
+}
 const permitted = [
   /^(?:index(?:\.csr)?\.html|en\/index\.html|404\.html|favicon-96\.png|favicon\.ico|moucchi\.svg|icons\.svg|forme\.webp|robots\.txt|sitemap\.xml|valorant\.json)$/,
   /^(?:LICENSE|THIRD-PARTY-NOTICES|3rdpartylicenses)\.txt$/,
@@ -22,7 +37,7 @@ for (const file of files) {
   if (file.isDirectory()) continue;
   const name = relative(root, join(file.parentPath, file.name)).split(sep).join('/');
   assert.ok(
-    permitted.some((pattern) => pattern.test(name)),
+    proofs.has(name) || permitted.some((pattern) => pattern.test(name)),
     'Unexpected public file: ' + name,
   );
   assert.doesNotMatch(
@@ -31,6 +46,7 @@ for (const file of files) {
   );
   if (file.isFile() && /\.(?:html|js|json|xml|txt|svg|css)$/i.test(file.name)) {
     const content = readFileSync(join(file.parentPath, file.name), 'utf8');
+    if (proofs.has(name)) assert.ok(content === proofs.get(name), 'Invalid site verification file');
     assert.ok(
       !/HENRIK_API_KEY|drive\.google\.com|BEGIN [A-Z ]*PRIVATE KEY|api\.henrikdev\.xyz|github_pat_|ghp_[a-zA-Z0-9]{36}/i.test(
         content,

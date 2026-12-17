@@ -51,6 +51,9 @@ jobs:
             exit 1
           fi
       - run: npm run check
+        env:
+          PUBLIC_GOOGLE_FILE: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLIC_GOOGLE_FILE || '' }}
+          PUBLIC_BING_ID: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLIC_BING_ID || '' }}
       - name: Check final files for secrets
         run: '"$RUNNER_TEMP/gitleaks" dir --redact=100 dist/portfolio/browser'
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b

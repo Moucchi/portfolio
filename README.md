@@ -66,6 +66,8 @@ Les branches `feature/*` partent de `develop`. Les versions passent par `release
 
 La mesure d’audience est limitée au domaine de production. Google Analytics et Microsoft Clarity restent désactivés tant que le visiteur n’a pas accepté chaque service. Les documents personnels et les clés d’API sont exclus du dépôt.
 
+Les variables GitHub Actions `PUBLIC_GOOGLE_FILE` et `PUBLIC_BING_ID` contiennent uniquement le nom du fichier de validation Google et l’identifiant public du fichier XML Bing. La compilation de production recrée ces deux preuves publiques à la racine. Ne jamais employer ces variables pour une clé d’API.
+
 ### Historique
 
 J’ai reconstitué cette chronologie et signé les commits le 17 décembre 2026. Les versions de février, novembre et décembre reprennent les dates des sources disponibles. Pour les mois de mars à octobre, j’ai décomposé la refonte de l’accueil en huit étapes testées avec les dépendances de février. Leurs dates sont indicatives. La licence figure dès la première révision publique.
