@@ -20,6 +20,6 @@ export class TechStack {
     { fr: 'Outils et tests', en: 'Tools & testing', tools: ['Git', 'Docker', 'JUnit'] },
   ] as const;
   protected readonly frame = signal<string>(javaLogo);
-  protected readonly tools = this.groups.flatMap(group => [...group.tools]);
+  protected readonly tools = this.groups.flatMap((group) => [...group.tools]);
   protected readonly active = signal(0);
 }

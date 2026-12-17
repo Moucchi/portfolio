@@ -1,0 +1,42 @@
+<div class="shell eyebrow game-label min-h-(--label-height)">{{en() ? 'After hours' : 'Hors du code'}} · Valorant</div>
+<div #gamePanel class="game-panel">
+  @defer (on viewport({ trigger: gamePanel, rootMargin: '900px 0px' })) {
+    <picture class="gaming-scene">
+      <source type="image/avif" sizes="120vw"
+              srcset="art/responsive/hors-du-code-640.avif 640w, art/responsive/hors-du-code-896.avif 896w,
+                      art/responsive/hors-du-code-1280.avif 1280w, art/responsive/hors-du-code-1600.avif 1600w,
+                      art/responsive/hors-du-code-2042.avif 2042w">
+      <source type="image/webp" sizes="120vw"
+              srcset="art/responsive/hors-du-code-640.webp 640w, art/responsive/hors-du-code-896.webp 896w,
+                      art/responsive/hors-du-code-1280.webp 1280w, art/responsive/hors-du-code-1600.webp 1600w,
+                      art/hors-du-code.webp 2042w">
+      <img class="object-cover object-[46%_66%]" fill ngSrc="art/hors-du-code.webp"
+           [alt]="en() ? 'Pencil sketch of Rem and Raze almost touching fingertips between Seven and Reyna'
+                     : 'Croquis de Rem et Raze qui se frôlent du bout des doigts entre Seven et Reyna'">
+    </picture>
+  }
+  <div class="shell game-details row-start-2 grid grid-cols-[.95fr_1.05fr] items-center gap-[7vw]">
+    <div>
+      <h2 id="game-heading">Jena<span>#</span>Kanto</h2>
+      <p>{{en() ? 'Competitive' : 'Compétitif'}} · PC · V26 {{en() ? 'Act' : 'Acte'}} VI · <time datetime="2026-12-14">{{en() ? '14 Dec 2026' : '14 déc. 2026'}}</time></p>
+      <div class="links mt-[1.4rem] flex-wrap gap-[1.8rem]">
+        <a href="https://tracker.gg/valorant/profile/riot/Jena%23Kanto">{{en() ? 'Latest stats on Tracker.gg' : 'Stats à jour sur Tracker.gg'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+      </div>
+    </div>
+    <dl class="stats grid grid-cols-[1.2fr_.8fr] gap-x-8">
+      <div>
+        <dt>{{en() ? 'Rank' : 'Rang'}}</dt>
+        <dd>
+          <svg class="gem w-[1.1em] flex-none" aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" fill="none">
+            <path d="m20 2 17 18-17 18L3 20Z M20 2l9 18-9 18-9-18ZM3 20h34M11 11h18M11 29h18"/>
+            <path fill="currentColor" d="m20 11 5 9-5 9-5-9Z"/>
+          </svg>
+          {{en() ? 'Diamond' : 'Diamant'}} 1
+        </dd>
+      </div>
+      <div><dt>{{en() ? 'Matches' : 'Parties'}}</dt><dd>89</dd></div>
+      <div><dt>{{en() ? 'Win rate' : 'Victoires'}}</dt><dd>{{en() ? '51.7%' : '51,7 %'}}</dd></div>
+      <div><dt>K/D</dt><dd>{{en() ? '1.02' : '1,02'}}</dd></div>
+    </dl>
+  </div>
+</div>

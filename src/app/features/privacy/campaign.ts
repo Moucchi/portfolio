@@ -14,7 +14,8 @@ export function landingCampaign(win: Window) {
   for (const [key, field] of Object.entries(fields)) {
     const values = query.getAll(key);
     if (values.length !== 1) continue;
-    const value = values[0].trim();
+    const value = values[0]?.trim();
+    if (!value) continue;
     if (!/^[\p{L}\p{N}][\p{L}\p{N}_. -]{0,99}$/u.test(value)) continue;
     campaign[field] = key === 'utm_source' || key === 'utm_medium' ? value.toLowerCase() : value;
   }

@@ -1,10 +1,14 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
 import { landingCampaign } from './campaign';
-import { Choices, duration, refused } from './consent';
+import { type Choices, duration, refused } from './consent';
 
-const measurementId = 'G-EXAMPLE123';
-const clarityId = 'example123';
+export const webTags = new InjectionToken<{ analytics: string; clarity: string }>(
+  'Public web tags',
+  {
+    factory: () => ({ analytics: 'G-HL8KPMN1QD', clarity: 'ztnsy2qdbu' }),
+  },
+);
 const site = 'https://www.moucchi.me';
 const adsDenied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
 
@@ -18,6 +22,7 @@ interface Tags extends Window {
 @Injectable({ providedIn: 'root' })
 export class Measurement {
   private readonly doc = inject(DOCUMENT);
+  private readonly tags = inject(webTags);
   private active = refused;
   private currentProject?: string;
   private lastPage?: string;
@@ -32,7 +37,7 @@ export class Measurement {
       return;
     }
     if (!choice.analytics && !choice.clarity) {
-      this.clearCookies(['_ga', '_ga_' + measurementId.slice(2), '_clck', '_clsk']);
+      this.clearCookies(['_ga', '_ga_' + this.tags.analytics.slice(2), '_clck', '_clsk']);
     }
     if (choice.analytics && !previous.analytics) this.startGoogle(win);
     if (choice.clarity && !previous.clarity) this.startClarity(win);
@@ -47,8 +52,10 @@ export class Measurement {
   }
 
   private startGoogle(win: Tags) {
-    const queue = win.dataLayer ??= [];
-    const gtag = win.gtag = function (..._args: unknown[]) { queue.push(arguments); };
+    const queue = (win.dataLayer ??= []);
+    const gtag = (win.gtag = function (..._args: unknown[]) {
+      queue.push(arguments);
+    });
     gtag('consent', 'default', { ...adsDenied, analytics_storage: 'denied' });
     gtag('consent', 'update', { ...adsDenied, analytics_storage: 'granted' });
     gtag('set', {
@@ -61,20 +68,22 @@ export class Measurement {
       ...landingCampaign(win),
     });
     gtag('js', new Date());
-    gtag('config', measurementId, { send_page_view: false });
+    gtag('config', this.tags.analytics, { send_page_view: false });
     this.page();
-    this.load('https://www.googletagmanager.com/gtag/js?id=' + measurementId);
+    this.load('https://www.googletagmanager.com/gtag/js?id=' + this.tags.analytics);
   }
 
   private startClarity(win: Tags) {
     const queue: IArguments[] = [];
-    win.clarity = function (..._args: unknown[]) { queue.push(arguments); };
+    win.clarity = function (..._args: unknown[]) {
+      queue.push(arguments);
+    };
     win.clarity.q = queue;
     win.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
     for (const [key, value] of Object.entries(landingCampaign(win))) {
       win.clarity('set', key, value);
     }
-    this.load('https://www.clarity.ms/tag/' + clarityId);
+    this.load('https://www.clarity.ms/tag/' + this.tags.clarity);
   }
 
   private pageData() {
@@ -109,35 +118,48 @@ export class Measurement {
     if (anchor?.matches('#contact a[href^="mailto:"]')) this.event('email_click');
   }
 
-  private event(name: string, params = {}) {
+  private event(
+    name: 'page_view' | 'project_view' | 'email_click' | 'cv_click',
+    params: { project_name?: string } = {},
+  ) {
     const win = this.doc.defaultView as Tags | null;
     win?.gtag?.('event', name, { ...this.pageData(), ...params });
   }
 
   private revoke(win: Tags, choice: Choices) {
     if (!choice.analytics) {
-      win[`ga-disable-${measurementId}`] = true;
+      win[`ga-disable-${this.tags.analytics}`] = true;
       win.gtag?.('consent', 'update', { ...adsDenied, analytics_storage: 'denied' });
-      this.clearCookies(['_ga', '_ga_' + measurementId.slice(2)]);
+      this.clearCookies(['_ga', '_ga_' + this.tags.analytics.slice(2)]);
     }
     if (!choice.clarity) {
       win.clarity?.('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
       win.clarity?.('stop');
       this.clearCookies(['_clck', '_clsk']);
-      try { win.sessionStorage.removeItem('_cltk'); } catch {  }
+      try {
+        win.sessionStorage.removeItem('_cltk');
+      } catch {
+        
+      }
     }
     win.location.reload();
   }
 
   private clearCookies(names: string[]) {
     let existing: string[];
-    try { existing = this.doc.cookie.split(';').map(pair => pair.trim().split('=')[0]); }
-    catch { return; }
+    try {
+      existing = this.doc.cookie.split(';').map((pair) => pair.trim().split('=', 1)[0] ?? '');
+    } catch {
+      return;
+    }
     for (const name of names) {
       if (!existing.includes(name)) continue;
       for (const domain of ['', '; Domain=www.moucchi.me', '; Domain=moucchi.me']) {
-        try { this.doc.cookie = name + '=; Max-Age=0; Path=/' + domain; }
-        catch { return; }
+        try {
+          this.doc.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        } catch {
+          return;
+        }
       }
     }
   }

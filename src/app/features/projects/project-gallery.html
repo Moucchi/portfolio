@@ -1,0 +1,58 @@
+<div class="project-list relative">
+  <nav class="project-index sticky top-0 z-[3] h-(--index-height) border-y border-rule bg-ink" [attr.aria-label]="en() ? 'Project index' : 'Index des projets'">
+    <div class="shell">
+      <button type="button" [disabled]="active() === projects[0].name"
+              [attr.aria-label]="en() ? 'Previous project' : 'Projet précédent'"
+              (click)="stepProject(track, -1)">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+      </button>
+      @for (project of projects; track project.name; let i = $index) {
+        <a [href]="page() + '#' + project.name" [style.--tone]="project.color"
+           [attr.aria-current]="active() === project.name ? 'location' : null">
+          <span>0{{i + 1}}</span>{{project.name}}
+        </a>
+      }
+      <button type="button" [disabled]="active() === projects.at(-1)?.name"
+              [attr.aria-label]="en() ? 'Next project' : 'Projet suivant'"
+              (click)="stepProject(track, 1)">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="project-track flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]" #track>
+    @for (project of projects; track project.name) {
+      @let copy = en() ? project.en : project.fr;
+      <section class="story grid min-h-[calc(100svh-var(--index-height))] min-w-0 flex-[0_0_100%] scroll-mt-(--index-height) snap-start grid-cols-1 items-center py-[clamp(3.5rem,7svh,7rem)]" [id]="project.name" [style.--tone]="project.color"
+               [attr.aria-labelledby]="project.name+'-title'">
+        <div class="shell spread grid grid-cols-2 items-center gap-[6vw]" [class.reversed]="$even">
+          <div class="story-copy">
+            <div class="project-type">{{copy.type}}</div>
+            <div class="title-mask -mx-1 overflow-clip px-1"><h2 [id]="project.name+'-title'">{{project.name}}</h2></div>
+            <h3>{{copy.title}}</h3>
+            <p>{{copy.body}}</p>
+            <ul class="stack mt-[1.55rem] flex-wrap gap-2" [attr.aria-label]="en() ? 'Technologies used' : 'Technologies utilisées'">
+              @for (tech of project.stack; track tech) { <li>{{tech}}</li> }
+            </ul>
+            @if (project.demo || project.repo) {
+              <div class="links mt-[1.4rem] flex-wrap gap-[1.8rem]">
+                @if (project.demo) {
+                  <a [href]="project.demo">{{en() ? 'Live demo' : 'Démo'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+                }
+                @if (project.repo) {
+                  <a [href]="'https://github.com/Moucchi/' + project.repo">GitHub <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
+                }
+              </div>
+            }
+          </div>
+          <div class="project-art relative isolate aspect-square w-[min(100%,73svh)] justify-self-center" asciiMark aria-hidden="true">
+            <svg class="project-symbol absolute top-0 right-0 z-[1] aspect-square h-auto w-[clamp(3.25rem,17%,6.5rem)] fill-none stroke-white stroke-[1.85] text-(--tone) [stroke-linecap:round] [stroke-linejoin:round]" focusable="false">
+              <use [attr.href]="'icons.svg#' + project.icon"/>
+            </svg>
+            <img fill alt="" [ngSrc]="'art/' + project.art">
+            <canvas></canvas>
+          </div>
+        </div>
+      </section>
+    }
+  </div>
+</div>
