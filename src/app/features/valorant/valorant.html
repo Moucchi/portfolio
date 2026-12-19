@@ -23,7 +23,7 @@
         <a href="https://tracker.gg/valorant/profile/riot/Jena%23Kanto">{{en() ? 'Latest stats on Tracker.gg' : 'Stats à jour sur Tracker.gg'}} <svg class="icon " aria-hidden="true"><use href="icons.svg#out"/></svg></a>
       </div>
     </div>
-    <dl class="stats grid grid-cols-[1.2fr_.8fr] gap-x-8">
+    <dl #scoreboard class="stats grid grid-cols-[1.2fr_.8fr] gap-x-8 tabular-nums">
       <div>
         <dt>{{en() ? 'Rank' : 'Rang'}}</dt>
         <dd>
@@ -36,9 +36,18 @@
           {{view().rank}}
         </dd>
       </div>
-      <div><dt>{{en() ? 'Matches' : 'Parties'}}</dt><dd>{{stats.games}}</dd></div>
-      <div><dt>{{en() ? 'Win rate' : 'Victoires'}}</dt><dd>{{view().rate}}</dd></div>
-      <div><dt>K/D @if (stats.sample < stats.games) { · {{view().sample}} }</dt><dd>{{view().kd}}</dd></div>
+      <div>
+        <dt>{{en() ? 'Matches' : 'Parties'}}</dt>
+        <dd [attr.aria-label]="view().totals.games"><span aria-hidden="true">{{counts().games}}</span></dd>
+      </div>
+      <div>
+        <dt>{{en() ? 'Win rate' : 'Victoires'}}</dt>
+        <dd [attr.aria-label]="view().totals.rate"><span aria-hidden="true">{{counts().rate}}</span></dd>
+      </div>
+      <div>
+        <dt>K/D @if (stats.sample < stats.games) { · {{view().sample}} }</dt>
+        <dd [attr.aria-label]="view().totals.kd"><span aria-hidden="true">{{counts().kd}}</span></dd>
+      </div>
     </dl>
   </div>
 </div>
