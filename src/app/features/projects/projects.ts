@@ -7,6 +7,7 @@ interface ProjectCopy {
 interface Project {
   readonly name: string;
   readonly art: string;
+  readonly compactArt?: string;
   readonly icon: string;
   readonly fr: ProjectCopy;
   readonly en: ProjectCopy;
@@ -20,6 +21,7 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     name: 'RANEW',
     art: 'ranew-ascii.svg',
+    compactArt: 'ranew-r-ascii.svg',
     icon: 'water',
     fr: {
       type: 'Projet entrepreneurial',

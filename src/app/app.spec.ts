@@ -118,6 +118,9 @@ it('shows five projects in order and only links public repositories', () => {
     'art/vrooom-ascii.svg',
   ]);
   expect(page.querySelectorAll('.project-art[asciiMark] canvas')).toHaveLength(5);
+  const compact = page.querySelector('#RANEW picture source');
+  expect(compact?.getAttribute('media')).toBe('(max-width: 830px)');
+  expect(compact?.getAttribute('srcset')).toBe('art/ranew-r-ascii.svg');
   expect(page.querySelectorAll('.story a[href^="https"]')).toHaveLength(2);
 });
 
