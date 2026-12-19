@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 const cellWidth = 6;
 const cellHeight = 10;
 const reach = 0.17;
+const driftPhases = 101;
 
 interface Cursor {
   x: number;
@@ -26,8 +27,10 @@ function createLayer(image: HTMLImageElement, canvas: HTMLCanvasElement) {
   canvas.width = canvas.height = Math.round(size * 1.2);
   const left = Math.round((canvas.width - width) / 2);
   const top = Math.round((canvas.height - height) / 2);
+  const driftX = new Float32Array(driftPhases);
+  const driftY = new Float32Array(driftPhases);
 
-  return (cursor: Cursor) => {
+  return (cursor: Cursor, seconds: number) => {
     const cx = (cursor.x - 0.5) * size + width / 2;
     const cy = (cursor.y - 0.5) * size + height / 2;
     const x0 = Math.max(0, Math.floor((cx - radius) / cellWidth) * cellWidth);
@@ -38,6 +41,11 @@ function createLayer(image: HTMLImageElement, canvas: HTMLCanvasElement) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(source, left, top);
     if (x0 >= x1 || y0 >= y1) return;
+    for (let i = 0; i < driftPhases; i++) {
+      const phase = i * 2.4;
+      driftX[i] = Math.sin(phase + seconds * (1.6 + (i % 9) * 0.23));
+      driftY[i] = Math.cos(phase + seconds * (2.1 + (i % 7) * 0.28));
+    }
     ctx.clearRect(left + x0, top + y0, x1 - x0, y1 - y0);
     for (let y = y0; y < y1; y += cellHeight) {
       for (let x = x0; x < x1; x += cellWidth) {
@@ -45,12 +53,14 @@ function createLayer(image: HTMLImageElement, canvas: HTMLCanvasElement) {
         const dy = y + cellHeight / 2 - cy;
         const distance = Math.sqrt(dx * dx + dy * dy);
         const falloff = Math.max(0, 1 - distance / radius);
-        const seed = (x * 31 + y * 17 + x * y) % 101;
+        const seed = (x * 31 + y * 17 + x * y) % driftPhases;
         const spread = (seed - 50) / 70;
-        const force = radius * falloff ** 2 * cursor.strength * (0.12 + (seed % 19) / 24);
-        const push = force / Math.max(1, distance);
-        const destX = left + x + Math.round((dx - dy * spread) * push);
-        const destY = top + y + Math.round((dy + dx * spread) * push);
+        const force = radius * falloff ** 2 * cursor.strength;
+        const push = (force * (0.12 + (seed % 19) / 24)) / Math.max(1, distance);
+        const drift = force * 0.26;
+        const destX =
+          left + x + Math.round((dx - dy * spread) * push + (driftX[seed] ?? 0) * drift);
+        const destY = top + y + Math.round((dy + dx * spread) * push + (driftY[seed] ?? 0) * drift);
         ctx.drawImage(source, x, y, cellWidth, cellHeight, destX, destY, cellWidth, cellHeight);
       }
     }
@@ -68,44 +78,35 @@ export function watchScatter(
   const cursor: Cursor = { x: 0, y: 0, strength: 0 };
   const target = { ...cursor };
   let draw: ReturnType<typeof createLayer>;
-  let running = false;
-
-  function pause() {
-    if (running) gsap.ticker.remove(frame);
-    running = false;
-  }
+  let lastPaint = -Infinity;
 
   function reset() {
-    pause();
     if (!draw) return;
+    gsap.ticker.remove(frame);
     host.classList.remove('scattering');
     draw = undefined;
+    lastPaint = -Infinity;
     canvas.width = canvas.height = 0;
     cursor.strength = target.strength = 0;
   }
 
-  function frame(_time: number, delta: number) {
+  function frame(time: number, delta: number) {
     if (!draw) return;
     const blend = 1 - Math.exp(-delta / (target.strength ? 48 : 85));
     cursor.x += (target.x - cursor.x) * blend;
     cursor.y += (target.y - cursor.y) * blend;
     cursor.strength += (target.strength - cursor.strength) * blend;
-    const settled =
+    if (!target.strength && cursor.strength < 0.001) return reset();
+    const hovering =
       Math.max(
         Math.abs(target.x - cursor.x),
         Math.abs(target.y - cursor.y),
         Math.abs(target.strength - cursor.strength),
       ) < 0.001;
-    if (settled && !target.strength) return reset();
-    draw(cursor);
-    host.classList.add('scattering');
-    if (settled) pause();
-  }
-
-  function resume() {
-    if (running) return;
-    running = true;
-    gsap.ticker.add(frame);
+    if (hovering && time - lastPaint < 0.032) return;
+    draw(cursor, time);
+    if (lastPaint === -Infinity) host.classList.add('scattering');
+    lastPaint = time;
   }
 
   function aim(event: PointerEvent) {
@@ -123,20 +124,17 @@ export function watchScatter(
       return leave();
     target.x = x;
     target.y = y;
-    if (!draw) {
-      draw = createLayer(image, canvas);
-      if (!draw) return;
-      cursor.x = target.x;
-      cursor.y = target.y;
-    }
     target.strength = 1;
-    resume();
+    if (draw) return;
+    draw = createLayer(image, canvas);
+    if (!draw) return;
+    cursor.x = x;
+    cursor.y = y;
+    gsap.ticker.add(frame);
   }
 
   function leave() {
-    if (!draw) return;
     target.strength = 0;
-    resume();
   }
 
   host.addEventListener('pointerenter', aim, options);
@@ -145,6 +143,7 @@ export function watchScatter(
   host.addEventListener('pointercancel', leave, options);
   motion.addEventListener('change', reset, options);
   image.addEventListener('load', reset, options);
+  document.addEventListener('visibilitychange', reset, options);
   window.addEventListener('resize', reset, options);
   window.addEventListener('blur', reset, options);
   return () => {

@@ -108,6 +108,7 @@ function hoverFixture(reduced = false) {
   vi.mocked(getContext, { partial: true }).mockReturnValue({ drawImage, clearRect: vi.fn() });
   const add = vi.spyOn(gsap.ticker, 'add').mockImplementation((callback) => callback);
   const remove = vi.spyOn(gsap.ticker, 'remove').mockImplementation(() => {});
+  let seconds = 0;
   return {
     ...logo,
     add,
@@ -119,7 +120,8 @@ function hoverFixture(reduced = false) {
     },
     frame(delta: number) {
       drawImage.mockClear();
-      add.mock.calls.at(-1)![0](0, delta, 1, 0);
+      seconds += delta / 1000;
+      add.mock.calls.at(-1)![0](seconds, delta, 1, 0);
       return drawImage.mock.calls;
     },
   };
@@ -132,14 +134,33 @@ it('moves individual cells near the pointer in both axes, including on a wide lo
   expect(cells.length).toBeGreaterThan(0);
   expect(cells.every(([, x, , w, h]) => x < 400 && w === 6 && h === 10)).toBe(true);
   expect(cells.some(([, x, y, , , dx, dy]) => dx !== x + left && dy !== y + top)).toBe(true);
-  expect(logo.remove).toHaveBeenCalledOnce();
+  expect(logo.remove).not.toHaveBeenCalled();
   logo.move(350, 340);
   const moved = logo.frame(400).slice(1);
   expect(moved.length).toBeGreaterThan(0);
   expect(moved.every(([, x]) => x > 490)).toBe(true);
   logo.move(350, 110);
   expect(logo.frame(700)).toHaveLength(0);
+  expect(logo.remove).toHaveBeenCalledOnce();
   expect(logo.host.classList.contains('scattering')).toBe(false);
+});
+
+it('keeps nearby characters moving independently under a still pointer', () => {
+  const logo = hoverFixture();
+  logo.move(239, 319);
+  const cells = (delta: number) => logo.frame(delta).slice(1);
+  const first = cells(600);
+  expect(cells(16)).toHaveLength(0);
+  const next = cells(400);
+  expect(next.length).toBe(first.length);
+  const shifts = next.map(([, , , , , x, y], i) => [x - first[i][5], y - first[i][6]]);
+  expect(shifts.some(([x, y]) => x > 0 && y < 0)).toBe(true);
+  expect(shifts.some(([x, y]) => x < 0 && y > 0)).toBe(true);
+  expect(shifts[0]).toEqual([0, 0]);
+  expect(logo.add).toHaveBeenCalledOnce();
+  expect(logo.remove).not.toHaveBeenCalled();
+  document.dispatchEvent(new Event('visibilitychange'));
+  expect(logo.remove).toHaveBeenCalledOnce();
 });
 
 it('coalesces pointer events and returns smoothly to the original on exit', () => {
