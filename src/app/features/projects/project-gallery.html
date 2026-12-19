@@ -48,7 +48,12 @@
             <svg class="project-symbol absolute top-0 right-0 z-[1] aspect-square h-auto w-[clamp(3.25rem,17%,6.5rem)] fill-none stroke-white stroke-[1.85] text-(--tone) [stroke-linecap:round] [stroke-linejoin:round]" focusable="false">
               <use [attr.href]="'icons.svg#' + project.icon"/>
             </svg>
-            <img fill alt="" [ngSrc]="'art/' + project.art">
+            <picture>
+              @if (project.compactArt) {
+                <source media="(max-width: 830px)" [srcset]="'art/' + project.compactArt">
+              }
+              <img fill alt="" [ngSrc]="'art/' + project.art">
+            </picture>
             <canvas></canvas>
           </div>
         </div>

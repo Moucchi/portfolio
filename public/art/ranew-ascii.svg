@@ -1,35 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280" role="img" aria-labelledby="title">
-  <title id="title">RANEW — Le plongeon en ASCII</title>
-  <defs>
-    <pattern id="courant" width="306.00" height="221.34" patternUnits="userSpaceOnUse">
-      <g fill="#fff" stroke="#fff" stroke-width=".53" font-family="Courier New, monospace" font-size="17" font-weight="bold">
-        <text x="0" y="13.75">%ox+/0x+80%W0x+o+=*+x+o+0@#@WM</text>
-        <text x="0" y="29.56">M#++++++x+0o#+W0#0o#++++00@@W#</text>
-        <text x="0" y="45.37">WW8+H2O+*=+0%o88WWWW8x#+x+%8WW</text>
-        <text x="0" y="61.18">#0W8+*+=+/+=+=+#M#W@@0++++=+++</text>
-        <text x="0" y="76.99">0+08#W%08##xo%0++0W@#@0+/+/+/+</text>
-        <text x="0" y="92.80">=0+x0%#@WM@W+#+=++%+%#@8x%+=++</text>
-        <text x="0" y="108.61">#%+o+x0%W#M@%0#+/=*+0#%W#0x0#%</text>
-        <text x="0" y="124.42">8o+%#0++o+8WW8+o++++++o8WWWW88</text>
-        <text x="0" y="140.23">@0W0o+x+*=0oWW@#+0x+*=x+%#M#W@</text>
-        <text x="0" y="156.04">W%080%++=++0%8@#@M8%ox#++0%ox#</text>
-        <text x="0" y="171.85">++#WM%++/+/+++0@#@WM%+++++/+/+</text>
-        <text x="0" y="187.66">=++8#M@@8+#+=%0+#@WW0#++#x+=++</text>
-        <text x="0" y="203.47">*+xx8WWWWW8%++x0+x%+#o888%+#/=</text>
-        <text x="0" y="219.28">+++++#M#W@@0x0++++++0#%8%@MW8%</text>
-      </g>
-    </pattern>
-    <mask id="ascii" x="0" y="0" width="1280" height="1280" maskUnits="userSpaceOnUse">
-      <rect width="1280" height="1280" fill="#303030"/>
-      <rect width="1280" height="1280" fill="url(#courant)"/>
-    </mask>
-  </defs>
-  <g mask="url(#ascii)" transform="translate(102 -4)">
-    <path fill="#2ffff0" d="M200 74C401 321 698 237 790 480C811 536 811 555 853 603C891 647 906 686 906 730L1001 885L849 783C820 764 785 785 708 751C633 718 568 698 483 727C344 774 262 913 284 1024C306 902 427 798 535 798C610 798 643 852 649 918C596 859 506 897 496 964C484 1043 571 1134 711 1134C830 1134 922 1086 1001 1028C851 1274 443 1257 284 1051C187 926 246 699 448 623C314 672 216 615 182 495C235 531 285 543 342 543C206 505 119 404 153 243C312 480 559 396 650 532C549 338 114 459 200 74Z"/>
-    <path fill="#007781" d="M448 623C301 698 210 908 284 1051C187 926 246 699 448 623Z"/>
-    <path fill="#007781" d="M653 542C728 538 826 574 853 603C891 647 906 686 906 730L1001 885L870 765C774 677 825 604 673 629C675 596 669 569 653 542Z"/>
-    <path fill="#fff" d="M188 290C346 469 567 406 650 532C673 567 680 597 673 629C623 468 360 543 188 290ZM637 655C723 633 778 662 809 707C827 730 848 745 870 765C693 773 737 689 637 655Z"/>
-    <path fill="#2ffff0" d="M1001 910C992 935 970 952 970 971A31 31 0 0 0 1032 971C1032 952 1010 935 1001 910Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="180" viewBox="0 0 876 180">
+  <title>RANEW — Logo en ASCII</title>
+  <g fill="#fff" font-family="Consolas, Courier New, monospace" font-weight="bold" font-size="10">
+    <text x="48" y="18" textLength="78" lengthAdjust="spacingAndGlyphs">.+*x00#%+@x+:</text>
+    <text x="168" y="18" textLength="78" lengthAdjust="spacingAndGlyphs">:*x##8@W0x*+.</text>
+    <text x="336" y="18" textLength="78" lengthAdjust="spacingAndGlyphs">.+*xW00MW%x*+</text>
+    <text x="504" y="18" textLength="78" lengthAdjust="spacingAndGlyphs">.+*x#MWW08x+.</text>
+    <text x="612" y="18" textLength="54" lengthAdjust="spacingAndGlyphs">:*******:</text>
+    <text x="720" y="18" textLength="42" lengthAdjust="spacingAndGlyphs">+*****.</text>
+    <text x="816" y="18" textLength="48" lengthAdjust="spacingAndGlyphs">********</text>
+    <text x="36" y="28" textLength="96" lengthAdjust="spacingAndGlyphs">+8#@M0@#@@8@M+#x</text>
+    <text x="150" y="28" textLength="114" lengthAdjust="spacingAndGlyphs">:x0%0@M#08%%080#%*.</text>
+    <text x="324" y="28" textLength="108" lengthAdjust="spacingAndGlyphs">+88W#M0#%08#+0#Wx+</text>
+    <text x="492" y="28" textLength="102" lengthAdjust="spacingAndGlyphs">+xMWW+#@0%#M0#M#+</text>
+    <text x="612" y="28" textLength="60" lengthAdjust="spacingAndGlyphs">+M#0008#0.</text>
+    <text x="714" y="28" textLength="48" lengthAdjust="spacingAndGlyphs">+0%0##Mx</text>
+    <text x="810" y="28" textLength="54" lengthAdjust="spacingAndGlyphs">x#8@W%+Mx</text>
+    <text x="24" y="38" textLength="108" lengthAdjust="spacingAndGlyphs">:+8%8@%%+00#%M00@.</text>
+    <text x="138" y="38" textLength="132" lengthAdjust="spacingAndGlyphs">.x%0+###M0%#W@8%@@M#M*</text>
+    <text x="312" y="38" textLength="132" lengthAdjust="spacingAndGlyphs">:#8M#0@0M00%0%@W0@0##.</text>
+    <text x="480" y="38" textLength="126" lengthAdjust="spacingAndGlyphs">:@8+##08#%80WM8#8%00+</text>
+    <text x="618" y="38" textLength="54" lengthAdjust="spacingAndGlyphs">x88MM%8%x</text>
+    <text x="708" y="38" textLength="60" lengthAdjust="spacingAndGlyphs">.WM80W#%8+</text>
+    <text x="804" y="38" textLength="60" lengthAdjust="spacingAndGlyphs">:8#+@+%8#.</text>
+    <text x="18" y="48" textLength="108" lengthAdjust="spacingAndGlyphs">+08@%#%##+MW#@+#8.</text>
+    <text x="132" y="48" textLength="144" lengthAdjust="spacingAndGlyphs">:0%%M88W88#8@+W@%#0%+%#x</text>
+    <text x="306" y="48" textLength="144" lengthAdjust="spacingAndGlyphs">+8#@##W+%8#00#808%W%808:</text>
+    <text x="474" y="48" textLength="138" lengthAdjust="spacingAndGlyphs">+#8#0#8#0@%#%8#8+0M%0W*</text>
+    <text x="618" y="48" textLength="60" lengthAdjust="spacingAndGlyphs">.##%+#WM@:</text>
+    <text x="708" y="48" textLength="60" lengthAdjust="spacingAndGlyphs">x0#8@0@8%8</text>
+    <text x="804" y="48" textLength="54" lengthAdjust="spacingAndGlyphs">x88+#@#@*</text>
+    <text x="12" y="58" textLength="102" lengthAdjust="spacingAndGlyphs">:%W00M%8#W%xxxxWx</text>
+    <text x="126" y="58" textLength="156" lengthAdjust="spacingAndGlyphs">.W@0###@%%%x***888@@@80M8x</text>
+    <text x="300" y="58" textLength="150" lengthAdjust="spacingAndGlyphs">.0@8@#00M8#8#00#M08#@#+#@</text>
+    <text x="468" y="58" textLength="66" lengthAdjust="spacingAndGlyphs">+0%@W#8#8*:</text>
+    <text x="558" y="58" textLength="60" lengthAdjust="spacingAndGlyphs">:x8+#8#80*</text>
+    <text x="624" y="58" textLength="54" lengthAdjust="spacingAndGlyphs">*0M@W#0#x</text>
+    <text x="702" y="58" textLength="72" lengthAdjust="spacingAndGlyphs">:@+00#8%8M+*</text>
+    <text x="798" y="58" textLength="54" lengthAdjust="spacingAndGlyphs">+#%WM0MM0</text>
+    <text x="12" y="68" textLength="60" lengthAdjust="spacingAndGlyphs">x08@@M#0@+</text>
+    <text x="126" y="68" textLength="60" lengthAdjust="spacingAndGlyphs">x@0+8%M#x:</text>
+    <text x="222" y="68" textLength="66" lengthAdjust="spacingAndGlyphs">.x@8M#%%M0+</text>
+    <text x="300" y="68" textLength="66" lengthAdjust="spacingAndGlyphs">*+0#00#00*.</text>
+    <text x="390" y="68" textLength="66" lengthAdjust="spacingAndGlyphs">:@@M8#++0%+</text>
+    <text x="468" y="68" textLength="54" lengthAdjust="spacingAndGlyphs">8+M0+@#8:</text>
+    <text x="570" y="68" textLength="54" lengthAdjust="spacingAndGlyphs">*%#8M08#.</text>
+    <text x="630" y="68" textLength="54" lengthAdjust="spacingAndGlyphs">@@8###@@:</text>
+    <text x="702" y="68" textLength="78" lengthAdjust="spacingAndGlyphs">0##0#8@W%M+8:</text>
+    <text x="798" y="68" textLength="54" lengthAdjust="spacingAndGlyphs">++W#0%00:</text>
+    <text x="12" y="78" textLength="54" lengthAdjust="spacingAndGlyphs">MW#0@0W#+</text>
+    <text x="120" y="78" textLength="54" lengthAdjust="spacingAndGlyphs">.W80#0#+x</text>
+    <text x="234" y="78" textLength="54" lengthAdjust="spacingAndGlyphs">*#xxxxxx+</text>
+    <text x="300" y="78" textLength="54" lengthAdjust="spacingAndGlyphs">*W%8+#8%*</text>
+    <text x="402" y="78" textLength="54" lengthAdjust="spacingAndGlyphs">0M%+W8%#*</text>
+    <text x="462" y="78" textLength="162" lengthAdjust="spacingAndGlyphs">+#8##%##x::+++****x8%08808*</text>
+    <text x="630" y="78" textLength="54" lengthAdjust="spacingAndGlyphs">++@0#MW#+</text>
+    <text x="696" y="78" textLength="84" lengthAdjust="spacingAndGlyphs">+%#8M#W#W+##0x</text>
+    <text x="792" y="78" textLength="54" lengthAdjust="spacingAndGlyphs">+8#@@@80*</text>
+    <text x="12" y="88" textLength="48" lengthAdjust="spacingAndGlyphs">%@808###</text>
+    <text x="120" y="88" textLength="54" lengthAdjust="spacingAndGlyphs">+##8##0@:</text>
+    <text x="330" y="88" textLength="18" lengthAdjust="spacingAndGlyphs">..:</text>
+    <text x="402" y="88" textLength="54" lengthAdjust="spacingAndGlyphs">*M0#%8##*</text>
+    <text x="462" y="88" textLength="162" lengthAdjust="spacingAndGlyphs">*#%@#WW0#8@WM%0@%%##8%@@+#x</text>
+    <text x="636" y="88" textLength="54" lengthAdjust="spacingAndGlyphs">x@##W00++</text>
+    <text x="696" y="88" textLength="90" lengthAdjust="spacingAndGlyphs">%M#@#+880#0##0+</text>
+    <text x="792" y="88" textLength="48" lengthAdjust="spacingAndGlyphs">#%%W8##M</text>
+    <text x="12" y="98" textLength="48" lengthAdjust="spacingAndGlyphs">%@@#0W#M</text>
+    <text x="120" y="98" textLength="48" lengthAdjust="spacingAndGlyphs">+%8x*++:</text>
+    <text x="240" y="98" textLength="48" lengthAdjust="spacingAndGlyphs">+++++++.</text>
+    <text x="402" y="98" textLength="54" lengthAdjust="spacingAndGlyphs">:*x%+W@Wx</text>
+    <text x="462" y="98" textLength="162" lengthAdjust="spacingAndGlyphs">*#W0@@M##@088#%Mxx***+++**:</text>
+    <text x="636" y="98" textLength="204" lengthAdjust="spacingAndGlyphs">.80@8@0@MxW+0@%+x*@M808@8x#8W@#8@+</text>
+    <text x="12" y="108" textLength="48" lengthAdjust="spacingAndGlyphs">%%##%%@0</text>
+    <text x="120" y="108" textLength="54" lengthAdjust="spacingAndGlyphs">.0xxxxx#x</text>
+    <text x="234" y="108" textLength="54" lengthAdjust="spacingAndGlyphs">*#%@@W%Mx</text>
+    <text x="300" y="108" textLength="48" lengthAdjust="spacingAndGlyphs">x#@x**+:</text>
+    <text x="438" y="108" textLength="18" lengthAdjust="spacingAndGlyphs">.:.</text>
+    <text x="462" y="108" textLength="78" lengthAdjust="spacingAndGlyphs">.+++++++:::..</text>
+    <text x="642" y="108" textLength="96" lengthAdjust="spacingAndGlyphs">*#@%@@8##8W0#%#.</text>
+    <text x="744" y="108" textLength="90" lengthAdjust="spacingAndGlyphs">@##+#M0M%#M8M0x</text>
+    <text x="12" y="118" textLength="48" lengthAdjust="spacingAndGlyphs">08MW#+#@</text>
+    <text x="126" y="118" textLength="60" lengthAdjust="spacingAndGlyphs">x08#@M@8x.</text>
+    <text x="222" y="118" textLength="66" lengthAdjust="spacingAndGlyphs">.*##0#0%@0x</text>
+    <text x="300" y="118" textLength="54" lengthAdjust="spacingAndGlyphs">x08@00W0:</text>
+    <text x="510" y="118" textLength="6" lengthAdjust="spacingAndGlyphs">:</text>
+    <text x="576" y="118" textLength="42" lengthAdjust="spacingAndGlyphs">x%#x*+:</text>
+    <text x="648" y="118" textLength="84" lengthAdjust="spacingAndGlyphs">8M+%80+@M80#W*</text>
+    <text x="744" y="118" textLength="90" lengthAdjust="spacingAndGlyphs">:+@0@W888@8%%#:</text>
+    <text x="12" y="128" textLength="48" lengthAdjust="spacingAndGlyphs">%##W@WM8</text>
+    <text x="126" y="128" textLength="162" lengthAdjust="spacingAndGlyphs">.#W8W8WW0%0**+*x+%#@#8#%M8x</text>
+    <text x="300" y="128" textLength="54" lengthAdjust="spacingAndGlyphs">x8#MW8#+:</text>
+    <text x="402" y="128" textLength="54" lengthAdjust="spacingAndGlyphs">+8%@xxxx+</text>
+    <text x="468" y="128" textLength="66" lengthAdjust="spacingAndGlyphs">.xx@8#%%0*.</text>
+    <text x="558" y="128" textLength="66" lengthAdjust="spacingAndGlyphs">.+%#+@8%@@.</text>
+    <text x="648" y="128" textLength="78" lengthAdjust="spacingAndGlyphs">:#+@0@M#@#+0#</text>
+    <text x="750" y="128" textLength="78" lengthAdjust="spacingAndGlyphs">*#8M0#%+88#8*</text>
+    <text x="12" y="138" textLength="48" lengthAdjust="spacingAndGlyphs">00@8@@#0</text>
+    <text x="132" y="138" textLength="156" lengthAdjust="spacingAndGlyphs">:%#00M+08#%%%##@08#8##8W+x</text>
+    <text x="300" y="138" textLength="54" lengthAdjust="spacingAndGlyphs">x+08#W#0:</text>
+    <text x="402" y="138" textLength="54" lengthAdjust="spacingAndGlyphs">+%M8W#80*</text>
+    <text x="474" y="138" textLength="144" lengthAdjust="spacingAndGlyphs">*00M@#@M80%@+#@%#@%%@#++</text>
+    <text x="654" y="138" textLength="72" lengthAdjust="spacingAndGlyphs">x00##W#%MM%+</text>
+    <text x="756" y="138" textLength="66" lengthAdjust="spacingAndGlyphs">W0M8#8W@#0M</text>
+    <text x="12" y="148" textLength="48" lengthAdjust="spacingAndGlyphs">0#8#@0#0</text>
+    <text x="138" y="148" textLength="150" lengthAdjust="spacingAndGlyphs">.xW#0@#M%WW+#@@#x*W#M#MWx</text>
+    <text x="300" y="148" textLength="54" lengthAdjust="spacingAndGlyphs">x0M#0##@:</text>
+    <text x="402" y="148" textLength="54" lengthAdjust="spacingAndGlyphs">++0@%%%#*</text>
+    <text x="480" y="148" textLength="132" lengthAdjust="spacingAndGlyphs">:%@%+#@#M@%0MM0%##8%@.</text>
+    <text x="660" y="148" textLength="60" lengthAdjust="spacingAndGlyphs">%%+#08###x</text>
+    <text x="756" y="148" textLength="66" lengthAdjust="spacingAndGlyphs">+#+#8@#WM#+</text>
+    <text x="12" y="158" textLength="48" lengthAdjust="spacingAndGlyphs">@%080W8%</text>
+    <text x="150" y="158" textLength="84" lengthAdjust="spacingAndGlyphs">:x##0M@0880@8*</text>
+    <text x="240" y="158" textLength="48" lengthAdjust="spacingAndGlyphs">:8%0W+#x</text>
+    <text x="300" y="158" textLength="54" lengthAdjust="spacingAndGlyphs">x@@%MMMW:</text>
+    <text x="402" y="158" textLength="54" lengthAdjust="spacingAndGlyphs">+@%@MWW#*</text>
+    <text x="492" y="158" textLength="108" lengthAdjust="spacingAndGlyphs">+x#0@#@M%#+88#@0x:</text>
+    <text x="660" y="158" textLength="60" lengthAdjust="spacingAndGlyphs">+%0#W%M+#.</text>
+    <text x="762" y="158" textLength="54" lengthAdjust="spacingAndGlyphs">xWW0%+MWx</text>
+    <text x="12" y="168" textLength="48" lengthAdjust="spacingAndGlyphs">.::::::.</text>
+    <text x="168" y="168" textLength="54" lengthAdjust="spacingAndGlyphs">:+*xxx*+:</text>
+    <text x="246" y="168" textLength="36" lengthAdjust="spacingAndGlyphs">.:::::</text>
+    <text x="306" y="168" textLength="42" lengthAdjust="spacingAndGlyphs">::::::.</text>
+    <text x="408" y="168" textLength="42" lengthAdjust="spacingAndGlyphs">:::::::</text>
+    <text x="504" y="168" textLength="78" lengthAdjust="spacingAndGlyphs">.+*x%W%8%Mx*:</text>
+    <text x="666" y="168" textLength="42" lengthAdjust="spacingAndGlyphs">.::::::</text>
+    <text x="768" y="168" textLength="42" lengthAdjust="spacingAndGlyphs">.:::::.</text>
   </g>
-  <circle cx="954" cy="700" r="19" fill="#fff"/>
 </svg>
