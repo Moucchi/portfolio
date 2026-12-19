@@ -1,9 +1,18 @@
-import { Directive, ElementRef, inject, type OnDestroy } from '@angular/core';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+  type OnDestroy,
+  signal,
+} from '@angular/core';
 import { gsap } from 'gsap';
 
 @Directive({
   selector: '[asciiMark]',
   host: {
+    '[attr.data-entry]': 'entry()',
     '(pointerenter)': 'start($event)',
     '(pointermove)': 'aim($event)',
     '(pointerleave)': 'stop()',
@@ -11,9 +20,63 @@ import { gsap } from 'gsap';
   },
 })
 export class AsciiMark implements OnDestroy {
-  private readonly host = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly host: HTMLElement = inject(ElementRef<HTMLElement>).nativeElement;
+  private readonly destroyRef = inject(DestroyRef);
+  protected readonly entry = signal<'waiting' | 'entering' | null>(null);
   private animation?: gsap.core.Tween;
   private centre = 0.5;
+
+  constructor() {
+    afterNextRender(() => {
+      const image = this.host.querySelector('img');
+      const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+      if (!image || !motion || motion.matches || !window.IntersectionObserver) return;
+      this.watchEntrance(image, motion);
+    });
+  }
+
+  private watchEntrance(image: HTMLImageElement, motion: MediaQueryList): void {
+    const threshold = 0.2;
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    let visible = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const latest = entries.at(-1);
+        visible = !!latest?.isIntersecting && latest.intersectionRatio >= threshold;
+        reveal();
+      },
+      { threshold },
+    );
+    const disconnect = () => {
+      observer.disconnect();
+      controller.abort();
+    };
+    const finish = () => {
+      disconnect();
+      this.entry.set(null);
+    };
+    const reveal = () => {
+      if (!visible || !image.complete || this.entry() !== 'waiting') return;
+      if (!image.naturalWidth) return finish();
+      observer.disconnect();
+      this.entry.set('entering');
+    };
+
+    this.entry.set('waiting');
+    image.addEventListener('load', reveal, options);
+    image.addEventListener('error', finish, options);
+    motion.addEventListener('change', finish, options);
+    this.host.addEventListener(
+      'animationend',
+      (event) => {
+        if (event.animationName === 'project-enter') finish();
+      },
+      options,
+    );
+    observer.observe(this.host);
+    this.destroyRef.onDestroy(disconnect);
+  }
 
   protected aim(event: PointerEvent) {
     const rect = this.host.getBoundingClientRect();

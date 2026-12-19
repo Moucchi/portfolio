@@ -303,7 +303,14 @@ h2 { @apply my-6 text-[clamp(2.4rem,5vw,6rem)] font-[570] leading-[1.06] trackin
 .project-art.rippling canvas { visibility: visible }
 #ADEMA .project-symbol, .reversed .project-symbol { right: auto; left: 0 }
 #Medikation .project-symbol { left: auto; right: 0 }
+@keyframes project-enter {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .project-art[data-entry="waiting"] { opacity: 0 }
+  .project-art[data-entry="entering"] { animation: project-enter .8s cubic-bezier(.22,.6,.34,1) backwards }
+  #projects.holding .project-art[data-entry="entering"] { animation-play-state: paused }
   .project-symbol { transition: transform .36s cubic-bezier(.2,1.6,.4,1) }
   .project-art.rippling .project-symbol { transform: translateY(-6%) rotate(-10deg) scale(1.08) }
 }
