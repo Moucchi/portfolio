@@ -2,11 +2,19 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { gsap } from 'gsap';
 import { vi } from 'vitest';
+import { watchPageSwipes } from '../../layout/project-swipes';
 import { AsciiMark } from './ascii-mark';
 
 @Component({
   imports: [AsciiMark],
-  template: '<div asciiMark><picture><img alt=""></picture><canvas></canvas></div>',
+  template: `
+    <section class="story">
+      <div asciiMark>
+        <picture><img alt="" /></picture><canvas></canvas>
+      </div>
+    </section>
+    <section class="story"></section>
+  `,
 })
 class Logo {}
 
@@ -118,6 +126,11 @@ function hoverFixture(reduced = false) {
       const event = new MouseEvent('pointermove', { clientX, clientY });
       logo.host.dispatchEvent(Object.assign(event, { pointerType }));
     },
+    touch(type: string, ...points: [number, number][]) {
+      const touches = points.map(([clientX, clientY]) => ({ clientX, clientY }));
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      return logo.host.closest('section')!.dispatchEvent(Object.assign(event, { touches }));
+    },
     frame(delta: number) {
       drawImage.mockClear();
       seconds += delta / 1000;
@@ -193,12 +206,60 @@ it('releases the canvas and ticker on motion changes or destruction', () => {
   expect(logo.add).toHaveBeenCalledTimes(2);
 });
 
-it('leaves touch gestures and reduced motion alone', () => {
+it('tracks a finger entering from the text and releases on cancellation or multitouch', () => {
+  const logo = hoverFixture();
+  logo.touch('touchstart', [70, 55]);
+  expect(logo.add).not.toHaveBeenCalled();
+  expect(logo.touch('touchmove', [130, 305])).toBe(true);
+  const first = logo.frame(16).slice(1);
+  expect(first.length).toBeGreaterThan(0);
+  expect(logo.touch('touchmove', [350, 335])).toBe(true);
+  const next = logo.frame(300).slice(1);
+  expect(next.length).toBeGreaterThan(0);
+  expect(next[0][1]).toBeGreaterThan(first[0][1]);
+  logo.touch('touchcancel');
+  logo.frame(700);
+  expect(logo.remove).toHaveBeenCalledOnce();
+  logo.touch('touchstart', [200, 310]);
+  logo.frame(16);
+  logo.touch('touchmove', [200, 310], [205, 310]);
+  logo.frame(700);
+  expect(logo.remove).toHaveBeenCalledTimes(2);
+});
+
+it('leaves horizontal scrolling native and lets a vertical swipe open the next project', () => {
+  const logo = hoverFixture();
+  const track: HTMLElement = logo.fixture.nativeElement;
+  Object.defineProperty(track, 'clientWidth', { value: 390 });
+  track.scrollTo = vi.fn();
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  const stop = watchPageSwipes(track, track, track, () => undefined);
+  try {
+    expect(logo.touch('touchstart', [290, 320])).toBe(true);
+    expect(logo.touch('touchmove', [150, 315])).toBe(true);
+    expect(logo.frame(16).length).toBeGreaterThan(1);
+    logo.touch('touchend');
+    logo.frame(700);
+    expect(track.scrollTo).not.toHaveBeenCalled();
+    expect(logo.touch('touchstart', [190, 355])).toBe(true);
+    expect(logo.touch('touchmove', [194, 280])).toBe(false);
+    expect(logo.frame(16).length).toBeGreaterThan(1);
+    logo.touch('touchend');
+    expect(track.scrollTo).toHaveBeenCalledWith({ left: 390 });
+    logo.frame(700);
+    expect(logo.host.classList.contains('scattering')).toBe(false);
+  } finally {
+    stop();
+  }
+});
+
+it('ignores duplicate touch pointer events and respects reduced motion', () => {
   const logo = hoverFixture();
   logo.move(220, 110);
   logo.move(220, 310, 'touch');
   logo.motion.matches = true;
   logo.move(220, 310);
+  logo.touch('touchstart', [220, 310]);
   expect(logo.getContext).not.toHaveBeenCalled();
   expect(logo.add).not.toHaveBeenCalled();
 });

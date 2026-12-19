@@ -3,12 +3,14 @@ import { gsap } from 'gsap';
 const cellWidth = 6;
 const cellHeight = 10;
 const reach = 0.17;
+const touchReach = 0.23;
 const driftPhases = 101;
 
 interface Cursor {
   x: number;
   y: number;
   strength: number;
+  reach: number;
 }
 
 function createLayer(image: HTMLImageElement, canvas: HTMLCanvasElement) {
@@ -23,7 +25,6 @@ function createLayer(image: HTMLImageElement, canvas: HTMLCanvasElement) {
   source.height = height;
   ink.drawImage(image, 0, 0, width, height);
   const size = Math.max(width, height);
-  const radius = size * reach;
   canvas.width = canvas.height = Math.round(size * 1.2);
   const left = Math.round((canvas.width - width) / 2);
   const top = Math.round((canvas.height - height) / 2);
@@ -31,6 +32,7 @@ function createLayer(image: HTMLImageElement, canvas: HTMLCanvasElement) {
   const driftY = new Float32Array(driftPhases);
 
   return (cursor: Cursor, seconds: number) => {
+    const radius = size * cursor.reach;
     const cx = (cursor.x - 0.5) * size + width / 2;
     const cy = (cursor.y - 0.5) * size + height / 2;
     const x0 = Math.max(0, Math.floor((cx - radius) / cellWidth) * cellWidth);
@@ -75,8 +77,9 @@ export function watchScatter(
 ): () => void {
   const events = new AbortController();
   const options = { passive: true, signal: events.signal };
-  const cursor: Cursor = { x: 0, y: 0, strength: 0 };
+  const cursor: Cursor = { x: 0, y: 0, strength: 0, reach };
   const target = { ...cursor };
+  const slide = host.closest<HTMLElement>('.story') ?? host;
   let draw: ReturnType<typeof createLayer>;
   let lastPaint = -Infinity;
 
@@ -109,27 +112,34 @@ export function watchScatter(
     lastPaint = time;
   }
 
-  function aim(event: PointerEvent) {
-    if (motion.matches || event.pointerType === 'touch' || !image.complete) return;
+  function aim(point: PointerEvent | Touch, touch: boolean) {
+    if (motion.matches || !image.complete) return;
     const bounds = host.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
+    if (!bounds.width || !bounds.height) return leave();
+    const x = (point.clientX - bounds.left) / bounds.width;
+    const y = (point.clientY - bounds.top) / bounds.height;
     const size = Math.max(image.naturalWidth, image.naturalHeight);
+    const range = touch ? touchReach : reach;
     if (
       !size ||
-      Math.abs(x - 0.5) > image.naturalWidth / (2 * size) + reach ||
-      Math.abs(y - 0.5) > image.naturalHeight / (2 * size) + reach
+      x < 0 ||
+      x > 1 ||
+      y < 0 ||
+      y > 1 ||
+      Math.abs(x - 0.5) > image.naturalWidth / (2 * size) + range ||
+      Math.abs(y - 0.5) > image.naturalHeight / (2 * size) + range
     )
       return leave();
     target.x = x;
     target.y = y;
     target.strength = 1;
+    cursor.reach = range;
     if (draw) return;
     draw = createLayer(image, canvas);
     if (!draw) return;
     cursor.x = x;
     cursor.y = y;
+    cursor.strength = touch ? 0.55 : 0;
     gsap.ticker.add(frame);
   }
 
@@ -137,10 +147,28 @@ export function watchScatter(
     target.strength = 0;
   }
 
-  host.addEventListener('pointerenter', aim, options);
-  host.addEventListener('pointermove', aim, options);
-  host.addEventListener('pointerleave', leave, options);
-  host.addEventListener('pointercancel', leave, options);
+  function point(event: PointerEvent) {
+    if (event.pointerType !== 'touch') aim(event, false);
+  }
+
+  function endPointer(event: PointerEvent) {
+    if (event.pointerType !== 'touch') leave();
+  }
+
+  function touch(event: TouchEvent) {
+    const finger = event.touches[0];
+    if (event.touches.length !== 1 || !finger) return leave();
+    aim(finger, true);
+  }
+
+  host.addEventListener('pointerenter', point, options);
+  host.addEventListener('pointermove', point, options);
+  host.addEventListener('pointerleave', endPointer, options);
+  host.addEventListener('pointercancel', endPointer, options);
+  slide.addEventListener('touchstart', touch, options);
+  slide.addEventListener('touchmove', touch, options);
+  slide.addEventListener('touchend', leave, options);
+  slide.addEventListener('touchcancel', leave, options);
   motion.addEventListener('change', reset, options);
   image.addEventListener('load', reset, options);
   document.addEventListener('visibilitychange', reset, options);
