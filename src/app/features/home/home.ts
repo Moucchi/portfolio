@@ -31,7 +31,6 @@ export class Home {
     'min(47vw, 48.25rem, max(22rem, 73svh))',
   ].join(', ');
   protected readonly titles = [
-    'Full-stack Developer.',
     'Java & Angular Fullstack Developer.',
     'IoT Enthusiast.',
     'AI Evangelist.',

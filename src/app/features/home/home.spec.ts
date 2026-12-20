@@ -30,9 +30,11 @@ it('keeps each role readable as text and exposes a single name to assistive tech
   const root: HTMLElement = fixture.nativeElement;
   expect(root.querySelector('h1')?.getAttribute('aria-label')).toBe('Emmanuel Rafidinjanahary');
   expect(root.querySelectorAll('.name-line[aria-hidden="true"]')).toHaveLength(2);
-  expect(root.querySelector('.typed')?.textContent).toBe('Full-stack Developer.');
+  expect(root.querySelector('.typed')?.textContent).toBe('Java & Angular Fullstack Developer.');
   expect(root.querySelector('.hero-foot button')).toBeNull();
-  expect(root.querySelector('.role .sr-only')?.textContent).toContain('Java & Angular');
+  expect(root.querySelector('.role .sr-only')?.textContent).toBe(
+    'Java & Angular Fullstack Developer. IoT Enthusiast. AI Evangelist. Valorant & Path of Exile 2 Enjoyer.',
+  );
 });
 
 it('blinks only while holding a complete title between typing and erasing', () => {
