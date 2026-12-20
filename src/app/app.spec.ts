@@ -104,18 +104,18 @@ it('shows five projects in order and only links public repositories', () => {
   expect(Array.from(page.querySelectorAll('.story h2'), (h) => h.textContent)).toEqual([
     'RANEW',
     'ADEMA',
-    'Medikation',
     'MadaPay',
     'Vrooom',
+    'Medikation',
   ]);
   expect(
     Array.from(page.querySelectorAll('.project-art img'), (img) => img.getAttribute('src')),
   ).toEqual([
     'art/ranew-ascii.svg',
     'art/adema-ascii.svg',
-    'art/docteur-ascii.svg',
     'art/madapay-ascii.svg',
     'art/vrooom-ascii.svg',
+    'art/docteur-ascii.svg',
   ]);
   expect(page.querySelectorAll('.project-art[asciiMark] canvas')).toHaveLength(5);
   const compact = page.querySelector('#RANEW picture source');
@@ -143,9 +143,9 @@ it('pairs each project with its own decorative symbol', () => {
   expect(Array.from(symbols, (icon) => icon.getAttribute('href')?.split('#').pop())).toEqual([
     'water',
     'plane',
-    'capsule',
     'wallet',
     'wrench',
+    'capsule',
   ]);
 });
 
@@ -295,13 +295,13 @@ it('marks one shortcut while scrolling across projects, sections and the end of 
     check('#projects', ['#RANEW', '#ADEMA']);
     check('#projects', [], ['#RANEW']);
     expect(root.querySelector('.project-index [aria-current]')?.textContent).toContain('ADEMA');
-    check('#projects', ['#Vrooom', '#tech-stack'], ['#ADEMA']);
-    check('#tech-stack', [], ['#Vrooom']);
+    check('#projects', ['#Medikation', '#tech-stack'], ['#ADEMA']);
+    check('#tech-stack', [], ['#Medikation']);
     check('#valorant', ['#valorant', '#contact'], ['#tech-stack']);
     check('#contact', ['footer']);
     check('#valorant', [], ['footer', '#contact']);
-    check('#projects', ['#Medikation'], ['#valorant']);
-    check('#top', [], ['#Medikation']);
+    check('#projects', ['#Vrooom'], ['#valorant']);
+    check('#top', [], ['#Vrooom']);
   } finally {
     fixture.destroy();
     vi.unstubAllGlobals();
