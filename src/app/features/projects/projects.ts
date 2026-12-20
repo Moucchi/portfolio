@@ -58,25 +58,6 @@ export const projects: readonly [Project, ...Project[]] = [
     demo: null,
   },
   {
-    name: 'Medikation',
-    art: 'docteur-ascii.svg',
-    icon: 'capsule',
-    fr: {
-      type: 'Projet personnel',
-      title: 'Optimiser le choix des médicaments',
-      body: 'Dans cette simulation, chaque médicament a un prix et un effet fictif sur les symptômes. J’ai utilisé la programmation linéaire en nombres entiers, une méthode de recherche opérationnelle, pour trouver la combinaison la moins chère qui atteint l’effet demandé pour chaque symptôme.',
-    },
-    en: {
-      type: 'Personal project',
-      title: 'Optimizing medication selection',
-      body: 'In this simulation, each medication has a price and a hypothetical effect on symptoms. I used integer linear programming, a technique from operations research, to find the lowest-cost combination that meets the target for each symptom.',
-    },
-    stack: ['Java', 'OR-Tools', 'Spring MVC', 'SQL'],
-    color: '#ff9986',
-    repo: null,
-    demo: null,
-  },
-  {
     name: 'MadaPay',
     art: 'madapay-ascii.svg',
     icon: 'wallet',
@@ -112,6 +93,25 @@ export const projects: readonly [Project, ...Project[]] = [
     stack: ['Angular', 'TypeScript', 'RxJS'],
     color: '#dfaaff',
     repo: 'm1p12mean-Emmanuel-Nohan',
+    demo: null,
+  },
+  {
+    name: 'Medikation',
+    art: 'docteur-ascii.svg',
+    icon: 'capsule',
+    fr: {
+      type: 'Projet personnel',
+      title: 'Optimiser le choix des médicaments',
+      body: 'Dans cette simulation, chaque médicament a un prix et un effet fictif sur les symptômes. J’ai utilisé la programmation linéaire en nombres entiers, une méthode de recherche opérationnelle, pour trouver la combinaison la moins chère qui atteint l’effet demandé pour chaque symptôme.',
+    },
+    en: {
+      type: 'Personal project',
+      title: 'Optimizing medication selection',
+      body: 'In this simulation, each medication has a price and a hypothetical effect on symptoms. I used integer linear programming, a technique from operations research, to find the lowest-cost combination that meets the target for each symptom.',
+    },
+    stack: ['Java', 'OR-Tools', 'Spring MVC', 'SQL'],
+    color: '#ff9986',
+    repo: null,
     demo: null,
   },
 ];

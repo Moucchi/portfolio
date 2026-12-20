@@ -14,10 +14,6 @@ J’étais responsable de la partie IoT. J’ai conçu le réseau MQTT et dével
 
 Pendant mon stage chez Aéroports de Madagascar, j’ai développé seul une application interne pour suivre les demandes de pièces, les mouvements de stock et le budget. Je suis parti des besoins des équipes et de leurs données Access. J’ai migré ces données vers PostgreSQL, puis construit l’interface en Vue.js et les services en Spring Boot.
 
-### [Medikation](https://www.moucchi.me/#Medikation) — Optimiser le choix des médicaments
-
-Quelle combinaison coûte le moins cher tout en atteignant l’effet attendu pour chaque symptôme ? C’est la question que j’ai modélisée en Java avec **OR-Tools**. Les prix et les effets sont des données de simulation. J’ai utilisé la programmation linéaire en nombres entiers, une méthode de recherche opérationnelle, pour calculer les quantités qui minimisent le coût total.
-
 ### [MadaPay](https://www.moucchi.me/#MadaPay) — Réessayer un paiement sans payer deux fois
 
 Que se passe-t-il si la connexion se coupe juste après l’envoi d’un paiement ? J’ai développé cette [API de paiement en ligne](https://github.com/Moucchi/madapay) pour travailler sur l’**idempotence** et les bonnes pratiques REST, notamment les codes de réponse HTTP.
@@ -33,6 +29,10 @@ Sur ce [projet en binôme](https://github.com/Moucchi/m1p12mean-Emmanuel-Nohan),
 - **Pour les rapports**, j’ai intégré un éditeur WYSIWYG et une mise en page pour l’impression.
 
 Les écrans se chargent à la demande (*lazy loading*). J’ai utilisé **RxJS** pour gérer les flux de données et des notifications temporaires (*toasts*) pour confirmer les actions.
+
+### [Medikation](https://www.moucchi.me/#Medikation) — Optimiser le choix des médicaments
+
+Quelle combinaison coûte le moins cher tout en atteignant l’effet attendu pour chaque symptôme ? C’est la question que j’ai modélisée en Java avec **OR-Tools**. Les prix et les effets sont des données de simulation. J’ai utilisé la programmation linéaire en nombres entiers, une méthode de recherche opérationnelle, pour calculer les quantités qui minimisent le coût total.
 
 ## Le code du portfolio
 
